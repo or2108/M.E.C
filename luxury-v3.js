@@ -1,15 +1,20 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    M.E.C — V3 "Clinical Atelier · Dark 3D Luxury"
    1. Fixed Moving 3D Ambient Background (#bgCanvas) — scroll & pointer reactive
    2. Hero 3D Frosted-Glass / Obsidian-Gold Serum Sculpture (#orbCanvas)
    3. Tactile 3D Perspective Tilt + Specular Glare + Editorial Interactions
    ========================================================================== */
 
-import * as THREE from 'three';
+(function () {
+  'use strict';
+  const THREE = window.THREE;
+  if (!THREE) return;
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionScale = reduceMotion ? 0.45 : 1;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-const isMobile = window.matchMedia('(max-width: 900px)').matches;
+const isMobile = window.matchMedia('(max-width: 767px)').matches;
+const isCompact = window.matchMedia('(max-width: 900px)').matches;
 
 /* -------------------------------------------------------------------------- */
 /*  HELPERS                                                                    */
@@ -62,27 +67,114 @@ const env = {
   tx: 0,
   ty: 0,
   scroll: window.scrollY || 0,
-  scrollNorm: 0
+  scrollNorm: 0,
+  heroScroll: 0,
+  hasScrollTrigger: false
 };
 
-if (finePointer && !reduceMotion) {
-  window.addEventListener(
-    'pointermove',
-    (e) => {
-      env.tx = (e.clientX / window.innerWidth) * 2 - 1;
-      env.ty = (e.clientY / window.innerHeight) * 2 - 1;
-    },
-    { passive: true }
-  );
-}
+/* Global mouse/pointer parallax on window so foreground text never blocks tracking */
+const onMouseMove = (e) => {
+  env.tx = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
+  env.ty = (e.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
+};
+window.addEventListener('mousemove', onMouseMove, { passive: true });
+window.addEventListener(
+  'pointermove',
+  (e) => {
+    if (e.pointerType !== 'touch') onMouseMove(e);
+  },
+  { passive: true }
+);
 
 const updateScroll = () => {
   env.scroll = window.scrollY || 0;
-  const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-  env.scrollNorm = Math.min(Math.max(env.scroll / maxScroll, 0), 1);
+  if (!env.hasScrollTrigger) {
+    const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+    env.scrollNorm = Math.min(Math.max(env.scroll / maxScroll, 0), 1);
+    const heroEl = document.querySelector('.x3-hero');
+    const heroH = heroEl ? Math.max(heroEl.offsetHeight, 1) : Math.max(window.innerHeight, 1);
+    env.heroScroll = Math.min(Math.max(env.scroll / heroH, 0), 1.2);
+  }
 };
 updateScroll();
 window.addEventListener('scroll', updateScroll, { passive: true });
+
+/* Desktop GSAP ScrollTrigger camera flight & scroll choreography (>= 1024px) */
+function initScrollChoreography() {
+  if (window.innerWidth < 1024) return;
+  const gsap = window.gsap;
+  const ScrollTrigger = window.ScrollTrigger;
+  if (!gsap || !ScrollTrigger) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+  env.hasScrollTrigger = true;
+
+  ScrollTrigger.create({
+    trigger: document.documentElement,
+    start: 'top top',
+    end: 'max',
+    scrub: 0.5,
+    onUpdate: (self) => {
+      env.scrollNorm = self.progress;
+    }
+  });
+
+  const heroEl = document.querySelector('.x3-hero');
+  if (heroEl) {
+    ScrollTrigger.create({
+      trigger: heroEl,
+      start: 'top top',
+      end: 'bottom top',
+      scrub: 0.6,
+      onUpdate: (self) => {
+        env.heroScroll = self.progress;
+      }
+    });
+  }
+}
+
+/* Single unified RAF render loop (no duplicate loops) */
+const renderTasks = [];
+let loopStarted = false;
+let unifiedRaf = 0;
+let lastFrameMs = 0;
+let elapsedSec = 0;
+
+function registerRenderTask(task) {
+  renderTasks.push(task);
+}
+
+function stepRenderLoop(nowMs) {
+  unifiedRaf = requestAnimationFrame(stepRenderLoop);
+  if (document.hidden) {
+    lastFrameMs = nowMs;
+    return;
+  }
+  const dt = lastFrameMs ? Math.min((nowMs - lastFrameMs) / 1000, 0.05) : 0.016;
+  lastFrameMs = nowMs;
+  elapsedSec += dt * motionScale;
+
+  env.px += (env.tx - env.px) * Math.min(1, dt * 3.2);
+  env.py += (env.ty - env.py) * Math.min(1, dt * 3.2);
+
+  for (let i = 0; i < renderTasks.length; i++) {
+    const task = renderTasks[i];
+    if (!task.isActive || task.isActive()) {
+      task.tick(elapsedSec, dt);
+    }
+  }
+}
+
+function startUnifiedRenderLoop() {
+  if (loopStarted) return;
+  loopStarted = true;
+  lastFrameMs = performance.now();
+  unifiedRaf = requestAnimationFrame(stepRenderLoop);
+}
+
+window.addEventListener('pagehide', () => {
+  if (unifiedRaf) cancelAnimationFrame(unifiedRaf);
+});
 
 /* -------------------------------------------------------------------------- */
 /*  1. MOVING 3D AMBIENT BACKGROUND (#bgCanvas)                                */
@@ -112,7 +204,7 @@ function initAmbient3DBackground() {
   const getW = () => Math.max(window.innerWidth, 1);
   const getH = () => Math.max(window.innerHeight, 1);
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.35 : 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.75));
   renderer.setSize(getW(), getH(), false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -121,7 +213,7 @@ function initAmbient3DBackground() {
   camera.position.set(0, 0, 12);
 
   /* --- Undulating 3D Cellular Silk Wave (custom GLSL) --- */
-  const waveGeo = new THREE.PlaneGeometry(48, 34, isMobile ? 56 : 108, isMobile ? 40 : 76);
+  const waveGeo = new THREE.PlaneGeometry(48, 34, isMobile ? 24 : 108, isMobile ? 18 : 76);
   const waveMat = new THREE.ShaderMaterial({
     uniforms: {
       uTime: { value: 0 },
@@ -183,11 +275,11 @@ function initAmbient3DBackground() {
   scene.add(orbGroup);
 
   const bgRing = new THREE.Mesh(
-    new THREE.TorusKnotGeometry(4.2, 0.014, isMobile ? 72 : 130, 8, 2, 3),
+    new THREE.TorusKnotGeometry(4.2, 0.014, isMobile ? 48 : 130, isMobile ? 6 : 8, 2, 3),
     new THREE.MeshBasicMaterial({
-      color: 0xd8be8e,
+      color: 0xb8956a,
       transparent: true,
-      opacity: 0.085,
+      opacity: isMobile ? 0.048 : 0.085,
       wireframe: true,
       depthWrite: false,
       blending: THREE.AdditiveBlending
@@ -222,7 +314,7 @@ function initAmbient3DBackground() {
   });
 
   /* --- Drifting 3D Champagne Micro-Dust Field --- */
-  const dustCount = isMobile ? 110 : 320;
+  const dustCount = isMobile ? 60 : 320;
   const dustPos = new Float32Array(dustCount * 3);
   for (let i = 0; i < dustCount; i++) {
     dustPos[i * 3] = (Math.random() - 0.5) * 24;
@@ -243,9 +335,6 @@ function initAmbient3DBackground() {
   });
   const dust = new THREE.Points(dustGeo, dustMat);
   scene.add(dust);
-
-  const clock = new THREE.Clock();
-  let raf = 0;
 
   function renderBg(t) {
     waveMat.uniforms.uTime.value = t;
@@ -279,27 +368,20 @@ function initAmbient3DBackground() {
     dust.position.y = ((t * 0.18) % 4) - 2 - env.scrollNorm * 2.2;
   }
 
-  function loop() {
-    raf = requestAnimationFrame(loop);
-    const dt = Math.min(clock.getDelta(), 0.05);
-    env.px += (env.tx - env.px) * Math.min(1, dt * 3.0);
-    env.py += (env.ty - env.py) * Math.min(1, dt * 3.0);
-    renderBg(clock.elapsedTime);
-    renderer.render(scene, camera);
-  }
-
   renderBg(0);
   renderer.render(scene, camera);
 
-  if (!reduceMotion) {
-    clock.start();
-    loop();
-  }
+  registerRenderTask({
+    tick: (t) => {
+      renderBg(t);
+      renderer.render(scene, camera);
+    }
+  });
 
   const onResize = () => {
     const w = getW();
     const h = getH();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.35 : 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.75));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -308,7 +390,6 @@ function initAmbient3DBackground() {
   window.addEventListener('resize', onResize);
 
   window.addEventListener('pagehide', () => {
-    cancelAnimationFrame(raf);
     scene.traverse((o) => {
       if (o.geometry) o.geometry.dispose();
       if (o.material) {
@@ -345,7 +426,7 @@ function initHeroScene() {
   const width = () => Math.max(canvas.clientWidth || hero.clientWidth, 1);
   const height = () => Math.max(canvas.clientHeight || hero.clientHeight, 1);
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.6 : 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 1.85));
   renderer.setSize(width(), height(), false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -434,34 +515,39 @@ function initHeroScene() {
   const group = new THREE.Group();
   scene.add(group);
 
-  /* Main cellular droplet / pearl */
+  /* Main cellular droplet / pearl (max 32x32 on mobile for 60fps) */
+  const sphereSegs = isMobile ? 32 : 112;
   const glass = new THREE.Mesh(
-    new THREE.SphereGeometry(0.84, isMobile ? 80 : 148, isMobile ? 80 : 148),
+    new THREE.SphereGeometry(0.84, sphereSegs, sphereSegs),
     pearlMat
   );
   group.add(glass);
 
-  /* Translucent outer glass aura shell */
-  const auraShell = new THREE.Mesh(
-    new THREE.SphereGeometry(0.92, isMobile ? 48 : 84, isMobile ? 48 : 84),
-    new THREE.MeshBasicMaterial({
-      color: 0xd8be8e,
-      transparent: true,
-      opacity: 0.032,
-      wireframe: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending
-    })
-  );
-  group.add(auraShell);
+  /* Translucent outer glass aura shell (desktop only to keep mobile crisp & 60fps) */
+  let auraShell = null;
+  if (!isMobile) {
+    auraShell = new THREE.Mesh(
+      new THREE.SphereGeometry(0.92, 64, 64),
+      new THREE.MeshBasicMaterial({
+        color: 0xb8956a,
+        transparent: true,
+        opacity: 0.032,
+        wireframe: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      })
+    );
+    group.add(auraShell);
+  }
 
-  /* Three delicate orbital rings */
+  /* Delicate orbital rings (<= 0.18 opacity on mobile for text legibility) */
+  const ringSegs = isMobile ? 64 : 220;
   const ring1 = new THREE.Mesh(
-    new THREE.TorusGeometry(1.18, 0.0032, 6, 260),
+    new THREE.TorusGeometry(1.18, 0.0032, 6, ringSegs),
     new THREE.MeshBasicMaterial({
-      color: 0xd8be8e,
+      color: 0xd8be94,
       transparent: true,
-      opacity: 0.52,
+      opacity: isMobile ? 0.16 : 0.5,
       side: THREE.DoubleSide,
       depthWrite: false
     })
@@ -470,11 +556,11 @@ function initHeroScene() {
   group.add(ring1);
 
   const ring2 = new THREE.Mesh(
-    new THREE.TorusGeometry(1.42, 0.0024, 6, 260),
+    new THREE.TorusGeometry(1.42, 0.0024, 6, ringSegs),
     new THREE.MeshBasicMaterial({
-      color: 0xf6f1e7,
+      color: 0xfdfbf5,
       transparent: true,
-      opacity: 0.18,
+      opacity: isMobile ? 0.1 : 0.18,
       side: THREE.DoubleSide,
       depthWrite: false
     })
@@ -482,32 +568,35 @@ function initHeroScene() {
   ring2.rotation.set(0.58, 0.86, -0.38);
   group.add(ring2);
 
-  const ring3 = new THREE.Mesh(
-    new THREE.TorusGeometry(1.66, 0.0018, 6, 220),
-    new THREE.MeshBasicMaterial({
-      color: 0xa9854f,
-      transparent: true,
-      opacity: 0.22,
-      side: THREE.DoubleSide,
-      depthWrite: false
-    })
-  );
-  ring3.rotation.set(-0.74, 0.42, 0.62);
-  group.add(ring3);
+  let ring3 = null;
+  if (!isMobile) {
+    ring3 = new THREE.Mesh(
+      new THREE.TorusGeometry(1.66, 0.0018, 6, 180),
+      new THREE.MeshBasicMaterial({
+        color: 0xb8956a,
+        transparent: true,
+        opacity: 0.22,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      })
+    );
+    ring3.rotation.set(-0.74, 0.42, 0.62);
+    group.add(ring3);
+  }
 
   /* Satellites riding the orbital rings */
   const sats = [];
-  const satMat = new THREE.MeshBasicMaterial({ color: 0xf7e7c6, transparent: true, opacity: 0.95, depthWrite: false });
-  const sat1 = new THREE.Mesh(new THREE.SphereGeometry(0.016, 14, 14), satMat);
+  const satMat = new THREE.MeshBasicMaterial({ color: 0xf7e7c6, transparent: true, opacity: isMobile ? 0.55 : 0.95, depthWrite: false });
+  const sat1 = new THREE.Mesh(new THREE.SphereGeometry(0.016, 10, 10), satMat);
   ring1.add(sat1);
   sats.push({ mesh: sat1, radius: 1.18, speed: 0.36, phase: 0.6 });
 
-  const sat2 = new THREE.Mesh(new THREE.SphereGeometry(0.012, 12, 12), satMat);
+  const sat2 = new THREE.Mesh(new THREE.SphereGeometry(0.012, 10, 10), satMat);
   ring2.add(sat2);
   sats.push({ mesh: sat2, radius: 1.42, speed: -0.24, phase: 2.8 });
 
   /* Particles halo */
-  const count = isMobile ? 220 : 540;
+  const count = isMobile ? 80 : 420;
   const positions = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) {
     const radius = 2.0 + Math.random() * 3.1;
@@ -556,7 +645,7 @@ function initHeroScene() {
     const h = height();
     const aspect = w / h;
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.6 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 1.85));
     renderer.setSize(w, h, false);
     camera.aspect = aspect;
     camera.updateProjectionMatrix();
@@ -575,8 +664,8 @@ function initHeroScene() {
       base.scale = 0.86;
     } else {
       base.x = 0;
-      base.y = 1.62;
-      base.scale = 0.42;
+      base.y = 1.72;
+      base.scale = isMobile ? 0.36 : 0.42;
     }
 
     group.position.x += (base.x - group.position.x) * 0.25;
@@ -585,28 +674,30 @@ function initHeroScene() {
 
   layout();
 
-  const clock = new THREE.Clock();
-  let raf = 0;
   let inView = true;
 
   function renderFrame(t) {
     pearlMat.uniforms.uTime.value = t;
-    const scrollLift = Math.min(env.scroll / Math.max(window.innerHeight, 1), 1.4);
+    const scrollLift = isMobile ? Math.min(env.heroScroll, 0.5) * 0.28 : env.heroScroll * 0.92;
 
-    group.rotation.y = t * 0.09 + env.px * 0.45;
-    group.rotation.x = Math.sin(t * 0.24) * 0.05 + env.py * 0.26 - 0.02;
+    group.rotation.y = t * 0.09 + env.px * 0.48 + env.heroScroll * 0.55;
+    group.rotation.x = Math.sin(t * 0.24) * 0.05 + env.py * 0.28 - 0.02 + env.heroScroll * 0.22;
 
-    const s = base.scale * (1 + Math.sin(t * 0.55) * 0.01);
+    const s = base.scale * (1 + Math.sin(t * 0.55) * 0.012);
     group.scale.setScalar(s);
-    group.position.y = base.y - scrollLift * 0.72 + Math.sin(t * 0.55) * 0.05;
-    group.position.x = base.x + env.px * 0.07;
+    group.position.y = base.y - scrollLift + Math.sin(t * 0.55) * 0.05;
+    group.position.x = base.x + env.px * 0.09;
 
-    auraShell.rotation.y = -t * 0.04;
-    auraShell.rotation.z = t * 0.03;
+    camera.position.z = 6 - (isMobile ? 0 : env.heroScroll * 0.65);
+
+    if (auraShell) {
+      auraShell.rotation.y = -t * 0.04;
+      auraShell.rotation.z = t * 0.03;
+    }
 
     ring1.rotation.z = t * 0.16;
     ring2.rotation.z = -t * 0.11;
-    ring3.rotation.z = t * 0.08;
+    if (ring3) ring3.rotation.z = t * 0.08;
 
     particles.rotation.y = t * 0.022;
     particles.rotation.x = Math.sin(t * 0.12) * 0.08;
@@ -617,22 +708,17 @@ function initHeroScene() {
     });
   }
 
-  function loop() {
-    raf = requestAnimationFrame(loop);
-    if (!inView) return;
-    clock.getDelta();
-    renderFrame(clock.elapsedTime);
-    renderer.render(scene, camera);
-  }
-
   renderFrame(0);
   renderer.render(scene, camera);
   hero.classList.add('is-live');
 
-  if (!reduceMotion) {
-    clock.start();
-    loop();
-  }
+  registerRenderTask({
+    isActive: () => inView,
+    tick: (t) => {
+      renderFrame(t);
+      renderer.render(scene, camera);
+    }
+  });
 
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(
@@ -650,7 +736,6 @@ function initHeroScene() {
   }
 
   window.addEventListener('pagehide', () => {
-    cancelAnimationFrame(raf);
     scene.traverse((o) => {
       if (o.geometry) o.geometry.dispose();
       if (o.material) {
@@ -685,7 +770,7 @@ function initManifestoScene() {
 
   const w = () => Math.max(host.clientWidth, 1);
   const h = () => Math.max(host.clientHeight, 1);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.4 : 1.85));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.35 : 1.75));
   renderer.setSize(w(), h(), false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -720,22 +805,23 @@ function initManifestoScene() {
   root.add(innerCore);
 
   /* Double-helix / orbital ribbons */
+  const ribbonSegs = isMobile ? 64 : 120;
   const ribbon1 = new THREE.Mesh(
-    new THREE.TorusGeometry(1.42, 0.012, 8, 120),
-    new THREE.MeshBasicMaterial({ color: 0xe6cd9c, transparent: true, opacity: 0.55 })
+    new THREE.TorusGeometry(1.42, 0.012, 8, ribbonSegs),
+    new THREE.MeshBasicMaterial({ color: 0xd8be94, transparent: true, opacity: isMobile ? 0.36 : 0.55 })
   );
   ribbon1.rotation.set(1.1, 0.4, 0);
   root.add(ribbon1);
 
   const ribbon2 = new THREE.Mesh(
-    new THREE.TorusGeometry(1.62, 0.008, 8, 120),
-    new THREE.MeshBasicMaterial({ color: 0xf6f1e7, transparent: true, opacity: 0.26 })
+    new THREE.TorusGeometry(1.62, 0.008, 8, ribbonSegs),
+    new THREE.MeshBasicMaterial({ color: 0xfdfbf5, transparent: true, opacity: isMobile ? 0.16 : 0.26 })
   );
   ribbon2.rotation.set(-0.85, 0.7, 0.3);
   root.add(ribbon2);
 
   /* Rising serum micro-bubbles */
-  const pCount = isMobile ? 70 : 140;
+  const pCount = isMobile ? 45 : 140;
   const pPos = new Float32Array(pCount * 3);
   for (let i = 0; i < pCount; i++) {
     pPos[i * 3] = (Math.random() - 0.5) * 3.0;
@@ -758,8 +844,6 @@ function initManifestoScene() {
   );
   root.add(bubbles);
 
-  const clock = new THREE.Clock();
-  let raf = 0;
   let inView = false;
 
   const renderM = (t) => {
@@ -775,21 +859,16 @@ function initManifestoScene() {
     bubbles.position.y = Math.sin(t * 0.7) * 0.16;
   };
 
-  function loop() {
-    raf = requestAnimationFrame(loop);
-    if (!inView) return;
-    clock.getDelta();
-    renderM(clock.elapsedTime);
-    renderer.render(scene, camera);
-  }
-
   renderM(0);
   renderer.render(scene, camera);
 
-  if (!reduceMotion) {
-    clock.start();
-    loop();
-  }
+  registerRenderTask({
+    isActive: () => inView,
+    tick: (t) => {
+      renderM(t);
+      renderer.render(scene, camera);
+    }
+  });
 
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(
@@ -816,7 +895,7 @@ function initManifestoScene() {
 /* -------------------------------------------------------------------------- */
 
 function initPageSculpt() {
-  if (isMobile || reduceMotion) return;
+  if (isMobile) return;
   if (document.querySelector('.x3-hero')) return; /* homepage has its own pearl */
 
   const hero = document.querySelector('.page-hero, .shop-hero, .booking-hero');
@@ -931,8 +1010,6 @@ function initPageSculpt() {
   glow.position.z = -1.4;
   root.add(glow);
 
-  const clock = new THREE.Clock();
-  let raf = 0;
   let inView = true;
 
   const progress = () => {
@@ -962,21 +1039,16 @@ function initPageSculpt() {
     camera.lookAt(0, -p * 0.35, 0);
   }
 
-  function loop() {
-    raf = requestAnimationFrame(loop);
-    if (!inView) return;
-    clock.getDelta();
-    renderFrame(clock.elapsedTime);
-    renderer.render(scene, camera);
-  }
-
   renderFrame(0);
   renderer.render(scene, camera);
 
-  if (!reduceMotion) {
-    clock.start();
-    loop();
-  }
+  registerRenderTask({
+    isActive: () => inView,
+    tick: (t) => {
+      renderFrame(t);
+      renderer.render(scene, camera);
+    }
+  });
 
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(
@@ -995,7 +1067,6 @@ function initPageSculpt() {
   else window.addEventListener('resize', onResize);
 
   window.addEventListener('pagehide', () => {
-    cancelAnimationFrame(raf);
     scene.traverse((o) => {
       if (o.geometry) o.geometry.dispose();
       if (o.material) {
@@ -1012,7 +1083,7 @@ function initPageSculpt() {
 /* -------------------------------------------------------------------------- */
 
 function initTilt3D() {
-  if (!finePointer || reduceMotion || isMobile) return;
+  if (isCompact) return;
 
   const selectors = [
     '.x3-row',
@@ -1023,7 +1094,11 @@ function initTilt3D() {
     '.x3-seal',
     '.x3-fact',
     '.x3-arch',
-    '.x3-map'
+    '.x3-map',
+    '.treat-card',
+    '.price-card',
+    '.prod-card',
+    '.contact-card'
   ];
 
   const cards = document.querySelectorAll(selectors.join(','));
@@ -1109,7 +1184,7 @@ function initHeader() {
 /* -------------------------------------------------------------------------- */
 
 function initMagnetic() {
-  if (!finePointer || reduceMotion) return;
+  if (isCompact) return;
 
   document.querySelectorAll('.magnetic').forEach((el) => {
     let frame = 0;
@@ -1283,10 +1358,12 @@ ready(() => {
   document.documentElement.classList.add('js-ready');
 
   initHeroEntry();
+  initScrollChoreography();
   initAmbient3DBackground();
   initHeroScene();
   initManifestoScene();
   initPageSculpt();
+  startUnifiedRenderLoop();
   initTilt3D();
   initReveals();
   initHeader();
@@ -1299,3 +1376,4 @@ ready(() => {
     initMagnetic();
   }, 80);
 });
+})();
