@@ -515,7 +515,7 @@ function initHeroScene() {
   const group = new THREE.Group();
   scene.add(group);
 
-  /* Main cellular droplet / pearl (max 32x32 on mobile for 60fps) */
+  /* Main cellular droplet / pearl (32x32 on mobile for 60fps, smooth at mobile scale) */
   const sphereSegs = isMobile ? 32 : 112;
   const glass = new THREE.Mesh(
     new THREE.SphereGeometry(0.84, sphereSegs, sphereSegs),
@@ -523,31 +523,28 @@ function initHeroScene() {
   );
   group.add(glass);
 
-  /* Translucent outer glass aura shell (desktop only to keep mobile crisp & 60fps) */
-  let auraShell = null;
-  if (!isMobile) {
-    auraShell = new THREE.Mesh(
-      new THREE.SphereGeometry(0.92, 64, 64),
-      new THREE.MeshBasicMaterial({
-        color: 0xb8956a,
-        transparent: true,
-        opacity: 0.032,
-        wireframe: true,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending
-      })
-    );
-    group.add(auraShell);
-  }
+  /* Translucent outer glass aura shell */
+  const auraShell = new THREE.Mesh(
+    new THREE.SphereGeometry(0.92, isMobile ? 28 : 64, isMobile ? 28 : 64),
+    new THREE.MeshBasicMaterial({
+      color: 0xb8956a,
+      transparent: true,
+      opacity: isMobile ? 0.025 : 0.032,
+      wireframe: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    })
+  );
+  group.add(auraShell);
 
-  /* Delicate orbital rings (<= 0.18 opacity on mobile for text legibility) */
-  const ringSegs = isMobile ? 64 : 220;
+  /* Three delicate orbital rings */
+  const ringSegs = isMobile ? 72 : 220;
   const ring1 = new THREE.Mesh(
     new THREE.TorusGeometry(1.18, 0.0032, 6, ringSegs),
     new THREE.MeshBasicMaterial({
       color: 0xd8be94,
       transparent: true,
-      opacity: isMobile ? 0.16 : 0.5,
+      opacity: isMobile ? 0.34 : 0.5,
       side: THREE.DoubleSide,
       depthWrite: false
     })
@@ -560,7 +557,7 @@ function initHeroScene() {
     new THREE.MeshBasicMaterial({
       color: 0xfdfbf5,
       transparent: true,
-      opacity: isMobile ? 0.1 : 0.18,
+      opacity: isMobile ? 0.15 : 0.18,
       side: THREE.DoubleSide,
       depthWrite: false
     })
@@ -568,25 +565,22 @@ function initHeroScene() {
   ring2.rotation.set(0.58, 0.86, -0.38);
   group.add(ring2);
 
-  let ring3 = null;
-  if (!isMobile) {
-    ring3 = new THREE.Mesh(
-      new THREE.TorusGeometry(1.66, 0.0018, 6, 180),
-      new THREE.MeshBasicMaterial({
-        color: 0xb8956a,
-        transparent: true,
-        opacity: 0.22,
-        side: THREE.DoubleSide,
-        depthWrite: false
-      })
-    );
-    ring3.rotation.set(-0.74, 0.42, 0.62);
-    group.add(ring3);
-  }
+  const ring3 = new THREE.Mesh(
+    new THREE.TorusGeometry(1.66, 0.0018, 6, ringSegs),
+    new THREE.MeshBasicMaterial({
+      color: 0xb8956a,
+      transparent: true,
+      opacity: isMobile ? 0.16 : 0.22,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    })
+  );
+  ring3.rotation.set(-0.74, 0.42, 0.62);
+  group.add(ring3);
 
   /* Satellites riding the orbital rings */
   const sats = [];
-  const satMat = new THREE.MeshBasicMaterial({ color: 0xf7e7c6, transparent: true, opacity: isMobile ? 0.55 : 0.95, depthWrite: false });
+  const satMat = new THREE.MeshBasicMaterial({ color: 0xf7e7c6, transparent: true, opacity: isMobile ? 0.78 : 0.95, depthWrite: false });
   const sat1 = new THREE.Mesh(new THREE.SphereGeometry(0.016, 10, 10), satMat);
   ring1.add(sat1);
   sats.push({ mesh: sat1, radius: 1.18, speed: 0.36, phase: 0.6 });
@@ -596,7 +590,7 @@ function initHeroScene() {
   sats.push({ mesh: sat2, radius: 1.42, speed: -0.24, phase: 2.8 });
 
   /* Particles halo */
-  const count = isMobile ? 80 : 420;
+  const count = isMobile ? 120 : 420;
   const positions = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) {
     const radius = 2.0 + Math.random() * 3.1;
@@ -664,8 +658,8 @@ function initHeroScene() {
       base.scale = 0.86;
     } else {
       base.x = 0;
-      base.y = 1.72;
-      base.scale = isMobile ? 0.36 : 0.42;
+      base.y = 1.58;
+      base.scale = 0.48;
     }
 
     group.position.x += (base.x - group.position.x) * 0.25;

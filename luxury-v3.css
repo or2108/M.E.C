@@ -1637,29 +1637,19 @@ html.js [data-reveal].is-in, .js [data-reveal].is-in { opacity: 1 !important; tr
   .header-inner { justify-content: space-between; }
   .header-actions { margin-inline-start: auto; }
 
-  /* Keep golden 3D wireframe lines behind text subtle & softly blurred on mobile */
-  #bgCanvas {
-    opacity: 0.45;
-    filter: blur(1.2px);
-  }
-
   .x3-hero { min-height: auto; }
   .x3-hero__inner {
     min-height: auto;
-    padding-block-start: calc(var(--header-h) + clamp(210px, 34vh, 270px));
-    padding-block-end: 108px;
+    padding-block-start: calc(var(--header-h) + 185px);
+    padding-block-end: 100px;
   }
-  .x3-hero__copy {
-    max-width: 100%;
-    padding: 20px 0 32px;
-    background: radial-gradient(95% 85% at 50% 45%, rgba(10, 15, 12, 0.72), transparent 82%);
-  }
+  .x3-hero__copy { max-width: 100%; padding-block: 22px 32px; }
   .x3-hero__title { font-size: clamp(2.15rem, 7.4vw, 3.5rem); }
   .x3-orb-fallback {
     inset-inline-start: 50%;
-    width: min(44vw, 195px);
-    top: calc(var(--header-h) + 96px);
-    opacity: 0.44;
+    width: min(56vw, 240px);
+    top: calc(var(--header-h) + 88px);
+    opacity: 0.55;
   }
   .x3-hero__facts { grid-template-columns: 1fr 1fr; gap: 12px; margin-block-end: 16px; }
   .x3-fact:last-child { grid-column: 1 / -1; }
@@ -1681,38 +1671,11 @@ html.js [data-reveal].is-in, .js [data-reveal].is-in { opacity: 1 !important; tr
   .x3-head { flex-direction: column; align-items: flex-start; gap: 18px; }
 }
 
-/* Mobile 60fps: disable expensive backdrop-filter blur stacks on scrolling cards */
-@media (max-width: 767px) {
-  .x3-fact,
-  .x3-marquee,
-  .x3-row,
-  .x3-step,
-  .x3-prod,
-  .x3-quote,
-  .x3-score,
-  .x3-railbtn,
-  .panel,
-  .booking-side,
-  .shop-toolbar,
-  .treat-card,
-  .price-card,
-  .contact-card,
-  .prod-card {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    background: rgba(14, 21, 17, 0.92) !important;
-  }
-  .tilt-3d::before,
-  .tilt-3d::after {
-    display: none;
-  }
-}
-
 @media (max-width: 640px) {
   :root { --header-h: 64px; --v3-gutter: 20px; }
   .x3-hero__inner {
-    padding-block-start: calc(var(--header-h) + clamp(195px, 31vh, 245px));
-    padding-block-end: 112px;
+    padding-block-start: calc(var(--header-h) + 175px);
+    padding-block-end: 104px;
   }
   .x3-hero__title { font-size: clamp(2.05rem, 9vw, 3rem); line-height: 1.04; }
   .x3-hero__actions .btn { flex: 1 1 100%; }
