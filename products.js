@@ -906,7 +906,7 @@ var products = [
         "category": "SOLAR ZONE – להגנה מהשמש",
         "volume": "75 מ\"ל",
         "description": "קרם CC פעיל עם הגנה גבוהה.",
-        "image": "DR.KADIR תמונות/קרם CC פעיל with הגנה מוגברת פקטור 50.jpg"
+        "image": "DR.KADIR תמונות/קרם CC פעיל עם הגנה מוגברת פקטור 50.jpg"
     },
     {
         "id": "kadir-sol5",

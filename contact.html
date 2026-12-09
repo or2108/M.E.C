@@ -1,231 +1,208 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-type="service" data-site-kind="other" data-page-kind="service">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>צור קשר וקביעת תור | M.E.C – שירלי ימין</title>
-    <meta name="description" content="יצירת קשר ותיאום תור לקליניקת שירלי ימין בכפר יונה. פניות, תיאומים וייעוץ אישי בוואטסאפ ובטלפון 054-441-0760.">
-    <link rel="stylesheet" href="shared.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060908">
+  <meta name="page-type" content="service">
+  <meta name="site-kind" content="other">
+  <title>יצירת קשר | M.E.C — קוסמטיקה רפואית בכפר יונה</title>
+  <meta name="description" content="צור קשר עם קליניקת M.E.C בכפר יונה: שדרות מנחם בגין 56, טלפון 054-441-0760, שעות פעילות, מפת הגעה וטופס פנייה בוואטסאפ.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;600;700&family=Heebo:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="luxury-v3.css">
+
+      <script>
+    document.documentElement.classList.add('js');
+    window.setTimeout(function () {
+      if (!document.documentElement.classList.contains('js-ready')) {
+        document.documentElement.classList.remove('js');
+      }
+    }, 2200);
+  </script>
+
+<script type="importmap">
+  { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">דילוג לתוכן הראשי</a>
+  <div id="header-slot"></div>
 
-    <!-- Fixed Top Navigation Wrapper -->
-    <div class="header-wrapper">
-        <div class="personal-notice-top">
-            כל הטיפולים מבוצעים באופן אישי על ידי <strong>שירלי ימין</strong> בלבד.
+  <main id="main">
+    <!-- PAGE HERO -->
+    <section class="page-hero" data-enter>
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="מיקום בעץ האתר" data-reveal="up">
+          <a href="index.html" class="magnetic">הבית</a><i class="fas fa-chevron-left" aria-hidden="true"></i><span>צור קשר</span>
+        </nav>
+        <div class="page-hero__grid">
+          <div data-reveal="up">
+            <h1>נדבר על<br>העור שלך.</h1>
+            <p>
+              שאלה, התלבטות או סתם רוצה לקבוע תור — אני כאן. בלי מזכירות, בלי מערכת אוטומטית.
+              רק שירלי, עונה לך אישית.
+            </p>
+          </div>
+          <div class="page-hero__aside" data-reveal="right">
+            <span class="big">054-441-0760</span>
+            <span class="small">זמינה בוואטסאפ ובשיחה</span>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <header class="site-header">
-            <div class="container header-inner">
-                <a href="index.html" class="logo" aria-label="שירלי ימין - דף הבית">
-                    <span class="logo-main-he">שירלי ימין</span>
-                    <span class="logo-sub-en">Medical Esthetic</span>
-                </a>
-
-                <nav class="desktop-nav" aria-label="תפריט ראשי">
-                    <a href="index.html">הבית</a>
-                    <a href="about.html">אודות</a>
-                    <a href="treatments.html">טיפולים</a>
-                    <a href="pricing.html">מחירון</a>
-                    <a href="shop.html">חנות מוצרים</a>
-                    <a href="contact.html" class="active">צור קשר</a>
-                </nav>
-
-                <div class="header-actions">
-                    <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לתאם%20תור%20בקליניקה." target="_blank" rel="noopener noreferrer" class="btn-header-cta" aria-label="תיאום תור בוואטסאפ">
-                        <i class="fab fa-whatsapp"></i> <span class="cta-text-full">לתיאום תור</span><span class="cta-text-short">תור</span>
-                    </a>
-                    <button class="cart-btn" aria-label="פתיחת סל הקניות" type="button">
-                        <i class="fas fa-shopping-bag"></i>
-                        <span id="cartCount" class="badge">0</span>
-                    </button>
-                    <button class="menu-trigger" aria-label="פתח תפריט ניווט" type="button">
-                        <div class="hamburger">
-                            <span></span>
-                            <span></span>
-                        </div>
-                    </button>
-                </div>
-            </div>
+    <!-- CONTACT LIST -->
+    <section class="section" aria-labelledby="contactTitle">
+      <div class="shell">
+        <header class="section__header" data-reveal="up">
+          <h2 id="contactTitle" class="section__title">דרכי התקשרות.</h2>
         </header>
-    </div>
 
-    <!-- Mobile Drawer -->
-    <div class="mobile-nav-overlay"></div>
-    <div class="mobile-nav-drawer">
-        <div>
-            <div class="drawer-top">
-                <div class="logo">
-                    <span class="logo-main-he">שירלי ימין</span>
-                    <span class="logo-sub-en">Medical Esthetic</span>
-                </div>
-                <button class="drawer-close" aria-label="סגור תפריט" type="button"><i class="fas fa-times"></i></button>
-            </div>
-            <nav class="drawer-nav">
-                <a href="index.html">הבית</a>
-                <a href="about.html">אודות</a>
-                <a href="treatments.html">טיפולים</a>
-                <a href="pricing.html">מחירון</a>
-                <a href="shop.html">חנות מוצרים</a>
-                <a href="contact.html" class="active">צור קשר</a>
-            </nav>
-        </div>
-        <div class="drawer-footer">
-            <p><i class="fas fa-map-marker-alt"></i> שדרות מנחם בגין 56, כפר יונה</p>
-            <p><i class="fas fa-phone"></i> <a href="tel:0544410760">054-441-0760</a></p>
-            <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לתאם%20תור%20בקליניקה." target="_blank" rel="noopener noreferrer" class="btn btn-wa mt-2" style="width:100%; padding:12px;">
-                <i class="fab fa-whatsapp"></i> תיאום תור בוואטסאפ
-            </a>
-        </div>
-    </div>
+        <div class="contact-list" data-reveal="stagger" data-stagger="100">
+          <div class="contact-row glass-card magnetic">
+            <dt>טלפון</dt>
+            <dd>
+              <span class="contact-big"><a href="tel:0544410760" dir="ltr" class="magnetic">054-441-0760</a></span>
+              <span class="contact-sub">שיחה ישירה, בלי תפריטים</span>
+            </dd>
+            <div class="contact-row__go" aria-hidden="true"><i class="fas fa-arrow-left"></i></div>
+            <a class="contact-row__link" href="tel:0544410760"></a>
+          </div>
 
-    <!-- Contact Page Header -->
-    <section class="section" style="padding-top: calc(150px + env(safe-area-inset-top)); padding-bottom: 50px;">
-        <div class="container">
-            <div class="section-heading reveal">
-                <span class="eyebrow">Contact & Appointments</span>
-                <h1>קביעת תור ויצירת קשר</h1>
-                <p>כל הפניות, קביעת התורים, הייעוץ האישי ורכישות המוצרים מתבצעים ישירות מול שירלי ימין.</p>
-            </div>
+          <div class="contact-row glass-card magnetic">
+            <dt>וואטסאפ</dt>
+            <dd>
+              <span class="contact-big"><a href="https://wa.me/972544410760?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%99%D7%A8%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%90%D7%99%D7%A9%D7%99." target="_blank" rel="noopener" class="magnetic">שיחה בוואטסאפ</a></span>
+              <span class="contact-sub">מענה אישי, בדרך כלל תוך דקות</span>
+            </dd>
+            <div class="contact-row__go" aria-hidden="true"><i class="fas fa-arrow-left"></i></div>
+            <a class="contact-row__link" href="https://wa.me/972544410760?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%99%D7%A8%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%90%D7%99%D7%A9%D7%99." target="_blank" rel="noopener"></a>
+          </div>
+
+          <div class="contact-row glass-card magnetic">
+            <dt>כתובת</dt>
+            <dd>
+              <span class="contact-big">שדרות מנחם בגין 56, כפר יונה</span>
+              <span class="contact-sub">כניסה בתיאום מראש בלבד · חניה חופשית ברחוב</span>
+            </dd>
+            <div class="contact-row__go" aria-hidden="true"><i class="fas fa-arrow-left"></i></div>
+            <a class="contact-row__link" href="https://maps.google.com/?q=%D7%A9%D7%93%D7%A8%D7%95%D7%AA%20%D7%9E%D7%A0%D7%97%D7%9D%20%D7%91%D7%92%D7%99%D7%9F%2056%2C%20%D7%9B%D7%A4%D7%A8%20%D7%99%D7%95%D7%A0%D7%94" target="_blank" rel="noopener"></a>
+          </div>
+
+          <div class="contact-row glass-card magnetic">
+            <dt>שעות</dt>
+            <dd>
+              <span class="contact-big">א׳–ה׳ <bdi dir="ltr">09:00–19:00</bdi></span>
+              <span class="contact-sub">ו׳ ושבת סגורים</span>
+            </dd>
+            <div class="contact-row__go" aria-hidden="true"><i class="fas fa-arrow-left"></i></div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Contact Cards & Map -->
-    <section class="section-sm">
-        <div class="container reveal">
-            <div style="max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 36px;">
-                <!-- WhatsApp Card -->
-                <div class="card centered" style="text-align: center; padding: 36px 24px;">
-                    <div class="feature-icon-wrapper" style="background: rgba(37, 211, 102, 0.12); color: #25D366; width:60px; height:60px; font-size:1.6rem; margin-bottom:16px;">
-                        <i class="fab fa-whatsapp"></i>
-                    </div>
-                    <h3>וואטסאפ לקביעת תורים</h3>
-                    <p style="margin-bottom: 20px;">הדרך המהירה והנוחה ביותר לתיאום פגישה, מענה לשאלות וייעוץ מקדים.</p>
-                    <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לתאם%20תור%20בקליניקה." target="_blank" rel="noopener noreferrer" class="btn btn-wa" style="width: 100%;">
-                        <i class="fab fa-whatsapp"></i> שלחי לי הודעה
-                    </a>
-                </div>
-
-                <!-- Phone Card -->
-                <div class="card centered" style="text-align: center; padding: 36px 24px;">
-                    <div class="feature-icon-wrapper" style="width:60px; height:60px; font-size:1.6rem; margin-bottom:16px;">
-                        <i class="fas fa-phone"></i>
-                    </div>
-                    <h3>שיחה טלפונית</h3>
-                    <p style="margin-bottom: 20px;">מענה אישי (במידה ושירלי בטיפול, מומלץ להשאיר הודעת וואטסאפ).</p>
-                    <a href="tel:0544410760" class="btn btn-outline" style="width: 100%;">
-                        <i class="fas fa-phone-alt"></i> 054-441-0760
-                    </a>
-                </div>
-
-                <!-- Location Card -->
-                <div class="card centered" style="text-align: center; padding: 36px 24px;">
-                    <div class="feature-icon-wrapper" style="width:60px; height:60px; font-size:1.6rem; margin-bottom:16px;">
-                        <i class="fas fa-map-marker-alt"></i>
-                    </div>
-                    <h3>כתובת הקליניקה</h3>
-                    <p style="margin-bottom: 20px;">שדרות מנחם בגין 56, כפר יונה.<br>הגעה בתיאום מראש בלבד.</p>
-                    <a href="https://maps.google.com/?q=Menachem+Begin+Ave+56,+Kfar+Yona" target="_blank" rel="noopener noreferrer" class="btn btn-gold-outline" style="width: 100%;">
-                        <i class="fas fa-location-arrow"></i> ניווט ב-Google Maps
-                    </a>
-                </div>
-            </div>
-
-            <!-- Social Media Card -->
-            <div style="max-width: 960px; margin: 0 auto 36px auto;">
-                <div class="card" style="padding: 30px 36px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;">
-                    <div>
-                        <h3 style="margin-bottom:6px;">עקבו ברשתות החברתיות</h3>
-                        <p style="margin:0; color:var(--text-muted);">תמונות טיפולים, טיפים מקצועיים ועדכונים שוטפים מהקליניקה.</p>
-                    </div>
-                    <div style="display:flex; gap:18px; flex-shrink:0;">
-                        <a href="https://www.instagram.com/shirleyyamin/" target="_blank" rel="noopener noreferrer" aria-label="אינסטגרם – שירלי ימין"
-                           style="display:flex; flex-direction:column; align-items:center; gap:6px; color:var(--text-muted); font-size:0.78rem; text-decoration:none; transition:color 0.2s;"
-                           onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-muted)'">
-                            <i class="fab fa-instagram" style="font-size:1.6rem;"></i>
-                            <span>אינסטגרם</span>
-                        </a>
-                        <a href="https://www.facebook.com/100063582759844/" target="_blank" rel="noopener noreferrer" aria-label="פייסבוק – שירלי ימין"
-                           style="display:flex; flex-direction:column; align-items:center; gap:6px; color:var(--text-muted); font-size:0.78rem; text-decoration:none; transition:color 0.2s;"
-                           onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-muted)'">
-                            <i class="fab fa-facebook" style="font-size:1.6rem;"></i>
-                            <span>פייסבוק</span>
-                        </a>
-                        <a href="https://www.tiktok.com/@shirley.y" target="_blank" rel="noopener noreferrer" aria-label="טיקטוק – שירלי ימין"
-                           style="display:flex; flex-direction:column; align-items:center; gap:6px; color:var(--text-muted); font-size:0.78rem; text-decoration:none; transition:color 0.2s;"
-                           onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-muted)'">
-                            <i class="fab fa-tiktok" style="font-size:1.6rem;"></i>
-                            <span>טיקטוק</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Map Container -->
-            <div class="card" style="max-width: 960px; margin: 0 auto; padding: 0; overflow: hidden;">
-                <div style="padding: 24px 30px; border-bottom: 1px solid var(--border-soft); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-                    <div>
-                        <h4 style="margin: 0; color: var(--text-main);"><i class="fas fa-map" style="color:var(--gold-dark); margin-left:8px;"></i> מפת הגעה לקליניקה</h4>
-                    </div>
-                    <span style="font-size: 0.88rem; color: var(--text-light);">שדרות מנחם בגין 56, כפר יונה</span>
-                </div>
-                <div style="width: 100%; height: 420px;">
-                    <iframe src="https://www.google.com/maps?q=Menachem+Begin+Ave+56,+Kfar+Yona&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" title="מיקום קליניקת שירלי ימין"></iframe>
-                </div>
-            </div>
+    <!-- INFO GRID -->
+    <section class="section section--bone" aria-labelledby="infoTitle">
+      <div class="shell">
+        <header class="section__header" data-reveal="up">
+          <h2 id="infoTitle" class="section__title">כל מה שצריך לדעת.</h2>
+        </header>
+        <div class="info-grid" data-reveal="stagger" data-stagger="120">
+          <div class="info-col glass-card magnetic">
+            <h3>נגישות</h3>
+            <p>הקליניקה נגישה במלואה לכיסאות גלגלים. כניסה ללא מדרגות, מעברים רחבים וחדר טיפולים מותאם.</p>
+          </div>
+          <div class="info-col glass-card magnetic">
+            <h3>חניה</h3>
+            <p>חניה חופשית ברחוב מנחם בגין ובחניונים הסמוכים. אין צורך בתו חניה אזורי.</p>
+          </div>
+          <div class="info-col glass-card magnetic">
+            <h3>תשלום</h3>
+            <p>מזומן, ביט, העברה בנקאית. התשלום מתבצע בקליניקה לאחר הטיפול.</p>
+          </div>
         </div>
+
+        <div class="hours glass-card magnetic" style="margin-block-start: 24px; max-width: 400px;" data-reveal="up">
+          <h3 style="margin-block-end: 16px;">שעות פעילות מפורטות</h3>
+          <div class="hours">
+            <div><span>יום א׳</span><span><bdi dir="ltr">09:00–19:00</bdi></span></div>
+            <div><span>יום ב׳</span><span><bdi dir="ltr">09:00–19:00</bdi></span></div>
+            <div><span>יום ג׳</span><span><bdi dir="ltr">09:00–19:00</bdi></span></div>
+            <div><span>יום ד׳</span><span><bdi dir="ltr">09:00–19:00</bdi></span></div>
+            <div><span>יום ה׳</span><span><bdi dir="ltr">09:00–19:00</bdi></span></div>
+            <div><span>יום ו׳</span><span class="hours__closed">סגור</span></div>
+            <div><span>יום שבת</span><span class="hours__closed">סגור</span></div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <div class="logo mb-2" style="margin-bottom: 16px;">
-                        <span class="logo-main-he">שירלי ימין</span>
-                        <span class="logo-sub-en">Medical Esthetic</span>
-                    </div>
-                    <p>קליניקת M.E.C בכפר יונה – קוסמטיקה רפואית מתקדמת, טיפולי פנים, פדיקור רפואי ושיקום העור. כל הטיפולים ניתנים באופן אישי על ידי שירלי ימין.</p>
-                </div>
+    <!-- WHATSAPP FORM -->
+    <section class="section" aria-labelledby="formTitle">
+      <div class="shell">
+        <header class="section__header" data-reveal="up">
+          <h2 id="formTitle" class="section__title">שלחי לי הודעה.</h2>
+          <p>מלאי את הפרטים ואחזור אלייך בוואטסאפ בהקדם האפשרי.</p>
+        </header>
 
-                <div class="footer-col">
-                    <h4>ניווט באתר</h4>
-                    <ul class="footer-links">
-                        <li><a href="index.html">דף הבית</a></li>
-                        <li><a href="about.html">אודות שירלי</a></li>
-                        <li><a href="treatments.html">תפריט טיפולים</a></li>
-                        <li><a href="pricing.html">מחירון טיפולים</a></li>
-                        <li><a href="shop.html">חנות מוצרים</a></li>
-                        <li><a href="contact.html">צור קשר</a></li>
-                    </ul>
-                </div>
+        <form class="wa-form glass-card" data-wa-form data-wa-subject="פנייה חדשה מהאתר" data-reveal="up">
+          <div class="field">
+            <label for="contactName">שם מלא *</label>
+            <input type="text" id="contactName" name="name" required autocomplete="name" data-label="שם">
+          </div>
+          <div class="field">
+            <label for="contactPhone">טלפון *</label>
+            <input type="tel" id="contactPhone" name="phone" required autocomplete="tel" dir="ltr" data-label="טלפון">
+          </div>
+          <div class="field field--full">
+            <label for="contactMessage">מה תרצי לשאול או לספר? *</label>
+            <textarea id="contactMessage" name="message" required rows="5" data-label="הודעה"></textarea>
+          </div>
+          <div class="wa-form__actions">
+            <button type="submit" class="btn btn--primary btn--lg magnetic"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>שליחה בוואטסאפ</span></button>
+            <span class="wa-form__note">הטופס פותח שיחת וואטסאפ עם הפרטים שמילאת — רק נשאר ללחוץ "שלח"</span>
+          </div>
+        </form>
+      </div>
+    </section>
 
-                <div class="footer-col">
-                    <h4>יצירת קשר ורשתות</h4>
-                    <ul class="footer-contact">
-                        <li><i class="fas fa-map-marker-alt"></i> שדרות מנחם בגין 56, כפר יונה</li>
-                        <li><i class="fas fa-phone"></i> <a href="tel:0544410760">054-441-0760</a></li>
-                        <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/972544410760" target="_blank" rel="noopener noreferrer">וואטסאפ אישי</a></li>
-                    </ul>
-
-                    <div class="footer-social-icons">
-                        <a href="https://www.instagram.com/shirleyyamin/" target="_blank" rel="noopener noreferrer" aria-label="אינסטגרם – שירלי ימין"><i class="fab fa-instagram"></i></a>
-                        <a href="https://www.facebook.com/100063582759844/" target="_blank" rel="noopener noreferrer" aria-label="פייסבוק – שירלי ימין"><i class="fab fa-facebook"></i></a>
-                        <a href="https://www.tiktok.com/@shirley.y" target="_blank" rel="noopener noreferrer" aria-label="טיקטוק – שירלי ימין"><i class="fab fa-tiktok"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p class="price-disclaimer" style="margin: 0; padding: 0; background: none; border: none; font-size: 0.85rem;">
-                    מחיר התחלתי – עלול להשתנות לפי מצב רפואי וייעוץ אישי של שירלי ימין.
-                </p>
-                <p style="margin: 0;">כל הזכויות שמורות &copy; 2026 M.E.C – שירלי ימין</p>
-            </div>
+    <!-- MAP -->
+    <section class="section section--flush" aria-labelledby="mapTitle">
+      <div class="shell">
+        <div class="map-frame glass-card" style="min-height: 480px; border-radius: 0; border: none;" data-reveal="up">
+          <iframe
+            title="מפת הגעה לקליניקת M.E.C, שדרות מנחם בגין 56, כפר יונה"
+            src="https://www.google.com/maps?q=%D7%A9%D7%93%D7%A8%D7%95%D7%AA%20%D7%9E%D7%A0%D7%97%D7%9D%20%D7%91%D7%92%D7%99%D7%9F%2056%2C%20%D7%9B%D7%A4%D7%A8%20%D7%99%D7%95%D7%A0%D7%94&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="filter: grayscale(1) contrast(0.95);"></iframe>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <script src="nav.js"></script>
+    <!-- CLOSE CTA -->
+    <section class="close section--dark" aria-labelledby="closeTitle">
+      <div class="shell">
+        <div class="close__content" data-reveal="up">
+          <h2 id="closeTitle" class="section__title">מעדיפה לדבר?<br><span class="accent">אני זמינה.</span></h2>
+          <p>השיחה הראשונה היא תמיד אישית, בלי התחייבות.</p>
+          <div class="close__actions">
+            <a class="btn btn--light btn--lg magnetic" href="tel:0544410760"><i class="fas fa-phone" aria-hidden="true"></i><span>התקשרי עכשיו</span></a>
+            <a class="btn btn--ghost-light btn--lg magnetic" href="https://wa.me/972544410760?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%99%D7%A8%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%90%D7%99%D7%A9%D7%99." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>שיחה בוואטסאפ</span></a>
+          </div>
+          <p class="close__foot">שדרות מנחם בגין 56, כפר יונה · 054-441-0760</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-slot"></div>
+
+  <script src="products.js"></script>
+  <script src="site.js"></script>
+  <script type="module" src="luxury-v3.js"></script>
 </body>
 </html>

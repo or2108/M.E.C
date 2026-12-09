@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060908">
+  <title>מוצר | M.E.C — שירלי ימין</title>
+  <meta name="description" content="פירוט מוצר פרא-רפואי מקליניקת M.E.C בכפר יונה. הזמנה לאיסוף אישי באישור בוואטסאפ.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;600;700&family=Heebo:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="luxury-v3.css">
+    <script>
+    document.documentElement.classList.add('js');
+    window.setTimeout(function () {
+      if (!document.documentElement.classList.contains('js-ready')) {
+        document.documentElement.classList.remove('js');
+      }
+    }, 2200);
+  </script>
+
+<script type="importmap">
+  { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">דילוג לתוכן הראשי</a>
+  <div id="header-slot"></div>
+
+  <main id="main">
+    <section class="product-detail">
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="מיקום בעץ האתר">
+          <a href="index.html">הבית</a><i class="fas fa-chevron-left" aria-hidden="true"></i>
+          <a href="shop.html">חנות</a><i class="fas fa-chevron-left" aria-hidden="true"></i>
+          <span id="crumbName">מוצר</span>
+        </nav>
+        <div class="product-detail__grid" id="productWrap" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section section--tight related" id="relatedSection" hidden aria-labelledby="relatedTitle">
+      <div class="shell">
+        <div class="shop-strip__head">
+          <h2 id="relatedTitle">עוד מהמותג.</h2>
+          <a class="link-arrow" href="shop.html">לכל המוצרים <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+        </div>
+        <div class="grid-4" id="relatedGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script src="products.js"></script>
+  <script src="site.js"></script>
+  <script type="module" src="luxury-v3.js"></script>
+  <script>
+    (function () {
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      function init() {
+        var wrap = document.getElementById("productWrap");
+        if (!wrap || !window.MEC) return;
+        var id = new URLSearchParams(location.search).get("id");
+        var p = id ? MEC.getProduct(id) : null;
+
+        if (!p) {
+          wrap.innerHTML =
+            '<div class="shop-empty" style="grid-column:1/-1;padding-block:80px">' +
+            '<i class="fas fa-box-open" aria-hidden="true"></i>' +
+            "<h1 style=\"font-size:2rem\">המוצר לא נמצא</h1>" +
+            "<p>ייתכן שהקישור השתנה. אפשר לחזור לחנות ולבחור מהקטלוג המלא.</p>" +
+            '<a class="btn btn--outline btn--sm mt-3" href="shop.html">חזרה לחנות</a></div>';
+          return;
+        }
+
+        document.title = p.name + " · " + p.brand + " | M.E.C";
+        var desc = p.fullDescription || p.description || "";
+        var meta = document.querySelector('meta[name="description"]');
+        if (meta) meta.setAttribute("content", desc.slice(0, 155));
+        var crumb = document.getElementById("crumbName");
+        if (crumb) crumb.textContent = p.name;
+
+        wrap.innerHTML =
+          '<div class="product-media"><img src="' + MEC.productSrc(p) + '" alt="' + esc(p.name) + '" width="700" height="700"></div>' +
+          '<div class="product-info">' +
+          '<div class="brand-line">' + esc(p.brand) + '<span aria-hidden="true">·</span><a href="shop.html?brand=' + encodeURIComponent(p.brand) + '" style="text-decoration:underline;text-underline-offset:3px">לכל המוצרים</a></div>' +
+          '<h1>' + esc(p.name) + "</h1>" +
+          '<div class="price-line"><span class="price">' + MEC.money(p.price) + "</span>" +
+          (p.volume ? '<span class="vol">' + esc(p.volume) + "</span>" : "") +
+          "</div>" +
+          '<p class="desc">' + esc(desc) + "</p>" +
+          '<div class="buy-row">' +
+          '<div class="qty" role="group" aria-label="כמות">' +
+          '<button type="button" id="qtyMinus" aria-label="הפחתת כמות"><i class="fas fa-minus" aria-hidden="true"></i></button>' +
+          '<span id="qtyVal">1</span>' +
+          '<button type="button" id="qtyPlus" aria-label="הוספת כמות"><i class="fas fa-plus" aria-hidden="true"></i></button>' +
+          "</div>" +
+          '<button class="btn btn--lg" type="button" id="addToCart"><i class="fas fa-bag-shopping" aria-hidden="true"></i> הוספה לסל</button>' +
+          "</div>" +
+          '<div class="buy-note"><i class="fas fa-circle-check" aria-hidden="true"></i> איסוף אישי מהקליניקה · תשלום בקליניקה · אישור בוואטסאפ</div>' +
+          '<a class="btn btn--outline btn--block" style="margin-block-end:26px" href="https://wa.me/972544410760?text=' +
+          encodeURIComponent("היי שירלי, אשמח לייעוץ לגבי " + p.name + " (" + p.brand + ").") +
+          '" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> שאלה על המוצר בוואטסאפ</a>' +
+          '<div class="spec">' +
+          (p.usage ? '<details open><summary>אופן שימוש</summary><p>' + esc(p.usage) + "</p></details>" : "") +
+          (p.ingredients ? "<details><summary>רכיבים מרכזיים</summary><p>" + esc(p.ingredients) + "</p></details>" : "") +
+          "<details><summary>איסוף והחזרות</summary><p>המוצר נאסף מהקליניקה בכפר יונה לאחר אישור זמינות בוואטסאפ. מוצרים שנפתחו אינם ניתנים להחזרה מטעמי היגיינה; אם משהו לא מתאים — דברי איתי ואמצא פתרון.</p></details>" +
+          "</div></div>";
+
+        var qty = 1;
+        var qtyVal = document.getElementById("qtyVal");
+        document.getElementById("qtyMinus").addEventListener("click", function () {
+          qty = Math.max(1, qty - 1); qtyVal.textContent = qty;
+        });
+        document.getElementById("qtyPlus").addEventListener("click", function () {
+          qty = Math.min(20, qty + 1); qtyVal.textContent = qty;
+        });
+        document.getElementById("addToCart").addEventListener("click", function () {
+          MEC.addToCart(p.id, qty);
+        });
+
+        var related = (window.products || []).filter(function (x) {
+          return x.brand === p.brand && x.id !== p.id;
+        }).slice(0, 4);
+        if (related.length) {
+          document.getElementById("relatedSection").hidden = false;
+          document.getElementById("relatedGrid").innerHTML = related.map(MEC.productCard).join("");
+        }
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+      else init();
+    })();
+  </script>
+</body>
+</html>

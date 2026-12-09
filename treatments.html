@@ -1,266 +1,390 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-type="service" data-site-kind="other" data-page-kind="service">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>תפריט טיפולים רפואיים | M.E.C – שירלי ימין</title>
-    <meta name="description" content="תפריט טיפולי קוסמטיקה רפואית מתקדמת של שירלי ימין בכפר יונה – טיפולי פנים קלאסיים, פדיקור רפואי, שיקום אקנה ופיגמנטציה, ואנטי אייג'ינג.">
-    <link rel="stylesheet" href="shared.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060908">
+  <meta name="page-type" content="service">
+  <meta name="site-kind" content="other">
+  <title>תפריט טיפולים | M.E.C — קוסמטיקה רפואית בכפר יונה</title>
+  <meta name="description" content="טיפולי פנים, אנטי אייג'ינג, אקנה ופיגמנטציה, פדיקור רפואי, ציפורן חודרנית וטיפול עיניים וצוואר — פרוטוקולים אישיים בקליניקת M.E.C בכפר יונה.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;600;700&family=Heebo:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="luxury-v3.css">
+
+      <script>
+    document.documentElement.classList.add('js');
+    window.setTimeout(function () {
+      if (!document.documentElement.classList.contains('js-ready')) {
+        document.documentElement.classList.remove('js');
+      }
+    }, 2200);
+  </script>
+
+<script type="importmap">
+  { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">דילוג לתוכן הראשי</a>
+  <div id="header-slot"></div>
 
-    <!-- Fixed Top Navigation Wrapper -->
-    <div class="header-wrapper">
-        <div class="personal-notice-top">
-            כל הטיפולים מבוצעים באופן אישי על ידי <strong>שירלי ימין</strong> בלבד.
+  <main id="main">
+    <!-- PAGE HERO -->
+    <section class="page-hero" data-enter>
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="מיקום בעץ האתר" data-reveal="up">
+          <a href="index.html" class="magnetic">הבית</a><i class="fas fa-chevron-left" aria-hidden="true"></i><span>טיפולים</span>
+        </nav>
+        <div class="page-hero__grid">
+          <div data-reveal="up">
+            <h1>מה שבאמת<br>עוזר לעור.</h1>
+            <p>
+              שישה מסלולי טיפול, אבל אין שני עורים זהים. כל פרוטוקול נבנה אחרי אבחון,
+              ומבוצע אישית על ידי שירלי ימין.
+            </p>
+          </div>
+          <div class="page-hero__aside" data-reveal="right">
+            <span class="big">6 מסלולים</span>
+            <span class="small">מחירי התחלה · המחיר הסופי לאחר אבחון</span>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <header class="site-header">
-            <div class="container header-inner">
-                <a href="index.html" class="logo" aria-label="שירלי ימין - דף הבית">
-                    <span class="logo-main-he">שירלי ימין</span>
-                    <span class="logo-sub-en">Medical Esthetic</span>
-                </a>
-
-                <nav class="desktop-nav" aria-label="תפריט ראשי">
-                    <a href="index.html">הבית</a>
-                    <a href="about.html">אודות</a>
-                    <a href="treatments.html" class="active">טיפולים</a>
-                    <a href="pricing.html">מחירון</a>
-                    <a href="shop.html">חנות מוצרים</a>
-                    <a href="contact.html">צור קשר</a>
-                </nav>
-
-                <div class="header-actions">
-                    <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לתאם%20תור%20בקליניקה." target="_blank" rel="noopener noreferrer" class="btn-header-cta" aria-label="תיאום תור בוואטסאפ">
-                        <i class="fab fa-whatsapp"></i> <span class="cta-text-full">לתיאום תור</span><span class="cta-text-short">תור</span>
-                    </a>
-                    <button class="cart-btn" aria-label="פתיחת סל הקניות" type="button">
-                        <i class="fas fa-shopping-bag"></i>
-                        <span id="cartCount" class="badge">0</span>
-                    </button>
-                    <button class="menu-trigger" aria-label="פתח תפריט ניווט" type="button">
-                        <div class="hamburger">
-                            <span></span>
-                            <span></span>
-                        </div>
-                    </button>
-                </div>
-            </div>
+    <!-- TREATMENTS ACCORDION -->
+    <section class="section" aria-labelledby="treatTitle">
+      <div class="shell">
+        <header class="section__header" data-reveal="up">
+          <h2 id="treatTitle" class="section__title">התפריט המלא.</h2>
+          <div class="section__note">
+            <p>לחצי על כל טיפול כדי לפתוח את הפירוט, מה כולל ומה מתאים. לתיאום — ישירות מולי.</p>
+          </div>
         </header>
-    </div>
 
-    <!-- Mobile Drawer -->
-    <div class="mobile-nav-overlay"></div>
-    <div class="mobile-nav-drawer">
-        <div>
-            <div class="drawer-top">
-                <div class="logo">
-                    <span class="logo-main-he">שירלי ימין</span>
-                    <span class="logo-sub-en">Medical Esthetic</span>
+        <div class="acc-list" data-reveal="stagger" data-stagger="100">
+          <!-- 01: טיפול פנים קלאסי -->
+          <div class="acc glass-card magnetic is-open">
+            <h3 style="margin:0">
+              <button class="acc__btn" type="button" aria-expanded="true" aria-controls="acc-face">
+                <span class="acc__num">01</span>
+                <span class="acc__name">טיפול פנים קלאסי
+                  <span class="acc__tag">טיפוח עור הפנים</span>
+                </span>
+                <span class="acc__short">ניקוי עמוק, פילינג מותאם והזנה — הבסיס לעור בריא.</span>
+                <span class="acc__price">₪350<small>מחיר התחלה</small></span>
+                <span class="acc__plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
+              </button>
+            </h3>
+            <div class="acc__panel" id="acc-face" style="display: block;">
+              <div>
+                <div class="acc__inner">
+                  <div>
+                    <p>
+                      הטיפול היסודי שמחזיר לעור את האיזון: ניקוי עמוק ופילינג אנזימטי או ביולוגי
+                      בהתאמה לסוג העור, ניקוז לימפטי עדין, מסכה והזנה אינטנסיבית בוויטמינים
+                      ובנוגדי חמצון. מתאים כתחזוקה שוטפת או כהתחלה חדשה.
+                    </p>
+                    <ul class="acc__includes">
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> אבחון עור לפני הטיפול</li>
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> ניקוי עמוק ופילינג מותאם אישית</li>
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> ניקוז לימפטי ומסכה מזינה</li>
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> התאמת שגרת טיפוח ביתית</li>
+                    </ul>
+                  </div>
+                  <div class="acc__side">
+                    <div class="acc__meta">
+                      <div><span>משך טיפול</span><b>60–75 דק׳</b></div>
+                      <div><span>תדירות מומלצת</span><b>כל 4–6 שבועות</b></div>
+                      <div><span>מתאים ל</span><b>כל סוגי העור</b></div>
+                    </div>
+                    <a class="btn btn--primary btn--sm magnetic" href="booking.html?service=face"><span>לקביעת טיפול פנים</span><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+                  </div>
                 </div>
-                <button class="drawer-close" aria-label="סגור תפריט" type="button"><i class="fas fa-times"></i></button>
+              </div>
             </div>
-            <nav class="drawer-nav">
-                <a href="index.html">הבית</a>
-                <a href="about.html">אודות</a>
-                <a href="treatments.html" class="active">טיפולים</a>
-                <a href="pricing.html">מחירון</a>
-                <a href="shop.html">חנות מוצרים</a>
-                <a href="contact.html">צור קשר</a>
-            </nav>
-        </div>
-        <div class="drawer-footer">
-            <p><i class="fas fa-map-marker-alt"></i> שדרות מנחם בגין 56, כפר יונה</p>
-            <p><i class="fas fa-phone"></i> <a href="tel:0544410760">054-441-0760</a></p>
-            <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לתאם%20תור%20בקליניקה." target="_blank" rel="noopener noreferrer" class="btn btn-wa mt-2" style="width:100%; padding:12px;">
-                <i class="fab fa-whatsapp"></i> תיאום תור בוואטסאפ
-            </a>
-        </div>
-    </div>
+          </div>
 
-    <!-- Page Header -->
-    <section class="section" style="padding-top: calc(150px + env(safe-area-inset-top)); padding-bottom: 50px;">
-        <div class="container">
-            <div class="section-heading reveal">
-                <span class="eyebrow">Medical Aesthetics</span>
-                <h1>תפריט טיפולים רפואיים</h1>
-                <p>טיפולים אישיים, מעמיקים ומבוססי מדע לשיקום, בריאות והצערת העור.</p>
+          <!-- 02: פדיקור רפואי משולב -->
+          <div class="acc glass-card magnetic">
+            <h3 style="margin:0">
+              <button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-pedi">
+                <span class="acc__num">02</span>
+                <span class="acc__name">פדיקור רפואי משולב
+                  <span class="acc__tag">פדיקור פרא-רפואי</span>
+                </span>
+                <span class="acc__short">טיפול בעור סדוק, יבלות ועומסים עם תכשירי PHARM FOOT.</span>
+                <span class="acc__price">₪250<small>מחיר התחלה</small></span>
+                <span class="acc__plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
+              </button>
+            </h3>
+            <div class="acc__panel" id="acc-pedi">
+              <div>
+                <div class="acc__inner">
+                  <div>
+                    <p>
+                      טיפול מקצועי ומקיף בבעיות עור כף הרגל — עור סדוק, יבלות, עומסים ושיקום
+                      הציפורן — תוך שימוש בלעדי בתכשירי PHARM FOOT. החיטוי, ההחלמה וההקלה
+                      מגיעים יחד, עם הדרכה לשמירה על התוצאה.
+                    </p>
+                    <ul class="acc__includes">
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> בדיקה ואבחון מצב כף הרגל</li>
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> הסרת עור סדוק ויבלות</li>
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> טיפול ושיקום הציפורן</li>
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> תכשירי PHARM FOOT לשיקום מהיר</li>
+                    </ul>
+                  </div>
+                  <div class="acc__side">
+                    <div class="acc__meta">
+                      <div><span>משך טיפול</span><b>60 דק׳</b></div>
+                      <div><span>תדירות מומלצת</span><b>כל 6–8 שבועות</b></div>
+                      <div><span>מתאים ל</span><b>עור סדוק, יבלות, ציפורן</b></div>
+                    </div>
+                    <a class="btn btn--primary btn--sm magnetic" href="booking.html?service=pedicure"><span>לקביעת פדיקור רפואי</span><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+                  </div>
+                </div>
+              </div>
             </div>
+          </div>
+
+          <!-- 03: אנטי אייג'ינג פרימיום -->
+          <div class="acc glass-card magnetic">
+            <h3 style="margin:0">
+              <button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-anti">
+                <span class="acc__num">03</span>
+                <span class="acc__name">אנטי אייג'ינג פרימיום
+                  <span class="acc__tag">מיצוק וחידוש</span>
+                </span>
+                <span class="acc__short">קולגן, פפטידים וחומצה היאלורונית למיצוק העור.</span>
+                <span class="acc__price">₪550<small>מחיר התחלה</small></span>
+                <span class="acc__plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
+              </button>
+            </h3>
+            <div class="acc__panel" id="acc-anti">
+              <div>
+                <div class="acc__inner">
+                  <div>
+                    <p>
+                      טיפול עוצמתי לעידוד ייצור קולגן ואלסטין, החדרת פפטידים ביו-ממטיים,
+                      חומצה היאלורונית וויטמינים מרוכזים. מיועד לשיפור מרקם העור, מתיחה עדינה
+                      והפחתת עומק הקמטוטים — עם תוצאה שממשיכה להשתפר בין טיפולים.
+                    </p>
+                    <ul class="acc__includes">
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> אבחון קמטים ואובדן אלסטיות</li>
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> פפטידים וחומצה היאלורונית</li>
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> עיסוי לימפטי ומיצוק</li>
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> פרוטוקול סדרתי מותאם</li>
+                    </ul>
+                  </div>
+                  <div class="acc__side">
+                    <div class="acc__meta">
+                      <div><span>משך טיפול</span><b>75–90 דק׳</b></div>
+                      <div><span>תדירות מומלצת</span><b>סדרה של 4–6 טיפולים</b></div>
+                      <div><span>מתאים ל</span><b>קמטים, מרקם, אובדן נפח</b></div>
+                    </div>
+                    <a class="btn btn--primary btn--sm magnetic" href="booking.html?service=antiaging"><span>לקביעת אנטי אייג'ינג</span><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04: אקנה ופיגמנטציה -->
+          <div class="acc glass-card magnetic">
+            <h3 style="margin:0">
+              <button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-acne">
+                <span class="acc__num">04</span>
+                <span class="acc__name">אקנה ופיגמנטציה
+                  <span class="acc__tag">פתרונות דרמטולוגיים</span>
+                </span>
+                <span class="acc__short">אבחון גורמי הפצעים או הכתמים ופרוטוקול AHA/BHA מבוקר.</span>
+                <span class="acc__price">₪400<small>מחיר התחלה</small></span>
+                <span class="acc__plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
+              </button>
+            </h3>
+            <div class="acc__panel" id="acc-acne">
+              <div>
+                <div class="acc__inner">
+                  <div>
+                    <p>
+                      אבחון מעמיק של הגורמים להופעת הפצעים או הכתמים, וטיפול בפרוטוקולים פעילים
+                      ומבוקרים — חומצות AHA/BHA, תכשירי הבהרה בטוחים ואיזון בלוטות החלב.
+                      המטרה היא לא רק "להעלים" אלא לשקם את מחסום ההגנה של העור.
+                    </p>
+                    <ul class="acc__includes">
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> אבחון סוג האקנה והפיגמנטציה</li>
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> פילינג כימי מבוקר</li>
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> הרגעה ואיזון העור</li>
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> ליווי ושגרת בית מתאימה</li>
+                    </ul>
+                  </div>
+                  <div class="acc__side">
+                    <div class="acc__meta">
+                      <div><span>משך טיפול</span><b>60 דק׳</b></div>
+                      <div><span>תדירות מומלצת</span><b>כל 3–4 שבועות</b></div>
+                      <div><span>מתאים ל</span><b>אקנה, כתמים, עור לא מאוזן</b></div>
+                    </div>
+                    <a class="btn btn--primary btn--sm magnetic" href="booking.html?service=acne"><span>לקביעת טיפול</span><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 05: שיקום ציפורן חודרנית -->
+          <div class="acc glass-card magnetic">
+            <h3 style="margin:0">
+              <button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-nail">
+                <span class="acc__num">05</span>
+                <span class="acc__name">שיקום ציפורן חודרנית
+                  <span class="acc__tag">טכנולוגיית סילבר</span>
+                </span>
+                <span class="acc__short">שחרור לחץ וכאב ללא ניתוח, עם חיטוי והדרכה.</span>
+                <span class="acc__price">₪180<small>מחיר התחלה</small></span>
+                <span class="acc__plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
+              </button>
+            </h3>
+            <div class="acc__panel" id="acc-nail">
+              <div>
+                <div class="acc__inner">
+                  <div>
+                    <p>
+                      שיטה מתקדמת ועדינה לפתרון בעיות ציפורן חודרנית ומניעת ניתוחים או פעולות
+                      פולשניות. שחרור מיידי של הלחץ והכאב, חיטוי אנטי-בקטריאלי, שיקום מנח
+                      הציפורן והדרכה לשמירה על התוצאה לאורך זמן.
+                    </p>
+                    <ul class="acc__includes">
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> אבחון מצב הציפורן והעור</li>
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> שחרור לחץ ללא ניתוח</li>
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> חיטוי אנטי-בקטריאלי</li>
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> הנחיות לשמירה על התוצאה</li>
+                    </ul>
+                  </div>
+                  <div class="acc__side">
+                    <div class="acc__meta">
+                      <div><span>משך טיפול</span><b>30–45 דק׳</b></div>
+                      <div><span>תדירות מומלצת</span><b>לפי הצורך</b></div>
+                      <div><span>מתאים ל</span><b>ציפורן חודרנית, כאב ולחץ</b></div>
+                    </div>
+                    <a class="btn btn--primary btn--sm magnetic" href="booking.html?service=nail"><span>לקביעת טיפול בציפורן</span><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 06: עיניים וצוואר ממוקד -->
+          <div class="acc glass-card magnetic">
+            <h3 style="margin:0">
+              <button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-eyes">
+                <span class="acc__num">06</span>
+                <span class="acc__name">עיניים וצוואר ממוקד
+                  <span class="acc__tag">טיפוח משלים</span>
+                </span>
+                <span class="acc__short">הפחתת נפיחות ועיגולים כהים באזור העדין.</span>
+                <span class="acc__price">₪280<small>מחיר התחלה</small></span>
+                <span class="acc__plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
+              </button>
+            </h3>
+            <div class="acc__panel" id="acc-eyes">
+              <div>
+                <div class="acc__inner">
+                  <div>
+                    <p>
+                      פרוטוקול ייעודי לאזור העדין — הפחתת נפיחות, עיגולים כהים וקמטוטים.
+                      החדרת פפטידים וחומצה היאלורונית בטכניקות עיסוי לימפטיות לשיפור מרקם
+                      ומיצוק, בעדינות שמתאימה לעור הדק סביב העיניים ולצוואר.
+                    </p>
+                    <ul class="acc__includes">
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> אבחון אזור העיניים והצוואר</li>
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> פפטידים וחומצה היאלורונית</li>
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> עיסוי לימפטי ומיצוק</li>
+                      <li><i class="fas fa-circle" aria-hidden="true"></i> התאמת טיפוח ביתי לאזור</li>
+                    </ul>
+                  </div>
+                  <div class="acc__side">
+                    <div class="acc__meta">
+                      <div><span>משך טיפול</span><b>45 דק׳</b></div>
+                      <div><span>תדירות מומלצת</span><b>כל 3–4 שבועות</b></div>
+                      <div><span>מתאים ל</span><b>נפיחות, עיגולים כהים, קמטוטים</b></div>
+                    </div>
+                    <a class="btn btn--primary btn--sm magnetic" href="booking.html?service=eyes"><span>לקביעת טיפול</span><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+
+        <p class="price-note" data-reveal="up">
+          <strong>חשוב לדעת:</strong> המחירים הם מחירי התחלה לטיפול בודד. המחיר הסופי נקבע במעמד
+          האבחון האישי, בהתאם למצב העור, למורכבות המקרה ולמספר המפגשים המומלץ.
+        </p>
+      </div>
     </section>
 
-    <!-- Treatments Grid (Typographic Minimalist Layout, No Stock Photos) -->
-    <section class="section-sm">
-        <div class="container reveal">
-            <div class="treatments-grid">
-                <!-- Treatment 1 -->
-                <div class="treatment-card-minimal">
-                    <span class="treatment-badge-tag">טיפוח עור הפנים</span>
-                    <h3>טיפול פנים קלאסי</h3>
-                    <p class="treatment-desc">
-                        טיפול יסודי הכולל ניקוי עמוק, התאמת פילינג אישי (אנזימטי / ביולוגי), ניקוז עדין והזנה עמוקה של העור בחומרי לחות ונוגדי חמצון. מותיר את העור נקי, רענן וקורן.
-                    </p>
-                    <div style="font-size:0.86rem; color:var(--text-light); margin-bottom:16px;">
-                        <i class="fas fa-check" style="color:var(--gold-dark); margin-left:6px;"></i> מתאים לכל סוגי העור ומומלץ לתחזוקה שוטפת
-                    </div>
-                    <div class="treatment-price-row">
-                        <div>
-                            <span class="price-subtitle">מחיר התחלתי</span>
-                            <div class="treatment-price">₪350</div>
-                        </div>
-                        <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לקבוע%20תור%20לטיפול%20פנים%20קלאסי." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">
-                            קביעת תור
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Treatment 2 -->
-                <div class="treatment-card-minimal">
-                    <span class="treatment-badge-tag">פדיקור פרא-רפואי</span>
-                    <h3>פדיקור רפואי משולב</h3>
-                    <p class="treatment-desc">
-                        טיפול מקצועי מקיף בבעיות עור כף הרגל, עור סדוק, יבלות ועומסים, תוך שימוש בלעדי בתכשירי האיכות של חברת PHARM FOOT להחלמה מהירה, חיטוי ושיקום העור.
-                    </p>
-                    <div style="font-size:0.86rem; color:var(--text-light); margin-bottom:16px;">
-                        <i class="fas fa-check" style="color:var(--gold-dark); margin-left:6px;"></i> סטריליות קפדנית והקלה מיידית
-                    </div>
-                    <div class="treatment-price-row">
-                        <div>
-                            <span class="price-subtitle">מחיר התחלתי</span>
-                            <div class="treatment-price">₪250</div>
-                        </div>
-                        <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לקבוע%20תור%20לפדיקור%20רפואי%20משולב." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">
-                            קביעת תור
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Treatment 3 -->
-                <div class="treatment-card-minimal">
-                    <span class="treatment-badge-tag">אנטי אייג'ינג ומיצוק</span>
-                    <h3>טיפול אנטי אייג'ינג פרימיום</h3>
-                    <p class="treatment-desc">
-                        טיפול עוצמתי לעידוד ייצור קולגן ואלסטין, החדרת פפטידים ביו-ממטיים, חומצה היאלורונית וויטמינים מרוכזים לשיפור מרקם העור, מתיחה עדינה והפחתת עומק הקמטוטים.
-                    </p>
-                    <div style="font-size:0.86rem; color:var(--text-light); margin-bottom:16px;">
-                        <i class="fas fa-check" style="color:var(--gold-dark); margin-left:6px;"></i> תוצאות נראות לעין כבר מהטיפול הראשון
-                    </div>
-                    <div class="treatment-price-row">
-                        <div>
-                            <span class="price-subtitle">מחיר התחלתי</span>
-                            <div class="treatment-price">₪550</div>
-                        </div>
-                        <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לקבוע%20תור%20לטיפול%20אנטי%20אייג'ינג%20פרימיום." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">
-                            קביעת תור
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Treatment 4 -->
-                <div class="treatment-card-minimal">
-                    <span class="treatment-badge-tag">פתרונות דרמטולוגיים</span>
-                    <h3>טיפול באקנה ופיגמנטציה</h3>
-                    <p class="treatment-desc">
-                        אבחון מעמיק של הגורמים להופעת הפצעים או הכתמים, וטיפול בפרוטוקולים פעילים ומבוקרים (חומצות אלפא וביתא הידרוקסיות, תכשירי הבהרה בטוחים) להרגעת דלקות ואיזון העור.
-                    </p>
-                    <div style="font-size:0.86rem; color:var(--text-light); margin-bottom:16px;">
-                        <i class="fas fa-check" style="color:var(--gold-dark); margin-left:6px;"></i> ליווי אישי והתאמת שגרת טיפוח ביתית
-                    </div>
-                    <div class="treatment-price-row">
-                        <div>
-                            <span class="price-subtitle">מחיר התחלתי</span>
-                            <div class="treatment-price">₪400</div>
-                        </div>
-                        <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לקבוע%20תור%20לטיפול%20באקנה%20או%20פיגמנטציה." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">
-                            קביעת תור
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Treatment 5 -->
-                <div class="treatment-card-minimal">
-                    <span class="treatment-badge-tag">טכנולוגיה ייחודית</span>
-                    <h3>שיקום ציפורן חודרנית (טכנולוגיית סילבר)</h3>
-                    <p class="treatment-desc">
-                        שיטה מתקדמת ועדינה לפתרון בעיות ציפורן חודרנית ומניעת ניתוחים או פעולות פולשניות. שחרור מיידי של הלחץ והכאב, חיטוי אנטי-בקטריאלי והדרכה לשמירה על התוצאה.
-                    </p>
-                    <div style="font-size:0.86rem; color:var(--text-light); margin-bottom:16px;">
-                        <i class="fas fa-check" style="color:var(--gold-dark); margin-left:6px;"></i> טיפול ממוקד ללא כאב וללא זמן החלמה
-                    </div>
-                    <div class="treatment-price-row">
-                        <div>
-                            <span class="price-subtitle">מחיר התחלתי</span>
-                            <div class="treatment-price">₪180</div>
-                        </div>
-                        <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לקבוע%20תור%20לשיקום%20ציפורן%20חודרנית." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">
-                            קביעת תור
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card centered mt-4" style="margin-top: 40px; background: var(--bg-secondary); border: none;">
-                <p class="price-disclaimer text-center" style="max-width: 650px; background: none; border: none; padding: 0;">
-                    <b>חשוב לדעת:</b> כל הטיפולים מבוצעים אך ורק על ידי שירלי ימין. המחיר הסופי נקבע במעמד האבחון האישי בהתאם למצב הרפואי וצרכי העור.
-                </p>
-                <a href="contact.html" class="btn btn-outline" style="margin-top: 16px;">
-                    לפרטי התקשרות ומיקום הקליניקה
-                </a>
-            </div>
+    <!-- BRANDS -->
+    <section class="section section--bone" aria-labelledby="brandsTitle">
+      <div class="shell">
+        <header class="section__header" data-reveal="up">
+          <h2 id="brandsTitle" class="section__title">המותגים שאני עובדת איתם.</h2>
+          <p>בחירה קפדנית של תכשירים פרא-רפואיים בריכוזים אפקטיביים, מגובים במחקר דרמטולוגי.</p>
+        </header>
+        <div class="included" style="grid-template-columns:repeat(3,minmax(0,1fr))" data-reveal="stagger" data-stagger="120">
+          <div class="glass-card magnetic">
+            <h3>Dr. Kadir</h3>
+            <p>מותג ישראלי בינלאומי עם למעלה מ-40 שנות מחקר דרמטולוגי — פפטידים, חומצות, רטינול וטכנולוגיות תאי גזע לאקנה, פיגמנטציה ואנטי אייג'ינג.</p>
+          </div>
+          <div class="glass-card magnetic">
+            <h3>PHD</h3>
+            <p>פורמולות פרא-רפואיות לשיקום עור פגוע, הבהרה, אנטי אייג'ינג והגנה מהשמש — בריכוזים קליניים ובדגש על בטיחות ותוצאות נראות.</p>
+          </div>
+          <div class="glass-card magnetic">
+            <h3>Pharm Foot</h3>
+            <p>המומחים לכף הרגל באירופה — טכנולוגיות סילבר, אוזון וקולגן לציפורן חודרנית, פטרת, עור סדוק ויבלות.</p>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <div class="logo mb-2" style="margin-bottom: 16px;">
-                        <span class="logo-main-he">שירלי ימין</span>
-                        <span class="logo-sub-en">Medical Esthetic</span>
-                    </div>
-                    <p>קליניקת M.E.C בכפר יונה – קוסמטיקה רפואית מתקדמת, טיפולי פנים, פדיקור רפואי ושיקום העור. כל הטיפולים ניתנים באופן אישי על ידי שירלי ימין.</p>
-                </div>
-
-                <div class="footer-col">
-                    <h4>ניווט באתר</h4>
-                    <ul class="footer-links">
-                        <li><a href="index.html">דף הבית</a></li>
-                        <li><a href="about.html">אודות שירלי</a></li>
-                        <li><a href="treatments.html">תפריט טיפולים</a></li>
-                        <li><a href="pricing.html">מחירון טיפולים</a></li>
-                        <li><a href="shop.html">חנות מוצרים</a></li>
-                        <li><a href="contact.html">צור קשר</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>יצירת קשר ורשתות</h4>
-                    <ul class="footer-contact">
-                        <li><i class="fas fa-map-marker-alt"></i> שדרות מנחם בגין 56, כפר יונה</li>
-                        <li><i class="fas fa-phone"></i> <a href="tel:0544410760">054-441-0760</a></li>
-                        <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/972544410760" target="_blank" rel="noopener noreferrer">וואטסאפ אישי</a></li>
-                    </ul>
-
-                    <div class="footer-social-icons">
-                        <a href="https://www.instagram.com/shirleyyamin/" target="_blank" rel="noopener noreferrer" aria-label="אינסטגרם – שירלי ימין"><i class="fab fa-instagram"></i></a>
-                        <a href="https://www.facebook.com/100063582759844/" target="_blank" rel="noopener noreferrer" aria-label="פייסבוק – שירלי ימין"><i class="fab fa-facebook"></i></a>
-                        <a href="https://www.tiktok.com/@shirley.y" target="_blank" rel="noopener noreferrer" aria-label="טיקטוק – שירלי ימין"><i class="fab fa-tiktok"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p class="price-disclaimer" style="margin: 0; padding: 0; background: none; border: none; font-size: 0.85rem;">
-                    מחיר התחלתי – עלול להשתנות לפי מצב רפואי וייעוץ אישי של שירלי ימין.
-                </p>
-                <p style="margin: 0;">כל הזכויות שמורות &copy; 2026 M.E.C – שירלי ימין</p>
-            </div>
+    <!-- CLOSE CTA -->
+    <section class="close section--dark" aria-labelledby="closeTitle">
+      <div class="shell">
+        <div class="close__content" data-reveal="up">
+          <h2 id="closeTitle" class="section__title">לא בטוחה מה מתאים?<br><span class="accent">בדיוק בשביל זה יש אבחון.</span></h2>
+          <p>ספרי לי מה מפריע, ואני אבנה את המסלול המדויק. השיחה הראשונה היא בלי התחייבות.</p>
+          <div class="close__actions">
+            <a class="btn btn--light btn--lg magnetic" href="booking.html"><span>לקביעת אבחון ותור</span><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+            <a class="btn btn--ghost-light btn--lg magnetic" href="pricing.html"><span>למחירון המלא</span></a>
+          </div>
         </div>
-    </footer>
+      </div>
+    </section>
+  </main>
 
-    <script src="nav.js"></script>
+  <div id="footer-slot"></div>
+
+  <script src="products.js"></script>
+  <script src="site.js"></script>
+  <script type="module" src="luxury-v3.js"></script>
+  <script>
+    (function () {
+      document.addEventListener("click", function (e) {
+        var btn = e.target.closest(".acc__btn");
+        if (!btn) return;
+        var acc = btn.closest(".acc");
+        var open = acc.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        var panel = acc.querySelector(".acc__panel");
+        if (panel) {
+          panel.style.display = open ? "block" : "none";
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

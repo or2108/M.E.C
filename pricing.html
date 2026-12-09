@@ -1,235 +1,228 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>מחירון טיפולים | M.E.C – שירלי ימין קוסמטיקאית רפואית</title>
-    <meta name="description" content="מחירון הטיפולים המלא של שירלי ימין בכפר יונה – טיפולי פנים קלאסיים, פדיקור רפואי, אנטי אייג'ינג, טיפול באקנה ושיקום ציפורן חודרנית.">
-    <link rel="stylesheet" href="shared.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060908">
+  <title>מחירון טיפולים 2026 | M.E.C — שירלי ימין, כפר יונה</title>
+  <meta name="description" content="מחירון טיפולי קוסמטיקה רפואית בקליניקת M.E.C בכפר יונה: טיפול פנים, פדיקור רפואי, אנטי אייג'ינג, אקנה ופיגמנטציה, ציפורן חודרנית ועיניים וצוואר.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;600;700&family=Heebo:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="luxury-v3.css">
+    <script>
+    document.documentElement.classList.add('js');
+    window.setTimeout(function () {
+      if (!document.documentElement.classList.contains('js-ready')) {
+        document.documentElement.classList.remove('js');
+      }
+    }, 2200);
+  </script>
+
+<script type="importmap">
+  { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">דילוג לתוכן הראשי</a>
+  <div id="header-slot"></div>
 
-    <!-- Fixed Top Navigation Wrapper -->
-    <div class="header-wrapper">
-        <div class="personal-notice-top">
-            כל הטיפולים מבוצעים באופן אישי על ידי <strong>שירלי ימין</strong> בלבד.
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="מיקום בעץ האתר">
+          <a href="index.html">הבית</a><i class="fas fa-chevron-left" aria-hidden="true"></i><span>מחירון</span>
+        </nav>
+        <div class="page-hero__grid">
+          <div>
+            <h1>מחירון פתוח.<br>בלי הפתעות.</h1>
+            <p>
+              כל הטיפולים מבוצעים אישית על ידי שירלי ימין בקליניקה הפרטית בכפר יונה.
+              המחירים כאן הם מחירי התחלה — המחיר המדויק נקבע באבחון.
+            </p>
+          </div>
+          <div class="page-hero__aside">
+            <span class="big">2026</span>
+            <span class="small">מעודכן לתחילת השנה</span>
+            <span class="small">תשלום: מזומן · ביט · העברה</span>
+          </div>
         </div>
-
-        <header class="site-header">
-            <div class="container header-inner">
-                <a href="index.html" class="logo" aria-label="שירלי ימין - דף הבית">
-                    <span class="logo-main-he">שירלי ימין</span>
-                    <span class="logo-sub-en">Medical Esthetic</span>
-                </a>
-
-                <nav class="desktop-nav" aria-label="תפריט ראשי">
-                    <a href="index.html">הבית</a>
-                    <a href="about.html">אודות</a>
-                    <a href="treatments.html">טיפולים</a>
-                    <a href="pricing.html" class="active">מחירון</a>
-                    <a href="shop.html">חנות מוצרים</a>
-                    <a href="contact.html">צור קשר</a>
-                </nav>
-
-                <div class="header-actions">
-                    <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לתאם%20תור%20בקליניקה." target="_blank" rel="noopener noreferrer" class="btn-header-cta" aria-label="תיאום תור בוואטסאפ">
-                        <i class="fab fa-whatsapp"></i> <span class="cta-text-full">לתיאום תור</span><span class="cta-text-short">תור</span>
-                    </a>
-                    <button class="cart-btn" aria-label="פתיחת סל הקניות" type="button">
-                        <i class="fas fa-shopping-bag"></i>
-                        <span id="cartCount" class="badge">0</span>
-                    </button>
-                    <button class="menu-trigger" aria-label="פתח תפריט ניווט" type="button">
-                        <div class="hamburger">
-                            <span></span>
-                            <span></span>
-                        </div>
-                    </button>
-                </div>
-            </div>
-        </header>
-    </div>
-
-    <!-- Mobile Drawer -->
-    <div class="mobile-nav-overlay"></div>
-    <div class="mobile-nav-drawer">
-        <div>
-            <div class="drawer-top">
-                <div class="logo">
-                    <span class="logo-main-he">שירלי ימין</span>
-                    <span class="logo-sub-en">Medical Esthetic</span>
-                </div>
-                <button class="drawer-close" aria-label="סגור תפריט" type="button"><i class="fas fa-times"></i></button>
-            </div>
-            <nav class="drawer-nav">
-                <a href="index.html">הבית</a>
-                <a href="about.html">אודות</a>
-                <a href="treatments.html">טיפולים</a>
-                <a href="pricing.html" class="active">מחירון</a>
-                <a href="shop.html">חנות מוצרים</a>
-                <a href="contact.html">צור קשר</a>
-            </nav>
-        </div>
-        <div class="drawer-footer">
-            <p><i class="fas fa-map-marker-alt"></i> שדרות מנחם בגין 56, כפר יונה</p>
-            <p><i class="fas fa-phone"></i> <a href="tel:0544410760">054-441-0760</a></p>
-            <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לתאם%20תור%20בקליניקה." target="_blank" rel="noopener noreferrer" class="btn btn-wa mt-2" style="width:100%; padding:12px;">
-                <i class="fab fa-whatsapp"></i> תיאום תור בוואטסאפ
-            </a>
-        </div>
-    </div>
-
-    <!-- Pricing Header Section -->
-    <section class="section" style="padding-top: calc(150px + env(safe-area-inset-top)); padding-bottom: 50px;">
-        <div class="container">
-            <div class="section-heading reveal">
-                <span class="eyebrow">Price List 2026</span>
-                <h1>מחירון טיפולים אישיים</h1>
-                <p>כל הטיפולים מבוצעים באופן אישי על ידי שירלי ימין בקליניקה הפרטית בכפר יונה.</p>
-            </div>
-        </div>
+      </div>
     </section>
 
-    <!-- Pricing Table / Cards Section -->
-    <section class="section-sm">
-        <div class="container reveal">
-            <div class="pricing-container">
-                <div class="price-card">
-                    <!-- Item 1 -->
-                    <div class="price-row">
-                        <div class="price-info">
-                            <span class="price-name">טיפול פנים קלאסי</span>
-                            <span class="price-subtitle">ניקוי עמוק, פילינג מותאם והזנת העור בוויטמינים ובלחות</span>
-                        </div>
-                        <div style="display:flex; align-items:center; gap:20px;">
-                            <div class="price-val">₪350</div>
-                            <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לתאם%20טיפול%20פנים%20קלאסי." target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.85rem;">
-                                תיאום
-                            </a>
-                        </div>
-                    </div>
+    <section class="section">
+      <div class="shell price-wrap">
+        <table class="price-table">
+          <caption class="sr-only">מחירון טיפולי קוסמטיקה רפואית, מחירי התחלה</caption>
+          <thead>
+            <tr>
+              <th scope="col">טיפול</th>
+              <th scope="col">מחיר התחלה</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="p-name">טיפול פנים קלאסי</span>
+                <span class="p-desc">ניקוי עמוק, פילינג מותאם אישית והזנת העור בוויטמינים ובלחות.</span>
+              </td>
+              <td>
+                <span class="p-val">₪350</span>
+                <a class="p-book" href="booking.html?service=face">תיאום <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="p-name">פדיקור רפואי משולב</span>
+                <span class="p-desc">טיפול פרא-רפואי מקיף בבעיות כף הרגל ושיקום הציפורן, עם תכשירי PHARM FOOT.</span>
+              </td>
+              <td>
+                <span class="p-val">₪250</span>
+                <a class="p-book" href="booking.html?service=pedicure">תיאום <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="p-name">טיפול אנטי אייג'ינג פרימיום</span>
+                <span class="p-desc">החדרת פפטידים פעילים, חומצה היאלורונית וחידוש אלסטיות העור.</span>
+              </td>
+              <td>
+                <span class="p-val">₪550</span>
+                <a class="p-book" href="booking.html?service=antiaging">תיאום <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="p-name">טיפול באקנה / פיגמנטציה</span>
+                <span class="p-desc">פרוטוקול דרמטולוגי לאיזון העור, טיפול בפצעים והבהרת כתמים.</span>
+              </td>
+              <td>
+                <span class="p-val">₪400</span>
+                <a class="p-book" href="booking.html?service=acne">תיאום <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="p-name">שיקום ציפורן חודרנית — טכנולוגיית סילבר</span>
+                <span class="p-desc">טיפול מדויק ללא כאב להקלה מיידית ולשיקום מנח הציפורן.</span>
+              </td>
+              <td>
+                <span class="p-val">₪180</span>
+                <a class="p-book" href="booking.html?service=nail">תיאום <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="p-name">טיפול עיניים וצוואר ממוקד</span>
+                <span class="p-desc">הפחתת נפיחות, עיגולים כהים וקמטוטים באזור העדין.</span>
+              </td>
+              <td>
+                <span class="p-val">₪280</span>
+                <a class="p-book" href="booking.html?service=eyes">תיאום <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
 
-                    <!-- Item 2 -->
-                    <div class="price-row">
-                        <div class="price-info">
-                            <span class="price-name">פדיקור רפואי משולב</span>
-                            <span class="price-subtitle">טיפול פרא-רפואי מקיף בבעיות כף הרגל ושיקום הציפורן (PHARM FOOT)</span>
-                        </div>
-                        <div style="display:flex; align-items:center; gap:20px;">
-                            <div class="price-val">₪250</div>
-                            <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לתאם%20פדיקור%20רפואי%20משולב." target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.85rem;">
-                                תיאום
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Item 3 -->
-                    <div class="price-row">
-                        <div class="price-info">
-                            <span class="price-name">טיפול אנטי אייג'ינג פרימיום</span>
-                            <span class="price-subtitle">החדרת פפטידים פעילים, חומצה היאלורונית וחידוש אלסטיות העור</span>
-                        </div>
-                        <div style="display:flex; align-items:center; gap:20px;">
-                            <div class="price-val">₪550</div>
-                            <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לתאם%20טיפול%20אנטי%20אייג'ינג%20פרימיום." target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.85rem;">
-                                תיאום
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Item 4 -->
-                    <div class="price-row">
-                        <div class="price-info">
-                            <span class="price-name">טיפול באקנה / פיגמנטציה</span>
-                            <span class="price-subtitle">פרוטוקול דרמטולוגי לאיזון העור, טיפול בפצעים והבהרת כתמים</span>
-                        </div>
-                        <div style="display:flex; align-items:center; gap:20px;">
-                            <div class="price-val">₪400</div>
-                            <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לתאם%20טיפול%20באקנה%20או%20פיגמנטציה." target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.85rem;">
-                                תיאום
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Item 5 -->
-                    <div class="price-row">
-                        <div class="price-info">
-                            <span class="price-name">שיקום ציפורן חודרנית (טכנולוגיית סילבר)</span>
-                            <span class="price-subtitle">טיפול מדויק ללא כאב להקלה מיידית ושיקום מנח הציפורן</span>
-                        </div>
-                        <div style="display:flex; align-items:center; gap:20px;">
-                            <div class="price-val">₪180</div>
-                            <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לתאם%20שיקום%20ציפורן%20חודרנית." target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.85rem;">
-                                תיאום
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Disclaimer -->
-                    <div class="price-disclaimer">
-                        <b>שימי לב:</b> המחירים המצוינים לעיל הם מחירי התחלה עבור טיפול בודד. המחיר הסופי נקבע לאחר אבחון מקצועי של מצב העור בקליניקה.
-                    </div>
-                </div>
-
-                <div class="centered" style="margin-top: 40px;">
-                    <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לתאם%20ייעוץ%20אישי%20בקליניקה." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 16px 36px;">
-                        <i class="fab fa-whatsapp"></i> תיאום ייעוץ אישי בוואטסאפ
-                    </a>
-                </div>
-            </div>
-        </div>
+        <p class="price-note">
+          <strong>שימי לב:</strong> המחירים המצוינים הם מחירי התחלה עבור טיפול בודד. המחיר הסופי
+          נקבע לאחר אבחון מקצועי בקליניקה, בהתאם למורכבות המקרה, לחומרים הנדרשים ולמספר המפגשים
+          המומלץ. אין תשלום עבור שיחת האבחון הראשונה.
+        </p>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <div class="logo mb-2" style="margin-bottom: 16px;">
-                        <span class="logo-main-he">שירלי ימין</span>
-                        <span class="logo-sub-en">Medical Esthetic</span>
-                    </div>
-                    <p>קליניקת M.E.C בכפר יונה – קוסמטיקה רפואית מתקדמת, טיפולי פנים, פדיקור רפואי ושיקום העור. כל הטיפולים ניתנים באופן אישי על ידי שירלי ימין.</p>
-                </div>
-
-                <div class="footer-col">
-                    <h4>ניווט באתר</h4>
-                    <ul class="footer-links">
-                        <li><a href="index.html">דף הבית</a></li>
-                        <li><a href="about.html">אודות שירלי</a></li>
-                        <li><a href="treatments.html">תפריט טיפולים</a></li>
-                        <li><a href="pricing.html">מחירון טיפולים</a></li>
-                        <li><a href="shop.html">חנות מוצרים</a></li>
-                        <li><a href="contact.html">צור קשר</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>יצירת קשר ורשתות</h4>
-                    <ul class="footer-contact">
-                        <li><i class="fas fa-map-marker-alt"></i> שדרות מנחם בגין 56, כפר יונה</li>
-                        <li><i class="fas fa-phone"></i> <a href="tel:0544410760">054-441-0760</a></li>
-                        <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/972544410760" target="_blank" rel="noopener noreferrer">וואטסאפ אישי</a></li>
-                    </ul>
-
-                    <div class="footer-social-icons">
-                        <a href="https://www.instagram.com/shirleyyamin/" target="_blank" rel="noopener noreferrer" aria-label="אינסטגרם – שירלי ימין"><i class="fab fa-instagram"></i></a>
-                        <a href="https://www.facebook.com/100063582759844/" target="_blank" rel="noopener noreferrer" aria-label="פייסבוק – שירלי ימין"><i class="fab fa-facebook"></i></a>
-                        <a href="https://www.tiktok.com/@shirley.y" target="_blank" rel="noopener noreferrer" aria-label="טיקטוק – שירלי ימין"><i class="fab fa-tiktok"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p class="price-disclaimer" style="margin: 0; padding: 0; background: none; border: none; font-size: 0.85rem;">
-                    מחיר התחלתי – עלול להשתנות לפי מצב רפואי וייעוץ אישי של שירלי ימין.
-                </p>
-                <p style="margin: 0;">כל הזכויות שמורות &copy; 2026 M.E.C – שירלי ימין</p>
-            </div>
+    <section class="section section--bone" aria-labelledby="includedTitle">
+      <div class="shell">
+        <div class="s-head">
+          <h2 id="includedTitle">מה כולל המחיר.</h2>
+          <p>לא רק זמן בכיסא — אבחון, חומרים קליניים וליווי שממשיך גם אחרי הטיפול.</p>
         </div>
-    </footer>
+        <div class="included">
+          <div>
+            <h3>אבחון לפני הכל</h3>
+            <p>בדיקת מצב העור, היסטוריה רפואית והתאמת פרוטוקול — לפני שמתחילים.</p>
+          </div>
+          <div>
+            <h3>חומרים בריכוזים קליניים</h3>
+            <p>תכשירים של Dr. Kadir, PHD ו-Pharm Foot — לא מוצרי מדף ולא תחליפים.</p>
+          </div>
+          <div>
+            <h3>סטריליות ובטיחות</h3>
+            <p>כלים סטריליים, חומרים חד-פעמיים וסביבה קלינית נקייה בכל טיפול.</p>
+          </div>
+          <div>
+            <h3>טיפול אישי בלבד</h3>
+            <p>כל טיפול מבוצע ישירות על ידי שירלי ימין. אין מתלמדות ואין צוות מתחלף.</p>
+          </div>
+          <div>
+            <h3>שגרת בית מותאמת</h3>
+            <p>המלצות מדויקות להמשך הטיפוח בבית, בהתאם לתגובת העור.</p>
+          </div>
+          <div>
+            <h3>מעקב בין מפגשים</h3>
+            <p>זמינות לשאלות ולהתאמות גם אחרי שהטיפול הסתיים.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <script src="nav.js"></script>
+    <section class="section" aria-labelledby="faqTitle">
+      <div class="shell">
+        <div class="s-head s-head--center">
+          <h2 id="faqTitle">שאלות שנשאלות לפני התור.</h2>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>למה כתוב "מחיר התחלה"?</summary>
+            <p>כי אין שני עורים זהים. טיפול פנים בסיסי יכול להיות קצר וממוקד, ואחרים דורשים יותר שלבים, חומרים או מפגשים. באבחון תקבלי הצעה מדויקת לפני שמתחילים — בלי הפתעות.</p>
+          </details>
+          <details>
+            <summary>צריך להגיע לאבחון לפני טיפול?</summary>
+            <p>כן, זו הדרך הנכונה. האבחון מאפשר להבין את מצב העור, לזהות גורמים (הורמונליים, סביבתיים, שגרת טיפוח) ולהתאים פרוטוקול. הוא מתבצע כתחילתו של הטיפול הראשון.</p>
+          </details>
+          <details>
+            <summary>כמה טיפולים צריך בסדרה?</summary>
+            <p>תלוי במטרה. טיפול תחזוקה יכול להיות פעם ב-4–6 שבועות; אנטי אייג'ינג או פיגמנטציה לרוב דורשים סדרה של 4–6 טיפולים. את המספר המדויק נקבע יחד באבחון.</p>
+          </details>
+          <details>
+            <summary>איך משלמים?</summary>
+            <p>בקליניקה — במזומן, בביט או בהעברה בנקאית. אין תשלום מקדים באתר, וההזמנה בחנות נסגרת באישור אישי בוואטסאפ.</p>
+          </details>
+          <details>
+            <summary>אפשר לשנות או לבטל תור?</summary>
+            <p>בהחלט. ביטול או שינוי עד 24 שעות לפני התור מתבצעים בוואטסאפ או בטלפון, ומאפשרים לי לפנות את הזמן למישהי אחרת.</p>
+          </details>
+          <details>
+            <summary>הטיפול כואב?</summary>
+            <p>רוב הטיפולים נעימים ומרגיעים. פילינגים וטיפול בציפורן חודרנית עשויים להיות רגישים בנקודות מסוימות, ואני מתאימה קצב ועוצמה לאורך הטיפול. את תמיד יכולה לעצור ולשאול.</p>
+          </details>
+          <details>
+            <summary>יש חניה בקליניקה?</summary>
+            <p>כן — חניה חופשית ברחוב ובחניונים סמוכים, וכניסה נגישה לכיסאות גלגלים. הקליניקה פועלת בתיאום מראש בלבד.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="close" aria-labelledby="closeTitle">
+      <div class="shell">
+        <h2 id="closeTitle">יודעות מה רוצות.<br><span class="accent">נשאר רק לתאם.</span></h2>
+        <p>בחרי טיפול, ואני אחזור אלייך עם מועד. אפשר גם פשוט לשאול.</p>
+        <div class="close__actions">
+          <a class="btn btn--light btn--lg" href="booking.html">לקביעת תור</a>
+          <a class="btn btn--ghost-light btn--lg" href="https://wa.me/972544410760?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%99%D7%A8%D7%9C%D7%99%2C%20%D7%A9%D7%90%D7%9C%D7%94%20%D7%9C%D7%A4%D7%A0%D7%99%20%D7%A7%D7%91%D7%99%D7%A2%D7%AA%20%D7%AA%D7%95%D7%A8." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> שאלה בוואטסאפ</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script src="products.js"></script>
+  <script src="site.js"></script>
+  <script type="module" src="luxury-v3.js"></script>
 </body>
 </html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060908">
+  <title>קביעת תור | M.E.C — שירלי ימין, כפר יונה</title>
+  <meta name="description" content="קביעת תור בקליניקת M.E.C בכפר יונה: בחירת טיפול, מועד ושעה, ושליחת הבקשה בוואטסאפ לאישור אישי מול שירלי ימין.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;600;700&family=Heebo:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="luxury-v3.css">
+    <script>
+    document.documentElement.classList.add('js');
+    window.setTimeout(function () {
+      if (!document.documentElement.classList.contains('js-ready')) {
+        document.documentElement.classList.remove('js');
+      }
+    }, 2200);
+  </script>
+
+<script type="importmap">
+  { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">דילוג לתוכן הראשי</a>
+  <div id="header-slot"></div>
+
+  <main id="main">
+    <section class="booking-hero">
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="מיקום בעץ האתר">
+          <a href="index.html">הבית</a><i class="fas fa-chevron-left" aria-hidden="true"></i><span>קביעת תור</span>
+        </nav>
+        <h1>בואי נתאם לך תור.</h1>
+        <p>שלושה צעדים קצרים, ושליחת הבקשה בוואטסאפ. המועד יאושר אישית מול שירלי — התור אינו סופי עד לאישור חוזר.</p>
+      </div>
+    </section>
+
+    <div class="shell">
+      <div class="booking-layout">
+        <div>
+          <ol class="step-nav" aria-label="שלבי קביעת התור">
+            <li class="step-nav__item is-active" data-dot="1"><span class="step-nav__dot">1</span><span>טיפול</span></li>
+            <li class="step-nav__line" aria-hidden="true"></li>
+            <li class="step-nav__item" data-dot="2"><span class="step-nav__dot">2</span><span>מועד</span></li>
+            <li class="step-nav__line" aria-hidden="true"></li>
+            <li class="step-nav__item" data-dot="3"><span class="step-nav__dot">3</span><span>פרטים</span></li>
+            <li class="step-nav__line" aria-hidden="true"></li>
+            <li class="step-nav__item" data-dot="4"><span class="step-nav__dot">4</span><span>אישור</span></li>
+          </ol>
+
+          <!-- STEP 1 -->
+          <div class="panel is-active" data-panel="1">
+            <h2>מה מתאים לך?</h2>
+            <p class="panel__sub">בחרי את הטיפול שמעניין אותך. אם לא בטוחה — אפשר לבחור "ייעוץ ואבחון" ונחליט יחד.</p>
+            <div class="svc-grid" role="radiogroup" aria-label="בחירת טיפול">
+              <button class="svc" type="button" role="radio" aria-checked="false" data-service="face" data-name="טיפול פנים קלאסי" data-price="350" data-dur="60–75 דק׳">
+                <strong>טיפול פנים קלאסי</strong><span>ניקוי, פילינג והזנה</span><small>₪350 · 60–75 דק׳</small>
+              </button>
+              <button class="svc" type="button" role="radio" aria-checked="false" data-service="pedicure" data-name="פדיקור רפואי משולב" data-price="250" data-dur="60 דק׳">
+                <strong>פדיקור רפואי משולב</strong><span>PHARM FOOT · שיקום כף הרגל</span><small>₪250 · 60 דק׳</small>
+              </button>
+              <button class="svc" type="button" role="radio" aria-checked="false" data-service="antiaging" data-name="אנטי אייג'ינג פרימיום" data-price="550" data-dur="75–90 דק׳">
+                <strong>אנטי אייג'ינג פרימיום</strong><span>מיצוק, פפטידים, קולגן</span><small>₪550 · 75–90 דק׳</small>
+              </button>
+              <button class="svc" type="button" role="radio" aria-checked="false" data-service="acne" data-name="אקנה ופיגמנטציה" data-price="400" data-dur="60 דק׳">
+                <strong>אקנה ופיגמנטציה</strong><span>פרוטוקול AHA/BHA מבוקר</span><small>₪400 · 60 דק׳</small>
+              </button>
+              <button class="svc" type="button" role="radio" aria-checked="false" data-service="nail" data-name="שיקום ציפורן חודרנית" data-price="180" data-dur="30–45 דק׳">
+                <strong>שיקום ציפורן חודרנית</strong><span>טכנולוגיית סילבר</span><small>₪180 · 30–45 דק׳</small>
+              </button>
+              <button class="svc" type="button" role="radio" aria-checked="false" data-service="eyes" data-name="עיניים וצוואר ממוקד" data-price="280" data-dur="45 דק׳">
+                <strong>עיניים וצוואר</strong><span>נפיחות, עיגולים כהים</span><small>₪280 · 45 דק׳</small>
+              </button>
+              <button class="svc" type="button" role="radio" aria-checked="false" data-service="consult" data-name="ייעוץ ואבחון ראשוני" data-price="0" data-dur="30 דק׳" style="grid-column:1/-1">
+                <strong>ייעוץ ואבחון ראשוני</strong><span>לא בטוחה? נתחיל בשיחה ובבדיקת העור</span><small>ללא עלות · 30 דק׳</small>
+              </button>
+            </div>
+            <div class="panel-actions">
+              <span class="spacer"></span>
+              <button class="btn" type="button" id="next1" disabled>המשך למועד <i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="panel" data-panel="2">
+            <h2>מתי נוח לך?</h2>
+            <p class="panel__sub">בחרי תאריך ושעה מבוקשים. המועד יאושר סופית בוואטסאפ, בהתאם ליומן הקליניקה.</p>
+            <div class="cal">
+              <div class="cal__head">
+                <button class="icon-btn" type="button" id="calPrev" aria-label="חודש קודם"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                <span class="cal__title" id="calTitle" aria-live="polite"></span>
+                <button class="icon-btn" type="button" id="calNext" aria-label="חודש הבא"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+              </div>
+              <div class="cal__grid" id="calGrid" role="group" aria-label="בחירת תאריך"></div>
+              <p class="cal__legend">הקליניקה פתוחה א׳–ה׳ <bdi dir="ltr">09:00–19:00</bdi> · ו׳ ושבת סגורים · בתיאום מראש</p>
+            </div>
+            <div class="times" id="times" role="radiogroup" aria-label="בחירת שעה"></div>
+            <div class="panel-actions">
+              <button class="btn btn--outline" type="button" data-back="1"><i class="fas fa-arrow-right" aria-hidden="true"></i> חזרה</button>
+              <button class="btn" type="button" id="next2" disabled>המשך לפרטים <i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+            </div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="panel" data-panel="3">
+            <h2>איך ליצור קשר?</h2>
+            <p class="panel__sub">הפרטים נשלחים ישירות לשירלי בוואטסאפ, ומשמשים רק לתיאום התור.</p>
+            <form id="detailsForm" novalidate>
+              <div class="field">
+                <label for="fName">שם מלא <span aria-hidden="true">*</span></label>
+                <input id="fName" name="name" type="text" autocomplete="name" required data-label="שם">
+                <span class="field__err" id="errName">נא למלא שם מלא</span>
+              </div>
+              <div class="field">
+                <label for="fPhone">טלפון <span aria-hidden="true">*</span></label>
+                <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+\- ]{9,15}" dir="ltr" data-label="טלפון">
+                <span class="field__err" id="errPhone">נא למלא מספר טלפון תקין</span>
+              </div>
+              <div class="field">
+                <label for="fEmail">אימייל (רשות)</label>
+                <input id="fEmail" name="email" type="email" autocomplete="email" dir="ltr" data-label="אימייל">
+              </div>
+              <div class="field">
+                <label for="fNotes">משהו שכדאי שאדע? (רשות)</label>
+                <textarea id="fNotes" name="notes" rows="3" data-label="הערות"></textarea>
+              </div>
+              <div class="form-note">
+                <strong>שימי לב:</strong> שליחת הטופס פותחת שיחת וואטסאפ עם כל הפרטים. התור ייחשב מאושר
+                רק לאחר אישור חוזר משירלי.
+              </div>
+              <div class="panel-actions">
+                <button class="btn btn--outline" type="button" data-back="2"><i class="fas fa-arrow-right" aria-hidden="true"></i> חזרה</button>
+                <button class="btn" type="button" id="next3">סיכום הבקשה <i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+              </div>
+            </form>
+          </div>
+
+          <!-- STEP 4 -->
+          <div class="panel" data-panel="4">
+            <h2>רגע לפני ששולחות.</h2>
+            <p class="panel__sub">ככה זה נראה מבחינתי. אם הכל מדויק — נשאר רק לשלוח בוואטסאפ.</p>
+            <div class="confirm-box">
+              <div class="confirm-line"><span>טיפול</span><b id="cService">—</b></div>
+              <div class="confirm-line"><span>מועד</span><b id="cDate">—</b></div>
+              <div class="confirm-line"><span>שעה</span><b id="cTime">—</b></div>
+              <div class="confirm-line"><span>שם</span><b id="cName">—</b></div>
+              <div class="confirm-line"><span>טלפון</span><b id="cPhone" dir="ltr">—</b></div>
+              <div class="confirm-line"><span>מחיר התחלה</span><b id="cPrice">—</b></div>
+            </div>
+            <div class="panel-actions">
+              <button class="btn btn--outline" type="button" data-back="3"><i class="fas fa-arrow-right" aria-hidden="true"></i> חזרה</button>
+              <button class="btn btn--wa" type="button" id="sendBooking"><i class="fab fa-whatsapp" aria-hidden="true"></i> שליחת הבקשה בוואטסאפ</button>
+            </div>
+          </div>
+
+          <!-- SUCCESS -->
+          <div class="panel" data-panel="5">
+            <div class="booking-success">
+              <div class="booking-success__icon"><i class="fas fa-check" aria-hidden="true"></i></div>
+              <h2>הבקשה בדרך אלייך.</h2>
+              <p>נפתחה שיחת וואטסאפ עם כל פרטי התור. אחרי שתשלחי את ההודעה — אחזור אלייך לאישור סופי של המועד.</p>
+              <div class="close__actions" style="justify-content:center">
+                <a class="btn btn--outline" href="index.html">חזרה לדף הבית</a>
+                <a class="btn" href="https://wa.me/972544410760?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%99%D7%A8%D7%9C%D7%99%2C%20%D7%A9%D7%9C%D7%97%D7%AA%D7%99%20%D7%91%D7%A7%D7%A9%D7%AA%20%D7%AA%D7%95%D7%A8%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> פתיחת וואטסאפ</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="booking-side" aria-labelledby="summaryTitle">
+          <h2 id="summaryTitle">סיכום התור</h2>
+          <div class="summary-list">
+            <div><span>טיפול</span><b id="sumService">—</b></div>
+            <div><span>מועד</span><b id="sumDate">—</b></div>
+            <div><span>שעה</span><b id="sumTime">—</b></div>
+          </div>
+          <p class="booking-side__note">המחיר הוא מחיר התחלה. המחיר הסופי נקבע באבחון בקליניקה, בהתאם למצב העור ולפרוטוקול.</p>
+          <div class="booking-side__total"><span>מחיר התחלה</span><b id="sumPrice">—</b></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script src="products.js"></script>
+  <script src="site.js"></script>
+  <script type="module" src="luxury-v3.js"></script>
+  <script>
+    (function () {
+      var state = { service: null, date: null, time: null, name: "", phone: "", email: "", notes: "" };
+      var step = 1;
+      var calDate = new Date();
+      calDate.setDate(1);
+      var maxMonth = new Date();
+      maxMonth.setMonth(maxMonth.getMonth() + 3);
+
+      var heMonths = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"];
+      var dow = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳"];
+
+      function el(id) { return document.getElementById(id); }
+      function pad(n) { return n < 10 ? "0" + n : String(n); }
+      function money(n) { return "₪" + Number(n || 0).toLocaleString("he-IL"); }
+      function sameDay(a, b) {
+        return a && b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+      }
+      function fmtDate(d) {
+        return new Intl.DateTimeFormat("he-IL", { weekday: "long", day: "numeric", month: "long" }).format(d);
+      }
+      function todayMidnight() {
+        var t = new Date(); t.setHours(0, 0, 0, 0); return t;
+      }
+
+      /* ---------- steps ---------- */
+      function go(n) {
+        step = n;
+        document.querySelectorAll(".panel").forEach(function (p) {
+          p.classList.toggle("is-active", Number(p.getAttribute("data-panel")) === n);
+        });
+        document.querySelectorAll("[data-dot]").forEach(function (d) {
+          var i = Number(d.getAttribute("data-dot"));
+          d.classList.toggle("is-active", i === n);
+          d.classList.toggle("is-done", i < n);
+        });
+        var activePanel = document.querySelector('.panel[data-panel="' + n + '"]');
+        if (activePanel) {
+          var heading = activePanel.querySelector("h2");
+          if (heading && heading.focus) {
+            heading.setAttribute("tabindex", "-1");
+            heading.focus({ preventScroll: true });
+          }
+        }
+        var main = document.querySelector(".booking-layout");
+        if (main) {
+          var y = main.getBoundingClientRect().top + window.scrollY - 100;
+          window.scrollTo({ top: y, behavior: "smooth" });
+        }
+        if (n === 4) fillConfirm();
+      }
+
+      /* ---------- services ---------- */
+      var svcButtons = Array.prototype.slice.call(document.querySelectorAll("[data-service]"));
+      function selectService(btn) {
+        svcButtons.forEach(function (b) { b.setAttribute("aria-checked", "false"); });
+        btn.setAttribute("aria-checked", "true");
+        state.service = {
+          id: btn.getAttribute("data-service"),
+          name: btn.getAttribute("data-name"),
+          price: Number(btn.getAttribute("data-price")),
+          dur: btn.getAttribute("data-dur")
+        };
+        el("next1").disabled = false;
+        el("sumService").textContent = state.service.name;
+        el("sumPrice").textContent = state.service.price ? money(state.service.price) : "ללא עלות";
+        el("sumDate").textContent = state.date ? fmtDate(state.date) : "—";
+      }
+      svcButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () { selectService(btn); });
+        btn.addEventListener("keydown", function (e) {
+          var i = svcButtons.indexOf(btn);
+          var next = null;
+          if (e.key === "ArrowDown" || e.key === "ArrowRight") next = svcButtons[(i + 1) % svcButtons.length];
+          if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = svcButtons[(i - 1 + svcButtons.length) % svcButtons.length];
+          if (next) { e.preventDefault(); next.focus(); }
+        });
+      });
+
+      document.getElementById("next1").addEventListener("click", function () { if (state.service) go(2); });
+      document.querySelectorAll("[data-back]").forEach(function (b) {
+        b.addEventListener("click", function () { go(Number(b.getAttribute("data-back"))); });
+      });
+
+      /* ---------- calendar ---------- */
+      function renderCalendar() {
+        var y = calDate.getFullYear(), m = calDate.getMonth();
+        el("calTitle").textContent = heMonths[m] + " " + y;
+        var first = new Date(y, m, 1).getDay();
+        var days = new Date(y, m + 1, 0).getDate();
+        var html = dow.map(function (d) { return '<span class="cal__dow" aria-hidden="true">' + d + "</span>"; }).join("");
+        for (var e = 0; e < first; e++) html += '<span class="cal__day is-empty" aria-hidden="true"></span>';
+        var today = todayMidnight();
+        for (var d = 1; d <= days; d++) {
+          var date = new Date(y, m, d);
+          var disabled = date < today || date.getDay() === 5 || date.getDay() === 6;
+          var selected = sameDay(date, state.date);
+          html += '<button class="cal__day' + (disabled ? " is-disabled" : "") + (selected ? " is-selected" : "") +
+            '" type="button" ' + (disabled ? "disabled" : "") + ' data-day="' + d + '" aria-label="' +
+            fmtDate(date) + '"' + (selected ? ' aria-pressed="true"' : ' aria-pressed="false"') + ">" + d + "</button>";
+        }
+        el("calGrid").innerHTML = html;
+        var prev = el("calPrev"), next = el("calNext");
+        var now = new Date();
+        prev.disabled = y === now.getFullYear() && m === now.getMonth();
+        prev.style.opacity = prev.disabled ? 0.35 : 1;
+        next.disabled = y > maxMonth.getFullYear() || (y === maxMonth.getFullYear() && m >= maxMonth.getMonth());
+        next.style.opacity = next.disabled ? 0.35 : 1;
+
+        el("calGrid").querySelectorAll("[data-day]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var day = b.getAttribute("data-day");
+            state.date = new Date(y, m, Number(day));
+            state.time = null;
+            renderCalendar();
+            renderTimes();
+            updateSummary();
+            var again = el("calGrid").querySelector('[data-day="' + day + '"]');
+            if (again) again.focus({ preventScroll: true });
+          });
+        });
+      }
+
+      document.getElementById("calPrev").addEventListener("click", function () {
+        calDate.setMonth(calDate.getMonth() - 1); renderCalendar();
+      });
+      document.getElementById("calNext").addEventListener("click", function () {
+        calDate.setMonth(calDate.getMonth() + 1); renderCalendar();
+      });
+
+      /* ---------- times ---------- */
+      function renderTimes() {
+        var host = el("times");
+        if (!state.date) {
+          host.innerHTML = '<p class="times__empty">בחרי קודם תאריך בלוח השנה.</p>';
+          el("next2").disabled = true;
+          return;
+        }
+        var slots;
+        if (state.date.getDay() === 5 || state.date.getDay() === 6) {
+          host.innerHTML = '<p class="times__empty">הקליניקה סגורה ביום זה. בחרי תאריך אחר.</p>';
+          el("next2").disabled = true;
+          return;
+        } else {
+          slots = ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
+        }
+        host.innerHTML = slots.map(function (t) {
+          return '<button class="time" type="button" role="radio" aria-checked="' + (state.time === t) + '" data-time="' + t + '">' + t + "</button>";
+        }).join("");
+        host.querySelectorAll("[data-time]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var time = b.getAttribute("data-time");
+            state.time = time;
+            renderTimes();
+            updateSummary();
+            var again = el("times").querySelector('[data-time="' + time + '"]');
+            if (again) again.focus({ preventScroll: true });
+          });
+        });
+        el("next2").disabled = !state.time;
+      }
+
+      document.getElementById("next2").addEventListener("click", function () {
+        if (state.date && state.time) go(3);
+      });
+
+      function updateSummary() {
+        el("sumDate").textContent = state.date ? fmtDate(state.date) : "—";
+        el("sumTime").textContent = state.time || "—";
+      }
+
+      /* ---------- details ---------- */
+      function validPhone(v) { return /^[0-9+\- ]{9,15}$/.test(v.trim()); }
+
+      function validateDetails() {
+        var ok = true;
+        var name = el("fName"), phone = el("fPhone");
+        if (!name.value.trim()) {
+          el("errName").classList.add("is-on"); name.setAttribute("aria-invalid", "true"); ok = false;
+        } else {
+          el("errName").classList.remove("is-on"); name.removeAttribute("aria-invalid");
+        }
+        if (!validPhone(phone.value)) {
+          el("errPhone").classList.add("is-on"); phone.setAttribute("aria-invalid", "true"); ok = false;
+        } else {
+          el("errPhone").classList.remove("is-on"); phone.removeAttribute("aria-invalid");
+        }
+        if (!ok) { (name.getAttribute("aria-invalid") ? name : phone).focus(); }
+        return ok;
+      }
+
+      el("next3").addEventListener("click", function () {
+        if (!validateDetails()) return;
+        state.name = el("fName").value.trim();
+        state.phone = el("fPhone").value.trim();
+        state.email = el("fEmail").value.trim();
+        state.notes = el("fNotes").value.trim();
+        go(4);
+      });
+
+      function fillConfirm() {
+        var s = state.service || { name: "—", price: 0 };
+        el("cService").textContent = s.name;
+        el("cDate").textContent = state.date ? fmtDate(state.date) : "—";
+        el("cTime").textContent = state.time || "—";
+        el("cName").textContent = state.name || "—";
+        el("cPhone").textContent = state.phone || "—";
+        el("cPrice").textContent = s.price ? money(s.price) : "ללא עלות";
+      }
+
+      document.getElementById("sendBooking").addEventListener("click", function () {
+        var s = state.service || { name: "—", price: 0 };
+        var lines = [
+          "היי שירלי, אשמח לקבוע תור.",
+          "שם: " + state.name,
+          "טלפון: " + state.phone
+        ];
+        if (state.email) lines.push("אימייל: " + state.email);
+        lines.push("טיפול: " + s.name);
+        lines.push("מועד מבוקש: " + (state.date ? fmtDate(state.date) : "—"));
+        lines.push("שעה: " + state.time);
+        lines.push("מחיר התחלה: " + (s.price ? money(s.price) : "ללא עלות"));
+        if (state.notes) lines.push("הערות: " + state.notes);
+        lines.push("אשמח לאישור המועד. תודה!");
+        window.open(MEC.wa(lines.join("\n")), "_blank", "noopener");
+        go(5);
+      });
+
+      /* ---------- boot ---------- */
+      function boot() {
+        var params = new URLSearchParams(location.search);
+        var wanted = params.get("service");
+        if (wanted) {
+          var btn = svcButtons.filter(function (b) { return b.getAttribute("data-service") === wanted; })[0];
+          if (btn) selectService(btn);
+        }
+        renderCalendar();
+        renderTimes();
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+      else boot();
+    })();
+  </script>
+</body>
+</html>

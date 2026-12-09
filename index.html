@@ -1,437 +1,502 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>שירלי ימין | קוסמטיקאית רפואית – M.E.C כפר יונה</title>
-    <meta name="description" content="קליניקת M.E.C של שירלי ימין בכפר יונה – קוסמטיקה רפואית מתקדמת, טיפולי פנים, פדיקור רפואי ואנטי אייג'ינג. טיפול אישי בלבד.">
-    <link rel="stylesheet" href="shared.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060908">
+  <title>M.E.C · שירלי ימין — קוסמטיקה רפואית בכפר יונה</title>
+  <meta name="description" content="קליניקת M.E.C בכפר יונה. מעל 20 שנה של קוסמטיקה רפואית: טיפולי פנים, אנטי אייג'ינג, אקנה ופיגמנטציה ופדיקור רפואי — טיפול אישי אחד-על-אחד עם שירלי ימין.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;600;700&family=Heebo:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="luxury-v3.css">
+
+  <script>
+    document.documentElement.classList.add('js');
+    window.setTimeout(function () {
+      if (!document.documentElement.classList.contains('js-ready')) {
+        document.documentElement.classList.remove('js');
+      }
+    }, 2200);
+  </script>
+
+  <script type="importmap">
+  { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
 </head>
 <body>
 
-    <!-- Fixed Top Navigation Wrapper -->
-    <div class="header-wrapper">
-        <div class="personal-notice-top">
-            כל הטיפולים מבוצעים באופן אישי על ידי <strong>שירלי ימין</strong> בלבד.
-        </div>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
 
-        <header class="site-header">
-            <div class="container header-inner">
-                <a href="index.html" class="logo" aria-label="שירלי ימין - דף הבית">
-                    <span class="logo-main-he">שירלי ימין</span>
-                    <span class="logo-sub-en">Medical Esthetic</span>
-                </a>
+  <a class="skip-link" href="#main">דילוג לתוכן הראשי</a>
 
-                <nav class="desktop-nav" aria-label="תפריט ראשי">
-                    <a href="index.html" class="active">הבית</a>
-                    <a href="about.html">אודות</a>
-                    <a href="treatments.html">טיפולים</a>
-                    <a href="pricing.html">מחירון</a>
-                    <a href="shop.html">חנות מוצרים</a>
-                    <a href="contact.html">צור קשר</a>
-                </nav>
+  <div id="header-slot"></div>
 
-                <div class="header-actions">
-                    <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לתאם%20תור%20בקליניקה." target="_blank" rel="noopener noreferrer" class="btn-header-cta" aria-label="תיאום תור בוואטסאפ">
-                        <i class="fab fa-whatsapp"></i> <span class="cta-text-full">לתיאום תור</span><span class="cta-text-short">תור</span>
-                    </a>
-                    <button class="cart-btn" aria-label="פתיחת סל הקניות" type="button">
-                        <i class="fas fa-shopping-bag"></i>
-                        <span id="cartCount" class="badge">0</span>
-                    </button>
-                    <button class="menu-trigger" aria-label="פתח תפריט ניווט" type="button">
-                        <div class="hamburger">
-                            <span></span>
-                            <span></span>
-                        </div>
-                    </button>
-                </div>
-            </div>
-        </header>
-    </div>
+  <main id="main">
 
-    <!-- Mobile Drawer -->
-    <div class="mobile-nav-overlay"></div>
-    <div class="mobile-nav-drawer">
-        <div>
-            <div class="drawer-top">
-                <div class="logo">
-                    <span class="logo-main-he">שירלי ימין</span>
-                    <span class="logo-sub-en">Medical Esthetic</span>
-                </div>
-                <button class="drawer-close" aria-label="סגור תפריט" type="button"><i class="fas fa-times"></i></button>
-            </div>
-            <nav class="drawer-nav">
-                <a href="index.html" class="active">הבית</a>
-                <a href="about.html">אודות</a>
-                <a href="treatments.html">טיפולים</a>
-                <a href="pricing.html">מחירון</a>
-                <a href="shop.html">חנות מוצרים</a>
-                <a href="contact.html">צור קשר</a>
-            </nav>
-        </div>
-        <div class="drawer-footer">
-            <p><i class="fas fa-map-marker-alt"></i> שדרות מנחם בגין 56, כפר יונה</p>
-            <p><i class="fas fa-phone"></i> <a href="tel:0544410760">054-441-0760</a></p>
-            <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לתאם%20תור%20בקליניקה." target="_blank" rel="noopener noreferrer" class="btn btn-wa mt-2" style="width:100%; padding:12px;">
-                <i class="fab fa-whatsapp"></i> תיאום תור בוואטסאפ
+    <!-- ============ HERO — Obsidian 3D stage ============ -->
+    <section class="x3-hero" id="hero" aria-labelledby="heroTitle">
+      <div class="x3-stage" aria-hidden="true">
+        <div class="x3-hero__glow"></div>
+        <div class="x3-orb-fallback"></div>
+        <canvas id="orbCanvas"></canvas>
+      </div>
+
+      <div class="x3-hero__inner">
+        <div class="x3-hero__copy">
+          <p class="x3-hero__eyebrow">
+            <b>M.E.C</b>
+            <span class="rule" aria-hidden="true"></span>
+            <span>קוסמטיקה רפואית · כפר יונה</span>
+          </p>
+
+          <h1 id="heroTitle" class="x3-hero__title">
+            <span class="line"><span>קוסמטיקה רפואית</span></span>
+            <span class="line"><span>בהתאמה אישית</span></span>
+            <span class="line"><span class="accent">מלאה.</span></span>
+          </h1>
+
+          <p class="x3-hero__lead">
+            מעל עשרים שנה אני מטפלת בעור של אנשים מכפר יונה והסביבה — באבחון מדויק,
+            בתכשירים פרא-רפואיים ובטיפול <strong>אחד-על-אחד</strong>. כל טיפול, מהראשון ועד האחרון,
+            מבוצע על ידי שירלי ימין. בלי צוות מתחלף, בלי קיצורי דרך.
+          </p>
+
+          <div class="x3-hero__actions">
+            <a class="btn btn--paper btn--lg magnetic" href="booking.html">
+              <span>לקביעת תור</span> <i class="fas fa-arrow-left" aria-hidden="true"></i>
             </a>
+            <a class="btn btn--ghost-dark btn--lg magnetic" href="treatments.html">
+              <span>לתפריט הטיפולים</span>
+            </a>
+          </div>
         </div>
+
+        <div class="x3-hero__facts">
+          <div class="x3-fact"><b>20+</b><span>שנות ניסיון<br>בקליניקה פרטית</span></div>
+          <div class="x3-fact"><b>4.8</b><span>דירוג Google<br>מתוך 5 כוכבים</span></div>
+          <div class="x3-fact"><b>35</b><span>ביקורות מאומתות<br>בפרופיל העסקי</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="x3-marquee" aria-hidden="true">
+      <div class="x3-marquee__track">
+        <span>אבחון קליני</span><span>פרוטוקול אישי</span><span>ליווי מתמשך</span><span>תכשירים פרא-רפואיים</span><span>אחד-על-אחד</span><span>כפר יונה</span>
+        <span>אבחון קליני</span><span>פרוטוקול אישי</span><span>ליווי מתמשך</span><span>תכשירים פרא-רפואיים</span><span>אחד-על-אחד</span><span>כפר יונה</span>
+      </div>
     </div>
 
-    <!-- Hero Section (Editorial Minimalist) -->
-    <section class="hero-minimal">
-        <div class="container">
-            <div class="hero-editorial reveal">
-                <div class="hero-rating-badge">
-                    <span class="stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </span>
-                    <span><strong>4.8</strong> מתוך 5 ב-Google (35 ביקורות)</span>
-                    <span>•</span>
-                    <a href="https://www.google.com/maps/search/?api=1&query=שירלי+ימין+קוסמטיקאית+שדרות+מנחם+בגין+56+כפר+יונה" target="_blank" rel="noopener noreferrer">לצפייה בביקורות</a>
-                </div>
+    <!-- ============ MANIFESTO ============ -->
+    <section class="x3-sec x3-sec--paper" aria-labelledby="introTitle" data-reveal>
+      <div class="x3-wrap">
+        <div class="x3-manifesto">
 
-                <span class="eyebrow">M.E.C · Medical Esthetics · כפר יונה</span>
-                <h1>קוסמטיקה מתקדמת,<br>בהתאמה אישית לעור שלך</h1>
-                <p class="hero-subtext">טיפולי אסתטיקה וטיפוח באווירה נעימה, עם תשומת לב אישית לכל פרט. כל הטיפולים מבוצעים באופן אישי ע״י שירלי ימין.</p>
+          <div class="x3-manifesto__body">
+            <p class="x3-eyebrow">הגישה</p>
+            <h2 id="introTitle">עור הוא לא טרנד.<br>הוא <em>מצב.</em></h2>
 
-                <div class="hero-cta-group">
-                    <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לתאם%20תור%20בקליניקה." target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                        <i class="fab fa-whatsapp"></i> לתיאום תור
-                    </a>
-                    <a href="pricing.html" class="btn btn-outline">
-                        <i class="fas fa-list-ul"></i> לצפייה בטיפולים ובמחירון
-                    </a>
-                    <a href="shop.html" class="btn btn-gold-outline">
-                        <i class="fas fa-shopping-bag"></i> חנות מוצרים
-                    </a>
-                </div>
+            <p class="x3-manifesto__lead">
+              אני שירלי ימין, קוסמטיקאית רפואית. כבר יותר מעשרים שנה אני פוגשת עור בכל מצב —
+              אחרי אקנה, עם פיגמנטציה, עייף, רגיש, או סתם כזה שרוצה להיראות טוב יותר.
+              מה שלא משתנה זה הדרך: אבחון לפני טיפול, והחלטות לפי מה שהעור באמת צריך.
+            </p>
+            <p>
+              את הקליניקה הקמתי בכפר יונה מתוך רצון פשוט — מקום שקט, פרטי, שבו אפשר להקדיש
+              לך שעה שלמה. כאן אין צוות מתחלף ואין לחיצה של תור אחרי תור. יש שיחה, יש אבחון,
+              ויש פרוטוקול שנבנה סביבך. <strong>תכשירים של Dr. Kadir, PHD ו-Pharm Foot</strong>
+              הם הכלים; הידע והניסיון הם מה שעושה את ההבדל.
+            </p>
 
-                <div class="trust-indicators-row">
-                    <div class="trust-item"><i class="fas fa-award"></i> מעל 20 שנות ניסיון</div>
-                    <div class="trust-divider"></div>
-                    <div class="trust-item"><i class="fas fa-user-check"></i> טיפול אישי ומותאם</div>
-                    <div class="trust-divider"></div>
-                    <div class="trust-item"><i class="fas fa-shield-halved"></i> חומרים פעילים מאושרים</div>
-                </div>
-
-                <div class="section-transition-bar">
-                    <span class="transition-hairline"></span>
-                    <span class="transition-mark"></span>
-                    <span class="transition-hairline"></span>
-                </div>
+            <div class="x3-sign">
+              <span class="x3-sign__dot" aria-hidden="true">✦</span>
+              <div>
+                <div class="x3-sign__name">שירלי ימין</div>
+                <div class="x3-sign__role">קוסמטיקאית רפואית · מייסדת M.E.C</div>
+              </div>
             </div>
+
+            <div class="x3-manifesto__links">
+              <a class="link-arrow magnetic" href="about.html"><span>לסיפור המקצועי המלא</span><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+              <a class="link-arrow magnetic" href="booking.html"><span>לקביעת תור</span><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+            </div>
+          </div>
+
+          <div class="x3-manifesto__visual" data-reveal="scale">
+            <div class="x3-arch x3-arch--3d" aria-hidden="true">
+              <canvas id="manifestoCanvas"></canvas>
+              <div class="x3-arch__glow"></div>
+              <div class="x3-arch__label">
+                <span>M.E.C · Cellular Matrix</span>
+                <small>אבחון · שיקום · חידוש</small>
+              </div>
+            </div>
+            <div class="x3-seal" aria-hidden="true">
+              <b>20+</b>
+              <span>שנות<br>ניסיון</span>
+            </div>
+          </div>
+
         </div>
+      </div>
     </section>
 
-    <!-- Services Overview Section -->
-    <section class="section bg-secondary" id="treatments">
-        <div class="container">
-            <div class="section-heading reveal">
-                <span class="eyebrow">Care Menu · תפריט טיפולים אישיים</span>
-                <h2>טיפולים מותאמים אישית בקליניקה</h2>
-                <p>פרוטוקולים קליניים מדויקים המבוססים על חומרים פעילים ומכשור מתקדם, בהתאמה אישית מלאה לצרכי העור שלך.</p>
-            </div>
+    <!-- ============ TREATMENT INDEX ============ -->
+    <section class="x3-sec x3-sec--paper2" aria-labelledby="treatTitle">
+      <div class="x3-wrap">
 
-            <div class="treatments-grid">
-                <!-- Service 1 -->
-                <div class="treatment-card-minimal reveal">
-                    <span class="treatment-badge-tag">טיפוח פנים</span>
-                    <h3>טיפול פנים קלאסי</h3>
-                    <p class="treatment-desc">ניקוי עמוק ויסודי, פילינג מותאם אישית והזנה אינטנסיבית להשבת הזוהר והחיוניות הטבעית של העור.</p>
-                    <div class="treatment-price-row">
-                        <div>
-                            <span class="price-subtitle">מחיר התחלתי</span>
-                            <div class="treatment-price">₪350</div>
-                        </div>
-                        <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לתאם%20טיפול%20פנים%20קלאסי." target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 10px 18px; font-size: 0.88rem;">
-                            תיאום טיפול
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Service 2 -->
-                <div class="treatment-card-minimal reveal">
-                    <span class="treatment-badge-tag">כף הרגל והציפורן</span>
-                    <h3>פדיקור רפואי משולב</h3>
-                    <p class="treatment-desc">טיפול פרא-רפואי מקיף בבעיות עור כף הרגל ושיקום הציפורן, תוך שימוש בחומרים הייעודיים של PHARM FOOT.</p>
-                    <div class="treatment-price-row">
-                        <div>
-                            <span class="price-subtitle">מחיר התחלתי</span>
-                            <div class="treatment-price">₪250</div>
-                        </div>
-                        <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לתאם%20פדיקור%20רפואי%20משולב." target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 10px 18px; font-size: 0.88rem;">
-                            תיאום טיפול
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Service 3 -->
-                <div class="treatment-card-minimal reveal">
-                    <span class="treatment-badge-tag">אנטי אייג'ינג</span>
-                    <h3>טיפול אנטי אייג'ינג פרימיום</h3>
-                    <p class="treatment-desc">הצערת מרקם העור, החדרת חומרי לחות ופפטידים מרוכזים, שיפור גמישות העור וצמצום קמטוטים.</p>
-                    <div class="treatment-price-row">
-                        <div>
-                            <span class="price-subtitle">מחיר התחלתי</span>
-                            <div class="treatment-price">₪550</div>
-                        </div>
-                        <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לתאם%20טיפול%20אנטי%20אייג'ינג%20פרימיום." target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 10px 18px; font-size: 0.88rem;">
-                            תיאום טיפול
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Service 4 -->
-                <div class="treatment-card-minimal reveal">
-                    <span class="treatment-badge-tag">אקנה ופיגמנטציה</span>
-                    <h3>טיפול באקנה / פיגמנטציה</h3>
-                    <p class="treatment-desc">פרוטוקול טיפול מקצועי לאיזון בלוטות החלב, הבהרת כתמי עור ושיקום מחסום ההגנה של העור.</p>
-                    <div class="treatment-price-row">
-                        <div>
-                            <span class="price-subtitle">מחיר התחלתי</span>
-                            <div class="treatment-price">₪400</div>
-                        </div>
-                        <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לתאם%20טיפול%20באקנה%20או%20פיגמנטציה." target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 10px 18px; font-size: 0.88rem;">
-                            תיאום טיפול
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Service 5 -->
-                <div class="treatment-card-minimal reveal">
-                    <span class="treatment-badge-tag">פדיקור טיפולי</span>
-                    <h3>שיקום ציפורן חודרנית</h3>
-                    <p class="treatment-desc">טיפול עדין ומדויק בטכנולוגיית סילבר מתקדמת להקלה מיידית ומניעת הישנות הבעיה.</p>
-                    <div class="treatment-price-row">
-                        <div>
-                            <span class="price-subtitle">מחיר התחלתי</span>
-                            <div class="treatment-price">₪180</div>
-                        </div>
-                        <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לתאם%20טיפול%20בציפורן%20חודרנית." target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 10px 18px; font-size: 0.88rem;">
-                            תיאום טיפול
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="centered mt-4 reveal" style="margin-top: 40px;">
-                <p class="price-disclaimer text-center" style="max-width: 600px; margin-bottom: 24px;">
-                    <b>שימי לב:</b> מחיר התחלתי – עלול להשתנות לפי מצב רפואי ואבחון עור אישי של שירלי ימין.
-                </p>
-                <a href="pricing.html" class="btn btn-primary">
-                    לצפייה במחירון הטיפולים המלא <i class="fas fa-arrow-left"></i>
-                </a>
-            </div>
+        <div class="x3-head" data-reveal>
+          <div>
+            <p class="x3-eyebrow">תפריט הטיפולים</p>
+            <h2 id="treatTitle">שישה טיפולים.<br>אבחון אחד שמתאים.</h2>
+          </div>
+          <p class="x3-head__aside">
+            אין "טיפול סטנדרטי". יש מה שהעור שלך צריך עכשיו — ולכן כל מסלול מתחיל
+            בשיחה ובבדיקה בקליניקה.
+          </p>
         </div>
+
+        <div class="x3-index" data-reveal>
+
+          <a class="x3-row" href="booking.html?service=face">
+            <span class="x3-row__num">01</span>
+            <span class="x3-row__name">טיפול פנים קלאסי<em>טיפוח עור הפנים</em></span>
+            <span class="x3-row__desc">ניקוי עמוק, פילינג אנזימטי או ביולוגי בהתאמה, ניקוז עדין והזנה בוויטמינים ובנוגדי חמצון.</span>
+            <span class="x3-row__price">₪350<small>מחיר התחלה</small></span>
+            <span class="x3-row__arrow" aria-hidden="true"><i class="fas fa-arrow-left"></i></span>
+          </a>
+
+          <a class="x3-row" href="booking.html?service=pedicure">
+            <span class="x3-row__num">02</span>
+            <span class="x3-row__name">פדיקור רפואי משולב<em>פדיקור פרא-רפואי</em></span>
+            <span class="x3-row__desc">טיפול בעור סדוק, יבלות ועומסים, עם תכשירי PHARM FOOT לחיטוי, החלמה ושיקום כף הרגל.</span>
+            <span class="x3-row__price">₪250<small>מחיר התחלה</small></span>
+            <span class="x3-row__arrow" aria-hidden="true"><i class="fas fa-arrow-left"></i></span>
+          </a>
+
+          <a class="x3-row" href="booking.html?service=antiaging">
+            <span class="x3-row__num">03</span>
+            <span class="x3-row__name">אנטי אייג'ינג פרימיום<em>מיצוק וחידוש</em></span>
+            <span class="x3-row__desc">עידוד קולגן ואלסטין, פפטידים ביו-ממטיים וחומצה היאלורונית לשיפור מרקם והפחתת עומק קמטים.</span>
+            <span class="x3-row__price">₪550<small>מחיר התחלה</small></span>
+            <span class="x3-row__arrow" aria-hidden="true"><i class="fas fa-arrow-left"></i></span>
+          </a>
+
+          <a class="x3-row" href="booking.html?service=acne">
+            <span class="x3-row__num">04</span>
+            <span class="x3-row__name">אקנה ופיגמנטציה<em>פתרונות דרמטולוגיים</em></span>
+            <span class="x3-row__desc">אבחון גורמי הפצעים או הכתמים, פרוטוקול AHA/BHA מבוקר והבהרה בטוחה — עם שגרת בית מלווה.</span>
+            <span class="x3-row__price">₪400<small>מחיר התחלה</small></span>
+            <span class="x3-row__arrow" aria-hidden="true"><i class="fas fa-arrow-left"></i></span>
+          </a>
+
+          <a class="x3-row" href="booking.html?service=nail">
+            <span class="x3-row__num">05</span>
+            <span class="x3-row__name">שיקום ציפורן חודרנית<em>טכנולוגיית סילבר</em></span>
+            <span class="x3-row__desc">שחרור לחץ וכאב ללא ניתוח, חיטוי אנטי-בקטריאלי והדרכה לשמירה על התוצאה לאורך זמן.</span>
+            <span class="x3-row__price">₪180<small>מחיר התחלה</small></span>
+            <span class="x3-row__arrow" aria-hidden="true"><i class="fas fa-arrow-left"></i></span>
+          </a>
+
+          <a class="x3-row" href="booking.html?service=eyes">
+            <span class="x3-row__num">06</span>
+            <span class="x3-row__name">עיניים וצוואר ממוקד<em>טיפוח משלים</em></span>
+            <span class="x3-row__desc">פרוטוקול לאזור העדין: הפחתת נפיחות ועיגולים כהים, פפטידים ועיסוי לימפטי למיצוק.</span>
+            <span class="x3-row__price">₪280<small>מחיר התחלה</small></span>
+            <span class="x3-row__arrow" aria-hidden="true"><i class="fas fa-arrow-left"></i></span>
+          </a>
+
+        </div>
+
+        <div class="x3-railfoot" data-reveal>
+          <p>המחירים באתר הם מחירי התחלה. המחיר הסופי נקבע לאחר אבחון אישי.</p>
+          <a class="link-arrow magnetic" href="treatments.html"><span>לכל פרטי הטיפולים</span><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+        </div>
+      </div>
     </section>
 
-    <!-- Why Choose Shiraz / Personal Care -->
-    <section class="section">
-        <div class="container">
-            <div class="section-heading reveal">
-                <span class="eyebrow">The Clinical Approach</span>
-                <h2>הגישה המקצועית של הקליניקה</h2>
-                <p>טיפוח עור מדויק שאינו מתפשר על איכות, היגיינה ויחס אישי.</p>
-            </div>
-
-            <div class="features-grid">
-                <div class="feature-item reveal">
-                    <div class="feature-icon-wrapper">
-                        <i class="fas fa-award"></i>
-                    </div>
-                    <h3>מעל 20 שנות ניסיון</h3>
-                    <p>מעל שני עשורים של ידע מקצועי מעמיק, היכרות רחבה עם מגוון מצבי עור והתמחות בפרוטוקולים רפואיים מוכחים.</p>
-                </div>
-
-                <div class="feature-item reveal">
-                    <div class="feature-icon-wrapper">
-                        <i class="fas fa-user-shield"></i>
-                    </div>
-                    <h3>טיפול אישי בלבד</h3>
-                    <p>כל מטופל ומטופלת זוכים לליווי מלא ואישי ישירות על ידי שירלי ימין. ללא צוות מתחלף וללא פשרות.</p>
-                </div>
-
-                <div class="feature-item reveal">
-                    <div class="feature-icon-wrapper">
-                        <i class="fas fa-flask"></i>
-                    </div>
-                    <h3>חומרים פעילים מובילים</h3>
-                    <p>שימוש בלעדי בתכשירים מבוססי מדע של מותגי העילית: Dr. Kadir, Pharm Foot ו-Pharma Dermacosmetics (PHD).</p>
-                </div>
-            </div>
+    <!-- ============ PROTOCOL ============ -->
+    <section class="x3-sec x3-sec--ink x3-protocol" aria-labelledby="stepsTitle">
+      <div class="x3-wrap">
+        <div class="x3-head" data-reveal>
+          <div>
+            <p class="x3-eyebrow">הדרך</p>
+            <h2 id="stepsTitle">שלושה שלבים.<br>אפס ניחושים.</h2>
+          </div>
+          <p class="x3-head__aside">
+            כל טיפול מתחיל בהקשבה וממשיך בפרוטוקול מדויק. זו הסיבה שהתוצאות נשארות —
+            ולא חוזרות למוצא השונה בכל פעם.
+          </p>
         </div>
+
+        <div class="x3-protocol__grid">
+          <div class="x3-proto__visual" aria-hidden="true">
+            <div class="x3-proto__ring">
+              <span class="x3-proto__num" id="protoNum">01</span>
+              <span class="x3-proto__label" id="protoLabel">אבחון</span>
+              <span class="x3-proto__cap" id="protoCap">Diagnosis</span>
+            </div>
+            <blockquote class="x3-proto__quote">
+              "אני לא מטפלת בסימפטום בלבד. אני מחפשת את הסיבה, ובונה את הדרך חזרה לבריאות העור."
+              <cite>שירלי ימין · קוסמטיקאית רפואית</cite>
+            </blockquote>
+          </div>
+
+          <div class="x3-steps">
+            <article class="x3-step is-active" data-step="1" data-num="01" data-label="אבחון" data-cap="Diagnosis">
+              <div class="x3-step__k"><span>שלב 01</span><span class="bar" aria-hidden="true"></span><span>Diagnosis</span></div>
+              <h3>אבחון קליני</h3>
+              <p>מצב העור, היסטוריה רפואית, תרופות ושגרת טיפוח — לפני שבוחרים טיפול. הבנה מלאה לפני נגיעה.</p>
+            </article>
+
+            <article class="x3-step" data-step="2" data-num="02" data-label="פרוטוקול" data-cap="Protocol">
+              <div class="x3-step__k"><span>שלב 02</span><span class="bar" aria-hidden="true"></span><span>Protocol</span></div>
+              <h3>פרוטוקול אישי</h3>
+              <p>בחירת החומרים הפעילים, הריכוזים והתדירות שמתאימים לעור שלך — לא לתבנית שעובדת על כולם.</p>
+            </article>
+
+            <article class="x3-step" data-step="3" data-num="03" data-label="ליווי" data-cap="Follow-up">
+              <div class="x3-step__k"><span>שלב 03</span><span class="bar" aria-hidden="true"></span><span>Follow-up</span></div>
+              <h3>ליווי שממשיך</h3>
+              <p>מעקב אחרי תגובת העור, התאמת שגרת בית והזמינות לשאלות בין מפגש למפגש. גם אחרי שהטיפול נגמר.</p>
+            </article>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Google Reputation & Reviews Section -->
-    <section class="section bg-secondary">
-        <div class="container reveal">
-            <div class="section-heading">
-                <span class="eyebrow">Verified Reputation</span>
-                <h2>מוניטין ושביעות רצון</h2>
-                <p>דירוג לקוחות מאומת בפרופיל העסקי ב-Google</p>
-            </div>
+    <!-- ============ PRODUCTS — horizontal editorial rail ============ -->
+    <section class="x3-sec x3-sec--paper" aria-labelledby="productsTitle">
+      <div class="x3-wrap">
 
-            <div class="reputation-box">
-                <div class="reputation-header">
-                    <div class="rating-score-block">
-                        <div class="score-num">4.8</div>
-                        <div class="score-meta">
-                            <div class="stars">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <span class="count">דירוג ממוצע מתוך כ-35 ביקורות ב-Google</span>
-                            <span class="verified-badge"><i class="fas fa-check"></i> עסק מאומת ב-Google</span>
-                        </div>
-                    </div>
-
-                    <div class="reputation-actions">
-                        <a href="https://www.google.com/maps/search/?api=1&query=שירלי+ימין+קוסמטיקאית+שדרות+מנחם+בגין+56+כפר+יונה" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-                            <i class="fab fa-google"></i> לכל הביקורות ב-Google
-                        </a>
-                    </div>
-                </div>
-
-                <div class="reviews-grid">
-                    <div class="review-item">
-                        <p class="review-quote">"שירלי מקצועית ביותר, יסודית ואכפתית. נותנת תחושה רגועה ויודעת בדיוק מה העור צריך. הקליניקה נקייה ונעימה מאוד."</p>
-                        <div class="review-author">
-                            <div class="review-author-avatar"><i class="fas fa-user"></i></div>
-                            <div class="review-author-info">
-                                <strong>ביקורת לקוחה מאומתת</strong>
-                                <span>Google Reviews • כפר יונה</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="review-item">
-                        <p class="review-quote">"הטיפול הכי טוב שעברתי. יחס אישי מההתחלה ועד הסוף, אבחון מדויק ותוצאות שניכרות בעור כבר מהטיפול הראשון."</p>
-                        <div class="review-author">
-                            <div class="review-author-avatar"><i class="fas fa-user"></i></div>
-                            <div class="review-author-info">
-                                <strong>ביקורת לקוחה מאומתת</strong>
-                                <span>Google Reviews • כפר יונה</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="review-item">
-                        <p class="review-quote">"פדיקור רפואי ברמה הגבוהה ביותר. מקצועיות, סבלנות והקפדה על כל פרט קטן. ממליצה בחום!"</p>
-                        <div class="review-author">
-                            <div class="review-author-avatar"><i class="fas fa-user"></i></div>
-                            <div class="review-author-info">
-                                <strong>ביקורת לקוחה מאומתת</strong>
-                                <span>Google Reviews • כפר יונה</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="text-center">
-                    <p style="font-size:0.86rem; color:var(--text-light); margin-bottom: 0;">
-                        כל הביקורות המוצגות לקוחות מהפרופיל העסקי הציבורי של שירלי ימין ב-Google Maps.
-                    </p>
-                </div>
-            </div>
+        <div class="x3-railhead" data-reveal>
+          <div>
+            <p class="x3-eyebrow">מהקליניקה הביתה</p>
+            <h2 id="productsTitle">המוצרים שאני<br>בוחרת בעצמי.</h2>
+          </div>
+          <div class="x3-railhead__nav">
+            <button class="x3-railbtn" type="button" data-rail="prev" aria-label="מוצרים קודמים"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+            <button class="x3-railbtn" type="button" data-rail="next" aria-label="מוצרים הבאים"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+          </div>
         </div>
+
+        <div class="x3-rail" id="productRail" tabindex="0" role="region" aria-label="מוצרים נבחרים מהקליניקה">
+
+          <a class="x3-prod" href="product.html?id=kadir-468" data-reveal>
+            <div class="x3-prod__media x3-prod__media--photo">
+              <span class="x3-prod__tag">Dr. Kadir</span>
+              <img class="x3-prod__photo" src="images/products/DR.KADIR%20%D7%AA%D7%9E%D7%95%D7%A0%D7%95%D7%AA/%D7%9E%D7%96%D7%95%20%D7%91%D7%95%D7%A1%D7%98%D7%A8%20%D7%94%D7%99%D7%90%D7%9C%D7%95%D7%A8%D7%95%D7%9F.jpg" alt="מזו בוסטר היאלורון מבית Dr. Kadir" loading="lazy" decoding="async">
+            </div>
+            <div class="x3-prod__body">
+              <span class="x3-prod__brand">Meso Booster</span>
+              <span class="x3-prod__name">מזו בוסטר היאלורון</span>
+              <span class="x3-prod__price">₪210</span>
+              <span class="x3-prod__vol">30 מ״ל · סרום לחות אינטנסיבי</span>
+            </div>
+          </a>
+
+          <a class="x3-prod" href="product.html?id=phd-calma6" data-reveal style="--d:80ms">
+            <div class="x3-prod__media x3-prod__media--photo">
+              <span class="x3-prod__tag">PHD</span>
+              <img class="x3-prod__photo" src="images/products/PHD%20%D7%AA%D7%9E%D7%95%D7%A0%D7%95%D7%AA/%D7%94%D7%99%D7%93%D7%A8%D7%95%20%D7%A1%D7%A8%D7%95%D7%9D%20%D7%9C%D7%97%D7%95%D7%AA%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%D7%99.jpg" alt="הידרו סרום לחות טיפולי מבית PHD" loading="lazy" decoding="async">
+            </div>
+            <div class="x3-prod__body">
+              <span class="x3-prod__brand">Anti-Aging</span>
+              <span class="x3-prod__name">מסכה טיפולית למיצוק</span>
+              <span class="x3-prod__price">₪317</span>
+              <span class="x3-prod__vol">50 מ״ל · מיצוק והפחתת קמטים</span>
+            </div>
+          </a>
+
+          <a class="x3-prod" href="product.html?id=kadir-474" data-reveal style="--d:160ms">
+            <div class="x3-prod__media x3-prod__media--photo">
+              <span class="x3-prod__tag">Dr. Kadir</span>
+              <img class="x3-prod__photo" src="images/products/DR.KADIR%20%D7%AA%D7%9E%D7%95%D7%A0%D7%95%D7%AA/%D7%A1%D7%A8%D7%95%D7%9D%20%D7%94%D7%91%D7%94%D7%A8%D7%94%20%D7%90%D7%9C%D7%A4%D7%90%20%D7%90%D7%A8%D7%91%D7%95%D7%98%D7%99%D7%9F.jpg" alt="סרום הבהרה אלפא ארבוטין מבית Dr. Kadir" loading="lazy" decoding="async">
+            </div>
+            <div class="x3-prod__body">
+              <span class="x3-prod__brand">Lightening</span>
+              <span class="x3-prod__name">סרום הבהרה אלפא ארבוטין</span>
+              <span class="x3-prod__price">₪317</span>
+              <span class="x3-prod__vol">30 מ״ל · הבהרה ממוקדת</span>
+            </div>
+          </a>
+
+          <a class="x3-prod" href="product.html?id=pharm-urea6" data-reveal style="--d:240ms">
+            <div class="x3-prod__media x3-prod__media--photo">
+              <span class="x3-prod__tag">Pharm Foot</span>
+              <img class="x3-prod__photo" src="images/products/FHARM%20FOOT%20%D7%AA%D7%9E%D7%95%D7%A0%D7%95%D7%AA/%D7%90%D7%95%D7%A8%D7%99%D7%90%D7%94%20%D7%A4%D7%95%D7%A8%D7%98%D7%94.jpg" alt="אוריאה פורטה מבית Pharm Foot" loading="lazy" decoding="async">
+            </div>
+            <div class="x3-prod__body">
+              <span class="x3-prod__brand">Pharm Foot</span>
+              <span class="x3-prod__name">אוריאה פורטה</span>
+              <span class="x3-prod__price">₪180</span>
+              <span class="x3-prod__vol">פדיקור פרא-רפואי</span>
+            </div>
+          </a>
+
+          <a class="x3-prod" href="product.html?id=phd-acure1" data-reveal style="--d:320ms">
+            <div class="x3-prod__media x3-prod__media--photo">
+              <span class="x3-prod__tag">PHD</span>
+              <img class="x3-prod__photo" src="images/products/PHD%20%D7%AA%D7%9E%D7%95%D7%A0%D7%95%D7%AA/%D7%A7%D7%A8%D7%9D%20%D7%9C%D7%97%D7%95%D7%AA%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%D7%99%20%D7%9E%D7%A9%D7%A7%D7%9D%20UVA%20&%20UVB.png" alt="קרם לחות טיפולי משקם UVA ו-UVB מבית PHD" loading="lazy" decoding="async">
+            </div>
+            <div class="x3-prod__body">
+              <span class="x3-prod__brand">Daily Care</span>
+              <span class="x3-prod__name">קרם לחות טיפולי משקם</span>
+              <span class="x3-prod__price">₪210</span>
+              <span class="x3-prod__vol">UVA &amp; UVB · לחות יומית</span>
+            </div>
+          </a>
+
+        </div>
+
+        <div class="x3-railfoot" data-reveal>
+          <p>אותם תכשירים פרא-רפואיים שאני עובדת איתם בקליניקה — לאותו עור, גם בבית.</p>
+          <a class="btn btn--ghost magnetic" href="shop.html"><span>לכל המוצרים בחנות</span><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+        </div>
+      </div>
     </section>
 
-    <!-- Contact & Map Section -->
-    <section class="section" id="contact">
-        <div class="container reveal">
-            <div class="section-heading">
-                <span class="eyebrow">Location & Booking</span>
-                <h2>קביעת תור ופרטי התקשרות</h2>
-                <p>הקליניקה ממוקמת בכפר יונה ומעניקה טיפולים אישיים בתיאום מראש בלבד.</p>
-            </div>
+    <!-- ============ REVIEWS ============ -->
+    <section class="x3-sec x3-sec--ink" aria-labelledby="reviewsTitle">
+      <div class="x3-wrap">
 
-            <div class="card" style="max-width: 980px; margin: 0 auto; padding: 0; overflow: hidden;">
-                <div style="padding: 36px 36px 20px;">
-                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:20px; margin-bottom: 24px;">
-                        <div>
-                            <h3 style="margin-bottom: 6px;"><i class="fas fa-map-marker-alt" style="color:var(--gold-dark);"></i> כתובת הקליניקה</h3>
-                            <p style="margin-bottom: 0;">שדרות מנחם בגין 56, כפר יונה (בתיאום מראש בלבד)</p>
-                        </div>
-                        <div>
-                            <a href="https://wa.me/972544410760?text=היי%20שירלי,%20אשמח%20לתאם%20תור%20בקליניקה." target="_blank" rel="noopener noreferrer" class="btn btn-wa">
-                                <i class="fab fa-whatsapp"></i> שליחת הודעה בוואטסאפ
-                            </a>
-                        </div>
-                    </div>
-
-                    <div style="display:flex; gap: 30px; flex-wrap:wrap; padding-bottom: 20px; border-bottom: 1px solid var(--border-soft); font-size: 0.94rem; color: var(--text-muted);">
-                        <div><i class="fas fa-phone" style="color:var(--gold-dark);"></i> טלפון: <a href="tel:0544410760"><strong>054-441-0760</strong></a></div>
-                        <div><i class="fas fa-clock" style="color:var(--gold-dark);"></i> שעות פעילות: <strong>בתיאום אישי מראש</strong></div>
-                    </div>
-                </div>
-
-                <div style="width: 100%; height: 380px;">
-                    <iframe src="https://www.google.com/maps?q=Menachem+Begin+Ave+56,+Kfar+Yona&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" title="מפת מיקום קליניקת שירלי ימין"></iframe>
-                </div>
-            </div>
+        <div class="x3-head" data-reveal>
+          <div>
+            <p class="x3-eyebrow">מוניטין</p>
+            <h2 id="reviewsTitle">מוניטין שנבנה<br>פנים אל פנים.</h2>
+          </div>
+          <p class="x3-head__aside">
+            לא כרטיס ביקור מפוצץ — פשוט לקוחות שחוזרות, ומספרות על זה ב-Google.
+          </p>
         </div>
+
+        <div class="x3-reviews">
+          <div class="x3-score" data-reveal>
+            <div class="x3-score__figure">
+              <span class="x3-score__num" aria-label="דירוג 4.8 מתוך 5">4.8</span>
+              <span class="x3-score__of" aria-hidden="true">/ 5</span>
+            </div>
+            <span class="x3-score__rule" aria-hidden="true"></span>
+            <div class="x3-score__stars" aria-hidden="true">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p class="x3-score__cap">דירוג ממוצע מתוך כ-35 ביקורות בפרופיל העסקי המאומת ב-Google.</p>
+            <a class="x3-score__link" href="https://www.google.com/search?q=M.E.C+%D7%A9%D7%99%D7%A8%D7%9C%D7%99+%D7%99%D7%9E%D7%99%D7%9F+%D7%9B%D7%A4%D7%A8+%D7%99%D7%95%D7%A0%D7%94" target="_blank" rel="noopener">
+              <span>לכל הביקורות ב-Google</span><i class="fas fa-arrow-left" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="x3-quotes">
+            <figure class="x3-quote" data-reveal>
+              <span class="x3-quote__mark" aria-hidden="true">”</span>
+              <p>שירלי מקצועית, יסודית ואכפתית ברמה שלא פגשתי. היא נותנת תחושה רגועה ובטוחה, יודעת בדיוק מה העור צריך ומסבירה כל שלב. הקליניקה נקייה, נעימה ומרגיעה.</p>
+              <figcaption class="x3-quote__author">
+                <span class="x3-quote__avatar" aria-hidden="true">מ</span>
+                <span class="x3-quote__meta"><strong>ביקורת מאומתת</strong>Google Reviews · כפר יונה</span>
+              </figcaption>
+            </figure>
+
+            <figure class="x3-quote" data-reveal>
+              <span class="x3-quote__mark" aria-hidden="true">”</span>
+              <p>הטיפול הכי טוב שעברתי. יחס אישי מההתחלה ועד הסוף, אבחון מדויק ותוצאות שניכרות כבר מהטיפול הראשון. שירלי לא ממהרת, מקשיבה ומטפלת מכל הלב.</p>
+              <figcaption class="x3-quote__author">
+                <span class="x3-quote__avatar" aria-hidden="true">ר</span>
+                <span class="x3-quote__meta"><strong>ביקורת מאומתת</strong>Google Reviews · כפר יונה</span>
+              </figcaption>
+            </figure>
+
+            <figure class="x3-quote" data-reveal>
+              <span class="x3-quote__mark" aria-hidden="true">”</span>
+              <p>פדיקור רפואי ברמה הגבוהה שיש. הגעתי עם בעיה מורכבת בציפורן ויצאתי עם פתרון והקלה מיידית. מקצועיות, סבלנות והקפדה על כל פרט.</p>
+              <figcaption class="x3-quote__author">
+                <span class="x3-quote__avatar" aria-hidden="true">ת</span>
+                <span class="x3-quote__meta"><strong>ביקורת מאומתת</strong>Google Reviews · כפר יונה</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <div class="logo mb-2" style="margin-bottom: 16px;">
-                        <span class="logo-main-he">שירלי ימין</span>
-                        <span class="logo-sub-en">Medical Esthetic</span>
-                    </div>
-                    <p>קליניקת M.E.C בכפר יונה – קוסמטיקה רפואית מתקדמת, טיפולי פנים, פדיקור רפואי ושיקום העור. כל הטיפולים ניתנים באופן אישי על ידי שירלי ימין.</p>
-                </div>
+    <!-- ============ VISIT ============ -->
+    <section class="x3-sec x3-sec--paper2" aria-labelledby="visitTitle">
+      <div class="x3-wrap">
+        <div class="x3-visit">
 
-                <div class="footer-col">
-                    <h4>ניווט באתר</h4>
-                    <ul class="footer-links">
-                        <li><a href="index.html">דף הבית</a></li>
-                        <li><a href="about.html">אודות שירלי</a></li>
-                        <li><a href="treatments.html">תפריט טיפולים</a></li>
-                        <li><a href="pricing.html">מחירון טיפולים</a></li>
-                        <li><a href="shop.html">חנות מוצרים</a></li>
-                        <li><a href="contact.html">צור קשר</a></li>
-                    </ul>
-                </div>
+          <div class="x3-visit__body" data-reveal="left">
+            <p class="x3-eyebrow">הקליניקה</p>
+            <h2 id="visitTitle">הקליניקה<br><em>בכפר יונה.</em></h2>
 
-                <div class="footer-col">
-                    <h4>יצירת קשר ורשתות</h4>
-                    <ul class="footer-contact">
-                        <li><i class="fas fa-map-marker-alt"></i> שדרות מנחם בגין 56, כפר יונה</li>
-                        <li><i class="fas fa-phone"></i> <a href="tel:0544410760">054-441-0760</a></li>
-                        <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/972544410760" target="_blank" rel="noopener noreferrer">וואטסאפ אישי</a></li>
-                    </ul>
+            <a class="x3-phone" href="tel:0544410760">
+              054-441-0760 <span>שיחה ישירה</span>
+            </a>
 
-                    <div class="footer-social-icons">
-                        <a href="https://www.instagram.com/shirleyyamin/" target="_blank" rel="noopener noreferrer" aria-label="אינסטגרם – שירלי ימין"><i class="fab fa-instagram"></i></a>
-                        <a href="https://www.facebook.com/100063582759844/" target="_blank" rel="noopener noreferrer" aria-label="פייסבוק – שירלי ימין"><i class="fab fa-facebook"></i></a>
-                        <a href="https://www.tiktok.com/@shirley.y" target="_blank" rel="noopener noreferrer" aria-label="טיקטוק – שירלי ימין"><i class="fab fa-tiktok"></i></a>
-                    </div>
-                </div>
+            <dl class="x3-hours">
+              <div>
+                <dt>א׳–ה׳</dt><i aria-hidden="true"></i><dd>09:00–19:00</dd>
+              </div>
+              <div>
+                <dt>ו׳</dt><i aria-hidden="true"></i><dd>סגור</dd>
+              </div>
+              <div>
+                <dt>שבת</dt><i aria-hidden="true"></i><dd>סגור</dd>
+              </div>
+            </dl>
+
+            <p class="x3-address">
+              <i class="fas fa-location-dot" aria-hidden="true"></i>
+              <span>שדרות מנחם בגין 56, כפר יונה
+                <small>קליניקה פרטית · בתיאום מראש</small>
+              </span>
+            </p>
+
+            <div class="x3-visit__actions">
+              <a class="btn btn--ink magnetic" href="booking.html"><span>לקביעת תור</span><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+              <a class="x3-walink" href="https://wa.me/972544410760?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%99%D7%A8%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%99%D7%99%D7%A2%D7%95%D7%A5." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>או שיחה בוואטסאפ</span></a>
             </div>
+          </div>
 
-            <div class="footer-bottom">
-                <p class="price-disclaimer" style="margin: 0; padding: 0; background: none; border: none; font-size: 0.85rem;">
-                    מחיר התחלתי – עלול להשתנות לפי מצב רפואי וייעוץ אישי של שירלי ימין.
-                </p>
-                <p style="margin: 0;">כל הזכויות שמורות &copy; 2026 M.E.C – שירלי ימין</p>
+          <div class="x3-map" data-reveal="right">
+            <iframe
+              src="https://www.google.com/maps?q=%D7%A9%D7%93%D7%A8%D7%95%D7%AA%20%D7%9E%D7%A0%D7%97%D7%9D%20%D7%91%D7%92%D7%99%D7%9F%2056%2C%20%D7%9B%D7%A4%D7%A8%20%D7%99%D7%95%D7%A0%D7%94&output=embed"
+              title="מפת הגעה — שדרות מנחם בגין 56, כפר יונה"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <div class="x3-map__bar">
+              <span class="x3-map__tag"><i class="fas fa-location-dot" aria-hidden="true"></i>שדרות מנחם בגין 56 · כפר יונה</span>
+              <a class="x3-map__cta" href="https://www.google.com/maps/search/?api=1&amp;query=%D7%A9%D7%93%D7%A8%D7%95%D7%AA%20%D7%9E%D7%A0%D7%97%D7%9D%20%D7%91%D7%92%D7%99%D7%9F%2056%2C%20%D7%9B%D7%A4%D7%A8%20%D7%99%D7%95%D7%A0%D7%94" target="_blank" rel="noopener">
+                <span>פתיחה במפות</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
             </div>
+          </div>
+
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <script src="products.js"></script>
-    <script src="nav.js"></script>
+    <!-- ============ CLOSING CTA ============ -->
+    <section class="x3-close" aria-labelledby="ctaTitle">
+      <div class="x3-close__inner" data-reveal>
+        <p class="x3-eyebrow" style="justify-content:center">מתחילות כאן</p>
+        <h2 id="ctaTitle">מתחילות בשיחה.<br><em>ממשיכות מהעור.</em></h2>
+        <p>ספרי לי מה מפריע לך, ונגלה יחד מה העור שלך צריך. השיחה הראשונה היא תמיד אישית.</p>
+        <div class="x3-close__actions">
+          <a class="btn btn--paper btn--lg magnetic" href="booking.html"><span>לקביעת תור</span><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+          <a class="btn btn--ghost-dark btn--lg magnetic" href="https://wa.me/972544410760?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%99%D7%A8%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%99%D7%99%D7%A2%D7%95%D7%A5." target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>שיחה בוואטסאפ</span></a>
+        </div>
+        <p class="x3-close__meta">כפר יונה <span aria-hidden="true"></span> 054-441-0760 <span aria-hidden="true"></span> בתיאום מראש</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-slot"></div>
+
+  <script src="products.js"></script>
+  <script src="site.js"></script>
+  <script type="module" src="luxury-v3.js"></script>
 </body>
 </html>
