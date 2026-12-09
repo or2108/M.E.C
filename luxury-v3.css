@@ -483,21 +483,21 @@ h1, h2, h3, h4 { color: var(--v3-paper); }
   position: relative;
   z-index: 2;
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: center;
+  margin-block-start: clamp(-124px, -10.5vw, -68px);
   border: none;
   background: transparent;
   padding: 0;
-  margin: 0;
 }
 
 .x3-hero__portrait-glow {
   position: absolute;
-  inset: -8% -6% 8% -6%;
+  inset: 12% -4% 10% -4%;
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(56% 52% at 50% 42%, rgba(216, 190, 148, 0.28) 0%, rgba(184, 149, 106, 0.12) 45%, transparent 76%);
+    radial-gradient(56% 52% at 50% 44%, rgba(216, 190, 148, 0.28) 0%, rgba(184, 149, 106, 0.12) 45%, transparent 76%);
   filter: blur(28px);
 }
 
@@ -506,11 +506,11 @@ h1, h2, h3, h4 { color: var(--v3-paper); }
   z-index: 1;
   display: block;
   width: 100%;
-  max-width: min(36vw, 490px);
+  max-width: min(43vw, 580px);
   height: auto;
-  max-height: 74svh;
+  max-height: 86svh;
   object-fit: contain;
-  object-position: center bottom;
+  object-position: center top;
   border: none;
   border-radius: 0;
   box-shadow: none;
@@ -1704,10 +1704,10 @@ html.js [data-reveal].is-in, .js [data-reveal].is-in { opacity: 1 !important; tr
     padding-block-end: 100px;
   }
   .x3-hero__grid { grid-template-columns: 1fr; gap: 12px; }
-  .x3-hero__portrait { order: -1; }
+  .x3-hero__portrait { order: -1; margin-block-start: -44px; }
   .x3-hero__portrait-img {
-    max-width: min(76vw, 330px);
-    max-height: 44svh;
+    max-width: min(84vw, 370px);
+    max-height: 48svh;
     object-position: center top;
   }
   .x3-hero__copy { max-width: 100%; padding-block: 8px 28px; }
@@ -1760,9 +1760,10 @@ html.js [data-reveal].is-in, .js [data-reveal].is-in { opacity: 1 !important; tr
     padding-block-start: calc(var(--header-h) + 20px);
     padding-block-end: 104px;
   }
+  .x3-hero__portrait { margin-block-start: -36px; }
   .x3-hero__portrait-img {
-    max-width: min(82vw, 290px);
-    max-height: 40svh;
+    max-width: min(88vw, 330px);
+    max-height: 44svh;
   }
   .x3-hero__title { font-size: clamp(2.05rem, 9vw, 3rem); line-height: 1.04; }
   .x3-hero__actions .btn { flex: 1 1 100%; }
