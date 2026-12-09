@@ -30,18 +30,30 @@
 
   <main id="main">
     <!-- PAGE HERO -->
-    <section class="section section--compact" style="padding-top: calc(var(--header-h) + 80px); padding-bottom: 60px; border-bottom: 1px solid var(--border);" data-reveal="up">
+    <section class="section section--compact x3-about-hero" data-reveal="up">
       <div class="shell">
         <nav class="link-arrow" style="display: inline-flex; margin-bottom: 24px;" aria-label="מיקום בעץ האתר"><a href="index.html">הבית</a><i class="fas fa-chevron-left" aria-hidden="true"></i><span>אודות</span></nav>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 8vw, 120px); align-items: start;">
-          <div>
+        <div class="x3-about-hero__grid">
+          <div class="x3-about-hero__copy">
             <h1 style="margin-bottom: 24px;">קוסמטיקאית רפואית.<br>לא מכונה.</h1>
             <p class="lead">מאחורי כל פרוטוקול בקליניקה עומדת אישה אחת עם עשרים שנות ניסיון, זוג עיניים שקוראות עור, ויחס אישי שלא עובד לפי שעון.</p>
           </div>
-          <div style="text-align: left;">
-            <div style="font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.1; margin-bottom: 12px;">20+ שנות ניסיון</div>
-            <div style="color: var(--fg-muted); font-size: 0.9375rem; margin-bottom: 8px;">מייסדת קליניקת M.E.C · כפר יונה</div>
-            <div style="color: var(--fg-muted); font-size: 0.9375rem;">4.8★ · Google Reviews</div>
+          <div class="x3-about-hero__aside">
+            <div class="x3-about-hero__badge">
+              <div class="x3-about-hero__years">20+ שנות ניסיון</div>
+              <div class="x3-about-hero__meta">מייסדת קליניקת M.E.C · כפר יונה</div>
+              <div class="x3-about-hero__meta">4.8★ · Google Reviews</div>
+            </div>
+            <div class="x3-about-hero__portrait">
+              <div class="x3-about-hero__portrait-glow" aria-hidden="true"></div>
+              <img
+                src="images/shirley-about.png"
+                alt="שירלי ימין — קוסמטיקאית רפואית, מייסדת קליניקת M.E.C"
+                class="x3-about-hero__portrait-img"
+                decoding="async"
+                fetchpriority="high"
+              >
+            </div>
           </div>
         </div>
       </div>
