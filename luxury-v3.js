@@ -204,7 +204,7 @@ function initAmbient3DBackground() {
   const getW = () => Math.max(window.innerWidth, 1);
   const getH = () => Math.max(window.innerHeight, 1);
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.0 : 1.75));
   renderer.setSize(getW(), getH(), false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -371,8 +371,10 @@ function initAmbient3DBackground() {
   renderBg(0);
   renderer.render(scene, camera);
 
+  let bgFrame = 0;
   registerRenderTask({
     tick: (t) => {
+      if (isMobile && (bgFrame++ & 1)) return; /* 30fps ambient bg on mobile keeps 60fps scroll */
       renderBg(t);
       renderer.render(scene, camera);
     }
@@ -381,7 +383,7 @@ function initAmbient3DBackground() {
   const onResize = () => {
     const w = getW();
     const h = getH();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.0 : 1.75));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();

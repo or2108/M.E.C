@@ -453,10 +453,70 @@ h1, h2, h3, h4 { color: var(--v3-paper); }
   min-height: 100svh;
 }
 
-.x3-hero__copy {
+.x3-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
   align-self: center;
-  max-width: 58%;
-  padding-block: 8px 16px;
+}
+
+.x3-hero__copy {
+  position: relative;
+  z-index: 4;
+  align-self: center;
+  max-width: 100%;
+  padding: 16px 0 24px;
+}
+
+/* Soft dark veil behind right-side copy so decorative 3D lines never clash with text */
+.x3-hero__copy::before {
+  content: "";
+  position: absolute;
+  inset: -32px -36px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(68% 72% at 62% 48%, rgba(10, 15, 12, 0.82) 0%, rgba(10, 15, 12, 0.42) 56%, transparent 100%);
+}
+
+.x3-hero__portrait {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+.x3-hero__portrait-glow {
+  position: absolute;
+  inset: -8% -6% 8% -6%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(56% 52% at 50% 42%, rgba(216, 190, 148, 0.28) 0%, rgba(184, 149, 106, 0.12) 45%, transparent 76%);
+  filter: blur(28px);
+}
+
+.x3-hero__portrait-img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  max-width: min(36vw, 490px);
+  height: auto;
+  max-height: 74svh;
+  object-fit: contain;
+  object-position: center bottom;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
 }
 
 .x3-hero__eyebrow {
@@ -1614,7 +1674,7 @@ html.js [data-reveal].is-in, .js [data-reveal].is-in { opacity: 1 !important; tr
 
 /* ---------- 19. RESPONSIVE ---------- */
 @media (max-width: 1180px) {
-  .x3-hero__copy { max-width: 62%; }
+  .x3-hero__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 32px; }
   .x3-row { grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1.3fr) 92px 40px; }
   .x3-reviews { gap: 48px; }
   .footer__top { grid-template-columns: 1.4fr 0.8fr 0.9fr; }
@@ -1623,8 +1683,8 @@ html.js [data-reveal].is-in, .js [data-reveal].is-in { opacity: 1 !important; tr
 
 @media (max-width: 1024px) {
   .x3-hero { min-height: 92svh; }
-  .x3-hero__copy { max-width: 70%; }
-  .x3-hero__title { font-size: clamp(2.6rem, 5.6vw, 4.4rem); }
+  .x3-hero__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 24px; }
+  .x3-hero__title { font-size: clamp(2.4rem, 5.2vw, 4.1rem); }
   .x3-manifesto { grid-template-columns: 1fr 1fr; gap: 40px; }
   .x3-row { grid-template-columns: 44px minmax(0, 1fr) 100px 38px; }
   .x3-row__desc { display: none; }
@@ -1640,17 +1700,18 @@ html.js [data-reveal].is-in, .js [data-reveal].is-in { opacity: 1 !important; tr
   .x3-hero { min-height: auto; }
   .x3-hero__inner {
     min-height: auto;
-    padding-block-start: calc(var(--header-h) + 185px);
+    padding-block-start: calc(var(--header-h) + 28px);
     padding-block-end: 100px;
   }
-  .x3-hero__copy { max-width: 100%; padding-block: 22px 32px; }
-  .x3-hero__title { font-size: clamp(2.15rem, 7.4vw, 3.5rem); }
-  .x3-orb-fallback {
-    inset-inline-start: 50%;
-    width: min(56vw, 240px);
-    top: calc(var(--header-h) + 88px);
-    opacity: 0.55;
+  .x3-hero__grid { grid-template-columns: 1fr; gap: 12px; }
+  .x3-hero__portrait { order: -1; }
+  .x3-hero__portrait-img {
+    max-width: min(76vw, 330px);
+    max-height: 44svh;
+    object-position: center top;
   }
+  .x3-hero__copy { max-width: 100%; padding-block: 8px 28px; }
+  .x3-hero__title { font-size: clamp(2.15rem, 7.4vw, 3.5rem); }
   .x3-hero__facts { grid-template-columns: 1fr 1fr; gap: 12px; margin-block-end: 16px; }
   .x3-fact:last-child { grid-column: 1 / -1; }
 
@@ -1671,11 +1732,37 @@ html.js [data-reveal].is-in, .js [data-reveal].is-in { opacity: 1 !important; tr
   .x3-head { flex-direction: column; align-items: flex-start; gap: 18px; }
 }
 
+@media (max-width: 767px) {
+  /* Lighter blur radius keeps identical liquid-glass look while cutting mobile GPU cost */
+  .x3-fact,
+  .x3-marquee,
+  .x3-row,
+  .x3-step,
+  .x3-prod,
+  .x3-quote,
+  .x3-score,
+  .x3-railbtn,
+  .panel,
+  .booking-side,
+  .shop-toolbar,
+  .treat-card,
+  .price-card,
+  .contact-card,
+  .prod-card {
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+}
+
 @media (max-width: 640px) {
   :root { --header-h: 64px; --v3-gutter: 20px; }
   .x3-hero__inner {
-    padding-block-start: calc(var(--header-h) + 175px);
+    padding-block-start: calc(var(--header-h) + 20px);
     padding-block-end: 104px;
+  }
+  .x3-hero__portrait-img {
+    max-width: min(82vw, 290px);
+    max-height: 40svh;
   }
   .x3-hero__title { font-size: clamp(2.05rem, 9vw, 3rem); line-height: 1.04; }
   .x3-hero__actions .btn { flex: 1 1 100%; }
