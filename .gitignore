@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Testing
+test-results/
+playwright-report/
+blob-report/
+
+# TypeScript
+tsconfig.tsbuildinfo
+
+# Local tooling / reference material (not part of the site)
+ECC/
+*.pdf
+
+# Environment / secrets
+.env*.local
+.env
+
+# OS / logs
+*.log
+.DS_Store
+Thumbs.db

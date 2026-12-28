@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="manicureGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFA"/>
+      <stop offset="100%" stop-color="#F0F9FA"/>
+    </linearGradient>
+    <radialGradient id="handGlow" cx="40%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="rgba(78,195,200,0.10)"/>
+      <stop offset="100%" stop-color="rgba(78,195,200,0)"/>
+    </radialGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10"/>
+      <feOffset dx="0" dy="6" result="offsetblur"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.12"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#manicureGrad)"/>
+  <circle cx="340" cy="460" r="220" fill="url(#handGlow)"/>
+  <!-- Two hands with gel polish nails -->
+  <g filter="url(#softShadow)">
+    <!-- Left hand -->
+    <path d="M200 600 Q280 560 340 620 Q380 660 340 720 Q300 780 240 720 Q200 660 200 600 Z" fill="#F5E9E3" stroke="#E0C9BC" stroke-width="2"/>
+    <path d="M240 620 Q270 600 300 620 Q270 640 240 620 Z" fill="#17A2A8"/>
+    <path d="M270 610 Q300 590 330 610 Q300 630 270 610 Z" fill="#4EC3C8"/>
+    <path d="M300 600 Q330 580 360 600 Q330 620 300 600 Z" fill="#17A2A8"/>
+    <!-- Right hand -->
+    <path d="M460 620 Q540 580 600 640 Q640 680 600 740 Q540 800 460 740 Q420 700 460 620 Z" fill="#F5E9E3" stroke="#E0C9BC" stroke-width="2"/>
+    <path d="M500 640 Q530 620 560 640 Q530 660 500 660 Z" fill="#4EC3C8"/>
+    <path d="M530 630 Q560 610 590 630 Q560 650 530 650 Z" fill="#17A2A8"/>
+    <path d="M560 620 Q590 600 620 620 Q590 640 560 620 Z" fill="#4EC3C8"/>
+  </g>
+  <!-- Gel polish bottle -->
+  <g filter="url(#softShadow)">
+    <path d="M640 580 L640 800 C640 830 660 850 690 850 L720 850 C750 850 770 830 770 800 L770 580" fill="#FFFFFF" stroke="#D5EEF4" stroke-width="2"/>
+    <path d="M650 580 L650 640 C650 660 670 680 700 680 L750 680 C780 680 800 660 800 640 L800 580" fill="#17A2A8" opacity="0.95"/>
+    <path d="M670 560 L670 580 C670 590 690 600 700 600 L730 600 C740 600 760 590 760 580 L760 560" fill="#E9EEEF" stroke="#B9C6C9" stroke-width="1"/>
+  </g>
+  <!-- Nail detail accents -->
+  <circle cx="260" cy="660" r="4" fill="#4EC3C8" opacity="0.7"/>
+  <circle cx="580" cy="700" r="4" fill="#17A2A8" opacity="0.7"/>
+  <circle cx="700" cy="720" r="3" fill="#4EC3C8" opacity="0.6"/>
+</svg>

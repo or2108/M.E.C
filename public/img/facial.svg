@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="facialGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFA"/>
+      <stop offset="100%" stop-color="#EAF6F8"/>
+    </linearGradient>
+    <radialGradient id="bottleGlow" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="rgba(23,162,168,0.12)"/>
+      <stop offset="100%" stop-color="rgba(23,162,168,0)"/>
+    </radialGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+      <feOffset dx="0" dy="8" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.15"/>
+      </feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#facialGrad)"/>
+  <circle cx="400" cy="420" r="260" fill="url(#bottleGlow)"/>
+  <!-- Serum bottle -->
+  <g filter="url(#softShadow)">
+    <path d="M340 520 L340 760 C340 800 360 830 390 830 L410 830 C440 830 460 800 460 760 L460 520 C460 480 440 440 400 440 C360 440 340 480 340 520 Z" fill="#FFFFFF" stroke="#D5EEF4" stroke-width="2"/>
+    <path d="M350 520 L350 560 C350 590 370 620 400 620 L450 620 C480 620 500 590 500 560 L500 520" fill="#B8E2EA" opacity="0.92"/>
+    <path d="M370 440 L370 520 C370 540 390 560 400 560 L430 560 C440 560 460 540 460 520 L460 440" fill="#E9EEEF" stroke="#B9C6C9" stroke-width="1"/>
+    <path d="M390 480 C390 460 410 450 400 450 C390 450 370 460 370 480 Z" fill="#17A2A8"/>
+  </g>
+  <!-- Skin texture detail -->
+  <path d="M250 700 Q300 650 350 700 Q300 750 250 700" fill="none" stroke="rgba(23,162,168,0.08)" stroke-width="3"/>
+  <path d="M450 720 Q500 670 550 720 Q500 770 450 720" fill="none" stroke="rgba(23,162,168,0.08)" stroke-width="3"/>
+  <circle cx="300" cy="760" r="6" fill="#17A2A8" opacity="0.6"/>
+  <circle cx="500" cy="780" r="5" fill="#17A2A8" opacity="0.5"/>
+  <!-- Text-free editorial composition -->
+</svg>
