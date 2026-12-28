@@ -161,7 +161,6 @@ export function Providers({ children }: { children: ReactNode }) {
       // Editorial reveals — always gsap.from() so content is never hidden by a CSS default.
       const groups: Array<{ sel: string; trigger: string }> = [
         { sel: '.treatment-row', trigger: '.treatment-rows' },
-        { sel: '.product-card', trigger: '.product-grid' },
         { sel: '.value-card', trigger: '.value-grid' },
         { sel: '.protocol-step', trigger: '.protocol-steps' },
       ];

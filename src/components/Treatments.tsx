@@ -11,7 +11,7 @@ export function Treatments() {
         <div className="section-header">
           <div>
             <p className="eyebrow">תפריט הטיפולים</p>
-            <h2 id="treatTitle">ארבע קטגוריות.<br />אבחון אחד שמתאים.</h2>
+            <h2 id="treatTitle">חמש קטגוריות.<br />אבחון אחד שמתאים.</h2>
           </div>
           <p className="section-header__note">
             אין "טיפול סטנדרטי". יש מה שהעור שלך צריך עכשיו — ולכן כל מסלול מתחיל
@@ -43,7 +43,18 @@ export function Treatments() {
                     </span>
                   </span>
                   <span className="treatment-row__body">
-                    <span className="treatment-row__desc">{t.desc}</span>
+                    <span className="treatment-row__desc">
+                      <span className="treatment-row__desc-text">{t.desc}</span>
+                      {t.subItems && t.subItems.length > 0 && (
+                        <span className="treatment-row__sublist">
+                          {t.subItems.map((sub) => (
+                            <span key={sub.title} className="treatment-row__subitem">
+                              <strong>{sub.title}:</strong> {sub.desc}
+                            </span>
+                          ))}
+                        </span>
+                      )}
+                    </span>
                   </span>
                 </Link>
               ))}

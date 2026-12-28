@@ -70,7 +70,7 @@ export function PortalOverlay() {
             מעבר מהיר
             <span className="portal__rule" />
           </span>
-          <span className="portal__word">SHERLY</span>
+          <span className="portal__word">SHIRLEY</span>
         </div>
       </div>
     </div>

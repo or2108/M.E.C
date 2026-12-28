@@ -18,22 +18,11 @@
   transition: opacity 120ms linear;
 }
 
-/* Inner pages: the vessel is a hero companion only. On compact screens the
-   product scenes stay hidden, except the lotus brand sculpture on About and
-   Contact, which gets its own clear band above the hero copy. */
+/* Inner pages: the vessel is a hero companion only. On compact screens every
+   subpage scene stays hidden so the 3D mark can never sit over the copy. */
 @media (max-width: 1199px) {
   .stage--global.stage--route {
     display: none;
-  }
-
-  body[data-route="/about"] .stage--global.stage--route,
-  body[data-route="/contact"] .stage--global.stage--route {
-    display: block;
-  }
-
-  body[data-route="/about"] .stage-frame-main > .page-hero,
-  body[data-route="/contact"] .stage-frame-main > .page-hero {
-    padding-block-start: max(176px, calc(44svh - 56px));
   }
 }
 
@@ -931,7 +920,6 @@ body.portal-active { cursor: progress; }
   filter: drop-shadow(0 28px 44px rgba(23, 162, 168, 0.08));
 }
 
-.stage-poster--jar .stage-poster__svg { transform: translateX(-34vw) translateY(2vh); }
 .stage-poster--lotus .stage-poster__svg { height: min(58vh, 480px); transform: translateX(-32vw); }
 
 /* --------------------------------------------------------------------------
@@ -954,7 +942,6 @@ body.portal-active { cursor: progress; }
     transform: translateY(-16vh);
   }
 
-  .stage-poster--jar .stage-poster__svg { transform: translateY(-14vh); }
   .stage-poster--lotus .stage-poster__svg { transform: translateY(-14vh); }
 
   .stage-hotspot {
@@ -1341,7 +1328,7 @@ body.portal-active { cursor: progress; }
    Desktop homepage layout (>= 1200px, / only):
    Stage-companion sections (#hero, #manifesto, #protocol) use a 48vw text
    lane on one side while the 3D bottle owns the opposite 52vw open stage.
-   Full-width sections below #protocol (#products, #reviews, #visit, #cta,
+   Full-width sections below #protocol (#portal, #reviews, #visit, #cta,
    #footer) expand to the full shell while the bottle fades out cleanly.
    -------------------------------------------------------------------------- */
 @media (min-width: 1200px) {
@@ -1365,11 +1352,10 @@ body.portal-active { cursor: progress; }
     grid-template-columns: 1fr;
   }
 
-  /* Subpages with a 3D hero companion (/shop, /treatments, /about, /contact):
+  /* Subpages with a 3D hero companion (/treatments, /about, /contact):
      keep the hero copy in the unobstructed RIGHT 56vw column while the 3D
      vessel sits on the left. Sections below the hero stay full width as the
      3D scene dissolves via useHeroFade. */
-  body[data-route="/shop"] .stage-frame-main .page-hero .shell,
   body[data-route="/treatments"] .stage-frame-main .page-hero .shell,
   body[data-route="/about"] .stage-frame-main .page-hero .shell,
   body[data-route="/contact"] .stage-frame-main .page-hero .shell {
@@ -1379,6 +1365,20 @@ body.portal-active { cursor: progress; }
     margin-inline-end: auto;
     padding-inline: clamp(2rem, 4vw, 4.5rem);
     box-sizing: border-box;
+  }
+
+  /* /contact keeps the visit body and map in the same right column as the
+     hero so the map never slides under the left 3D zone. */
+  body[data-route="/contact"] .stage-frame-main #visit .shell {
+    width: 56vw;
+    max-width: 760px;
+    margin-inline-start: 0;
+    margin-inline-end: auto;
+    padding-inline: clamp(2rem, 4vw, 4.5rem);
+    box-sizing: border-box;
+  }
+  body[data-route="/contact"] .stage-frame-main #visit .visit-grid {
+    grid-template-columns: 1fr;
   }
 }
 

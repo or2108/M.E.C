@@ -9,7 +9,7 @@ import { BookingActions } from '@/components/BookingActions';
 import { BookingCalendar } from '@/components/BookingCalendar';
 
 export const metadata: Metadata = {
-  title: 'קביעת תור · שירלי ימין | Sherly Yamin',
+  title: 'קביעת תור · שירלי ימין | Shirley Yamin',
   description: 'קביעת תור לקליניקה של שירלי ימין: שיחת אבחון אישית, טלפון, וואטסאפ וליווי אחד-על-אחד.',
 };
 

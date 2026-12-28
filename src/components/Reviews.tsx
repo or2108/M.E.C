@@ -31,7 +31,7 @@ export function Reviews() {
               <Star size={16} /><Star size={16} /><Star size={16} /><Star size={16} /><Star size={16} />
             </div>
             <p className="reviews-score__cap">דירוג ממוצע מתוך כ-35 ביקורות בפרופיל העסקי המאומת ב-Google.</p>
-            <a className="reviews-score__link" href="https://www.google.com/search?q=M.E.C+%D7%A9%D7%99%D7%A8%D7%9C%D7%99+%D7%99%D7%9E%D7%99%D7%9F+%D7%9B%D7%A4%D7%A8+%D7%99%D7%95%D7%A0%D7%94" target="_blank" rel="noopener noreferrer">
+            <a className="reviews-score__link" href="https://www.google.com/search?q=%D7%A9%D7%99%D7%A8%D7%9C%D7%99+%D7%99%D7%9E%D7%99%D7%9F+%D7%A7%D7%95%D7%A1%D7%9E%D7%98%D7%99%D7%A7%D7%94+%D7%9B%D7%A4%D7%A8+%D7%99%D7%95%D7%A0%D7%94" target="_blank" rel="noopener noreferrer">
               <ArrowLeft size={16} aria-hidden="true" /><span>לכל הביקורות ב-Google</span>
             </a>
           </div>

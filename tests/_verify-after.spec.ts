@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const OUT = 'C:/Users/oryam/.gemini/antigravity/brain/5f0ba272-9324-40ea-996d-2f4e8bfcb1e3/scratch/shots_after';
-const routes = ['/', '/about', '/treatments', '/pricing', '/booking', '/contact', '/shop', '/product/kadir-468'];
+const routes = ['/', '/about', '/treatments', '/pricing', '/booking', '/contact'];
 
 test.describe('Full site verification', () => {
   test.setTimeout(60000);
@@ -26,19 +26,20 @@ test.describe('Full site verification', () => {
       expect(html).not.toContain('%D7%99%D7%95%D7%9E%D7%94');
       expect(html).not.toContain('כפר יומה');
 
-      // Check /shop is linked in footer & drawer
-      const shopCount = await page.locator('a[href="/shop"]').count();
-      expect(shopCount).toBeGreaterThan(0);
+      // No shop or product links remain anywhere.
+      const shopCount = await page.locator('a[href="/shop"], a[href^="/product/"]').count();
+      expect(shopCount).toBe(0);
 
       const name = (r === '/' ? 'home' : r.replace(/\//g, '_')) + '-' + info.project.name;
       await page.screenshot({ path: `${OUT}/${name}-top.png` });
 
       if (r === '/') {
-        // Scroll to PortalTrack, Manifesto, BizGallery, Products
+        // Scroll to PortalTrack, Manifesto, Treatments and the portal showcase
         for (const [label, sel] of [
           ['portal', '#portal-track'],
           ['manifesto', '#manifesto'],
-          ['products', '#products'],
+          ['treatments', '#treatments'],
+          ['portal-showcase', '#portal'],
         ] as const) {
           const el = page.locator(sel);
           if (await el.count()) {
@@ -47,12 +48,12 @@ test.describe('Full site verification', () => {
             await page.screenshot({ path: `${OUT}/${name}-${label}.png` });
           }
         }
-        // On mobile, verify stage opacity faded to ~0 when scrolled to products
+        // On mobile, verify stage opacity faded to ~0 when scrolled past the portal
         if (info.project.name === 'mobile') {
           const op = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stage-route-o') || '1'));
           expect(op).toBeLessThan(0.1);
         }
-        // On desktop, verify stage opacity faded to ~0 when scrolled to products
+        // On desktop, verify stage opacity faded to ~0 when scrolled past the portal
         if (info.project.name === 'desktop') {
           const op = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stage-route-o') || '1'));
           expect(op).toBeLessThan(0.15);

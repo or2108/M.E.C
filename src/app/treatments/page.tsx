@@ -7,8 +7,8 @@ import { Protocol } from '@/components/Protocol';
 import { CTA } from '@/components/CTA';
 
 export const metadata: Metadata = {
-  title: 'טיפולים · שירלי ימין | Sherly Yamin',
-  description: 'תפריט הטיפולים של שירלי ימין: ציפורניים, איפור קבוע, הסרת שיער בשעווה וטיפולי פנים בהתאמה אישית.',
+  title: 'טיפולים · שירלי ימין | Shirley Yamin',
+  description: 'תפריט הטיפולים של שירלי ימין: ציפורניים, איפור קבוע, הסרת שיער בשעווה, טיפולי פנים בהתאמה אישית ופדיקור וטיפוח כף הרגל.',
 };
 
 export default function TreatmentsPage() {

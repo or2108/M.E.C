@@ -1,7 +1,7 @@
 import type { Config } from 'tailwindcss';
 
 /**
- * Sherly Yamin · שירלי ימין · design tokens
+ * Shirley Yamin · שירלי ימין · design tokens
  * Pure white #FFFFFF canvas + logo teal-aqua #17A2A8 only.
  * No gold, no champagne, no beige, no obsidian, no forest green.
  */

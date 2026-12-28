@@ -11,7 +11,7 @@ export function GlobalStageLoader({ active }: { active: boolean }) {
         <span className="stage-loader__ring" />
         <span className="stage-loader__dot" />
       </span>
-      <span className="stage-loader__label">Sherly Yamin</span>
+      <span className="stage-loader__label">Shirley Yamin</span>
     </div>
   );
 }

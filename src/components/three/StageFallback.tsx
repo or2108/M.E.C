@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation';
 
 /**
- * Low-tier stage: no WebGL at all. These 2.5D posters keep the product on
+ * Low-tier stage: no WebGL at all. These 2.5D posters keep the stage mark on
  * screen with pure SVG + CSS so phones on save-data still get the brand.
  */
 
@@ -74,7 +74,7 @@ function BottlePoster() {
         <path d="M0 0C-16-16-27-42-22-62C-18-79-8-91 0-100C8-91 18-79 22-62C27-42 16-16 0 0Z" transform="translate(100 98) rotate(40) scale(.6)" />
       </g>
       <text x="130" y="404" textAnchor="middle" fill="#1C1917" fontFamily="Georgia, serif" fontStyle="italic" fontSize="15">
-        Sherly
+        Shirley
       </text>
       <text x="130" y="422" textAnchor="middle" fill="#17A2A8" fontSize="7" letterSpacing="2">
         YAMIN · 30 ML
@@ -82,36 +82,6 @@ function BottlePoster() {
       <rect x="112" y="432" width="36" height="1" fill="#17A2A8" opacity="0.5" />
       {/* highlight */}
       <rect x="98" y="180" width="8" height="250" rx="4" fill="#FFFFFF" opacity="0.75" />
-    </svg>
-  );
-}
-
-function JarPoster() {
-  return (
-    <svg viewBox="0 0 320 420" className="stage-poster__svg" aria-hidden="true">
-      <GlassDefs id="fj" />
-      <ellipse cx="160" cy="380" rx="110" ry="18" fill="#E9EEEF" opacity="0.5" filter="url(#fj-soft)" />
-      <ellipse cx="160" cy="210" rx="160" ry="170" fill="url(#fj-halo)" />
-      {/* lid */}
-      <rect x="54" y="74" width="212" height="58" rx="20" fill="url(#fj-silver)" />
-      <rect x="54" y="120" width="212" height="12" rx="6" fill="#FFFFFF" opacity="0.8" />
-      <rect x="54" y="74" width="212" height="58" rx="20" fill="none" stroke="#FFFFFF" strokeOpacity="0.6" />
-      {/* body */}
-      <path
-        d="M68 146c0-8 6-14 14-14h156c8 0 14 6 14 14v170c0 26-20 46-46 46H114c-26 0-46-20-46-46V146Z"
-        fill="url(#fj-glass)"
-        stroke="#FFFFFF"
-        strokeWidth="2"
-      />
-      <path d="M84 214h152v96c0 18-14 32-32 32h-88c-18 0-32-14-32-32v-96Z" fill="url(#fj-serum)" opacity="0.9" />
-      <rect x="88" y="236" width="144" height="84" rx="2" fill="#FFFFFF" stroke="#17A2A8" strokeOpacity="0.45" />
-      <text x="160" y="274" textAnchor="middle" fill="#1C1917" fontFamily="Georgia, serif" fontStyle="italic" fontSize="17">
-        Sherly
-      </text>
-      <text x="160" y="292" textAnchor="middle" fill="#17A2A8" fontSize="7" letterSpacing="2">
-        REPAIR BALM · 50 ML
-      </text>
-      <rect x="88" y="146" width="10" height="170" rx="5" fill="#FFFFFF" opacity="0.7" />
     </svg>
   );
 }
@@ -184,8 +154,7 @@ function AmpoulesPoster() {
   );
 }
 
-const ROUTE_KIND: Array<{ match: (p: string) => boolean; kind: 'bottle' | 'jar' | 'ampoules' | 'lotus'; word: string }> = [
-  { match: (p) => p.startsWith('/shop') || p.startsWith('/product'), kind: 'jar', word: 'BALM' },
+const ROUTE_KIND: Array<{ match: (p: string) => boolean; kind: 'bottle' | 'ampoules' | 'lotus'; word: string }> = [
   { match: (p) => p.startsWith('/treatments'), kind: 'ampoules', word: 'RITUAL' },
   { match: (p) => p.startsWith('/about') || p.startsWith('/contact'), kind: 'lotus', word: 'LOTUS' },
   { match: (p) => p === '/', kind: 'bottle', word: 'SERUM' },
@@ -198,7 +167,6 @@ export function StageFallback() {
   return (
     <div className={`stage-poster stage-poster--${kind}`} aria-hidden="true">
       {kind === 'bottle' && <BottlePoster />}
-      {kind === 'jar' && <JarPoster />}
       {kind === 'ampoules' && <AmpoulesPoster />}
       {kind === 'lotus' && <LotusPoster />}
     </div>

@@ -13,7 +13,7 @@ export function Manifesto({ className }: { className?: string } = {}) {
             <h2 id="introTitle">עור הוא לא טרנד.<br />הוא <em>מצב.</em></h2>
 
             <p className="manifesto__lead">
-              אני שירלי ימין, קוסמטיקאית רפואית — יותר מעשרים שנה של אבחון מדויק וטיפול
+              אני שירלי ימין, קוסמטיקאית רפואית — יותר מ־28 שנות עבודה של אבחון מדויק וטיפול
               אחד-על-אחד, לפי מה שהעור באמת צריך. הקמתי את הקליניקה בכפר יונה כמקום שקט
               ופרטי, בלי צוות מתחלף ובלי קיצורי דרך.
             </p>
@@ -38,7 +38,7 @@ export function Manifesto({ className }: { className?: string } = {}) {
               <span className="manifesto__plate-mark">✦</span>
               <span className="manifesto__plate-cap">Medical Esthetic</span>
             </div>
-            <div className="manifesto__plate-figure">20+</div>
+            <div className="manifesto__plate-figure">28+</div>
             <div className="manifesto__plate-label">שנות<br />ניסיון</div>
             <div className="manifesto__plate-rule"></div>
             <ul className="manifesto__plate-list">
@@ -47,7 +47,7 @@ export function Manifesto({ className }: { className?: string } = {}) {
               <li>ליווי מתמשך</li>
             </ul>
             <div className="manifesto__plate-foot">
-              <span>Sherly Yamin</span>
+              <span>Shirley Yamin</span>
               <span>Kfar Yona · IL</span>
             </div>
           </aside>

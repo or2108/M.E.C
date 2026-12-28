@@ -79,7 +79,7 @@ type LaneTarget = {
  *  - #manifesto            -> RIGHT open stage (x = +1.95), text is on LEFT
  *  - #biz-gallery          -> hidden (opacity = 0)
  *  - #protocol             -> LEFT open stage (x = -1.95), text is on RIGHT
- *  - #products & below     -> hidden (opacity = 0) so full-width sections stay clear
+ *  - #portal & below       -> hidden (opacity = 0) so full-width sections stay clear
  *
  * Compact (< 1200px):
  *  - Small hero-top companion only, centered between header and headline.
@@ -108,14 +108,14 @@ function computeSectionTarget(compact: boolean): LaneTarget {
   const midY = vh * 0.5;
   const manifesto = document.getElementById('manifesto');
   const protocol = document.getElementById('protocol');
-  const products = document.getElementById('products');
+  const showcase = document.getElementById('portal');
 
-  // Fade out once #products reaches the lower viewport so all full-width
-  // sections below (Products, Showcase, Reviews, Visit, CTA, Footer) are clear.
-  if (products) {
-    const pRect = products.getBoundingClientRect();
-    if (pRect.top < vh * 0.9) {
-      const fade = clamp01((pRect.top - vh * 0.45) / (vh * 0.45));
+  // Fade out once #portal reaches the lower viewport so all full-width
+  // sections below (Showcase, Reviews, Visit, CTA, Footer) are clear.
+  if (showcase) {
+    const sRect = showcase.getBoundingClientRect();
+    if (sRect.top < vh * 0.9) {
+      const fade = clamp01((sRect.top - vh * 0.45) / (vh * 0.45));
       return {
         laneX: -2.2,
         opacity: fade,

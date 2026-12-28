@@ -26,10 +26,10 @@
 # Old static-site URLs kept alive
 [[redirects]]
   from = "/luxury-shop.html"
-  to = "/shop"
+  to = "/treatments"
   status = 301
 
 [[redirects]]
   from = "/shop.html"
-  to = "/shop"
+  to = "/treatments"
   status = 301

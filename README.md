@@ -1,6 +1,6 @@
-# שירלי ימין | Sherly Yamin — MEC
+# שירלי ימין | Shirley Yamin
 
-Site for שירלי ימין | Sherly Yamin (קוסמטיקה רפואית, כפר יונה): a Next.js 14 static-export site with a scroll-driven Three.js serum bottle, GSAP ScrollTrigger choreography, and a pinned horizontal treatments gallery.
+Site for שירלי ימין | Shirley Yamin (קוסמטיקה רפואית, כפר יונה): a Next.js 14 static-export site with a scroll-driven Three.js serum bottle, GSAP ScrollTrigger choreography, and a pinned horizontal treatments gallery.
 
 ## Stack
 
@@ -35,7 +35,7 @@ Runs the Playwright suite on desktop (1440×900) and mobile (390×844) against t
 
 ## Routes
 
-`/` · `/treatments` · `/about` · `/pricing` · `/booking` · `/contact` · `/product/[id]`
+`/` · `/treatments` · `/about` · `/pricing` · `/booking` · `/contact`
 
 ## Structure
 
@@ -44,7 +44,7 @@ src/app/              App Router pages, layout and global styles
 src/components/       Sections, gallery, chrome and providers
 src/components/three/ Home + subpage 3D scenes, procedural studio lighting
 src/components/stage/ Stage helpers
-src/data/             Treatments and products data
+src/data/             Treatments data
 public/img/           Gallery card artwork (SVG)
 scripts/              Static preview server
 tests/                Playwright verification specs

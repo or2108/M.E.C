@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const SUBPAGES = ['/', '/about', '/treatments', '/shop', '/pricing', '/booking', '/contact'];
+const SUBPAGES = ['/', '/about', '/treatments', '/pricing', '/booking', '/contact'];
 
 test.describe('subpages return 200', () => {
   for (const path of SUBPAGES) {
@@ -20,24 +20,23 @@ test.describe('subpages return 200', () => {
   }
 });
 
-test.describe('product pages return 200', () => {
-  const PRODUCTS = ['kadir-468', 'phd-calma6', 'kadir-474'];
+test.describe('treatments menu', () => {
+  test('renders five categories with the podiatry sub-items', async ({ page }) => {
+    await page.goto('/treatments', { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(800);
+    const groups = page.locator('.treatment-group__title');
+    await expect(groups).toHaveCount(5);
+    await expect(groups.nth(4)).toContainText('פדיקור וטיפוח כף הרגל');
+    await expect(page.locator('.treatment-row')).toHaveCount(13);
+    await expect(page.locator('.treatment-row__subitem')).toHaveCount(3);
+    await expect(page.locator('.treatment-row__price--text').first()).toContainText('בתיאום אישי');
+  });
 
-  for (const product of PRODUCTS) {
-    test(`desktop loads /product/${product}`, async ({ page }) => {
-      const response = await page.goto(`/product/${product}`);
-      expect(response?.status()).toBe(200);
-      await expect(page.locator('#siteHeader')).toBeVisible();
-      await expect(page.locator('.menu-trigger')).toBeVisible();
-    });
-
-    test(`mobile loads /product/${product}`, async ({ page }) => {
-      const response = await page.goto(`/product/${product}`);
-      expect(response?.status()).toBe(200);
-      await expect(page.locator('#siteHeader')).toBeVisible();
-      await expect(page.locator('.menu-trigger')).toBeVisible();
-    });
-  }
+  test('shop and product routes are gone (no links anywhere on home)', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(1200);
+    expect(await page.locator('a[href="/shop"], a[href^="/product/"]').count()).toBe(0);
+  });
 });
 
 test.describe('PortalTrack renders on homepage', () => {

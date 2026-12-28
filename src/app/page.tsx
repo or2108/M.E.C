@@ -3,7 +3,6 @@ import { Marquee } from '@/components/Marquee';
 import { Manifesto } from '@/components/Manifesto';
 import { Treatments } from '@/components/Treatments';
 import { Protocol } from '@/components/Protocol';
-import { Products } from '@/components/Products';
 import { PortalShowcase } from '@/components/stage/PortalShowcase';
 import { Reviews } from '@/components/Reviews';
 import { Visit } from '@/components/Visit';
@@ -26,7 +25,6 @@ export default function Home() {
         <BizGallery />
         {/* Section 3 · 3-Step Process — bottle LEFT, text RIGHT */}
         <Protocol />
-        <Products />
         <PortalShowcase />
         <Reviews />
         <Visit />

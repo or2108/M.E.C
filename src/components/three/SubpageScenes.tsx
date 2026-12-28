@@ -5,7 +5,6 @@ import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { ScrollTrigger } from '@/lib/gsap';
 import { QualityConfig } from './quality';
-import { SerumBottle } from './serumBottle';
 import { createVesselMaterials } from './materials';
 import { createBrushedTexture } from './textures';
 import { OUTER_PETALS, INNER_PETALS } from '@/components/brandMarkGeometry';
@@ -51,61 +50,6 @@ function useCameraReset() {
     camera.position.set(0, 0, 5);
     camera.lookAt(0, 0, 0);
   }, [camera]);
-}
-
-/** Frosted jar quietly floating beside the shop + product copy. Scroll only. */
-export function ShopScene({
-  quality,
-  reducedMotion,
-  variant = 'jar',
-}: {
-  quality: QualityConfig;
-  reducedMotion: boolean;
-  variant?: 'jar' | 'wideJar';
-}) {
-  const rig = useRef<THREE.Group>(null);
-  useHeroFade();
-  const { size, camera } = useThree();
-  useCameraReset();
-
-  useFrame((state, delta) => {
-    const g = rig.current;
-    if (!g) return;
-    const dt = Math.min(delta, 0.05);
-    const compact = size.width < 1200;
-
-    // Steady camera — no pointer input, scroll position only via useHeroFade.
-    camera.position.z = damp(camera.position.z, 5, 3.2, dt);
-    camera.position.y = damp(camera.position.y, 0, 3.2, dt);
-    camera.position.x = 0;
-    camera.lookAt(0, 0, 0);
-
-    // Gentle idle breath driven by clock only (no pointer).
-    const t = state.clock.elapsedTime;
-    const breathY = Math.sin(t * 0.7) * 0.02;
-    const targetX = compact ? 0 : -1.55;
-    const targetY = (compact ? 0.58 : 0.04) + breathY;
-    const targetScale = compact ? 0.62 : 0.68;
-
-    g.position.x = damp(g.position.x, targetX, 3.8, dt);
-    g.position.y = damp(g.position.y, targetY, 3.8, dt);
-    g.rotation.x = damp(g.rotation.x, 0.08, 3.8, dt);
-    g.rotation.y = damp(g.rotation.y, 0.55, 3.8, dt);
-    g.rotation.z = damp(g.rotation.z, -0.04, 3.8, dt);
-    const s = damp(g.scale.x, targetScale, 3.8, dt);
-    g.scale.setScalar(s);
-  });
-
-  return (
-    <group ref={rig} position={[0, 0, 0]}>
-      <SerumBottle
-        variant={variant}
-        quality={quality}
-        productName={variant === 'wideJar' ? 'REPAIR MASK' : 'DAILY BALM'}
-        volume={variant === 'wideJar' ? '50 ML · FIRMING' : '50 ML · UVA/UVB'}
-      />
-    </group>
-  );
 }
 
 /** Three procedural glass serum ampoules. Scroll only — no pointer. */
@@ -259,7 +203,7 @@ function rippleOuterShape() {
   return shape;
 }
 
-/** Faithful multi-layered 3D Sherly Yamin lotus + water-ripple sculpture. Scroll only. */
+/** Faithful multi-layered 3D Shirley Yamin lotus + water-ripple sculpture. Scroll only. */
 export function LotusScene({ reducedMotion }: { reducedMotion: boolean }) {
   const rig = useRef<THREE.Group>(null);
   useHeroFade();

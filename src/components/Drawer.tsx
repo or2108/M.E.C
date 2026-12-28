@@ -12,10 +12,9 @@ const NAV = [
   { href: '/', label: 'הבית', en: 'Home', num: '01' },
   { href: '/about', label: 'אודות', en: 'About', num: '02' },
   { href: '/treatments', label: 'טיפולים', en: 'Treatments', num: '03' },
-  { href: '/shop', label: 'חנות', en: 'Shop', num: '04' },
-  { href: '/pricing', label: 'מחירון', en: 'Pricing', num: '05' },
-  { href: '/booking', label: 'תור', en: 'Booking', num: '06' },
-  { href: '/contact', label: 'צור קשר', en: 'Contact', num: '07' },
+  { href: '/pricing', label: 'מחירון', en: 'Pricing', num: '04' },
+  { href: '/booking', label: 'תור', en: 'Booking', num: '05' },
+  { href: '/contact', label: 'צור קשר', en: 'Contact', num: '06' },
 ];
 
 const FOCUSABLE =
@@ -108,7 +107,7 @@ export function Drawer() {
           <Link
             href="/"
             className="fast-travel__brand"
-            aria-label="שירלי ימין | Sherly Yamin · חזרה לדף הבית"
+            aria-label="שירלי ימין | Shirley Yamin · חזרה לדף הבית"
             onClick={handleNavClick}
           >
             <BrandLogo variant="compact" />
@@ -219,7 +218,7 @@ export function Drawer() {
         </div>
 
         <div className="fast-travel__foot">
-          <span>שירלי ימין · Sherly Yamin</span>
+          <span>שירלי ימין · Shirley Yamin</span>
           <span className="fast-travel__foot-rule" aria-hidden="true" />
           <span>KFAR YONA · MEDICAL ESTHETIC</span>
         </div>

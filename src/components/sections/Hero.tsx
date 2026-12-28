@@ -6,7 +6,7 @@ export function Hero() {
     <section id="hero" className="hero" aria-labelledby="heroTitle" role="region">
       <div className="hero__inner shell">
         <p className="hero__eyebrow">
-          <b dir="ltr">Sherly Yamin</b>
+          <b dir="ltr">Shirley Yamin</b>
           <span className="hero__eyebrow-rule" aria-hidden="true"></span>
           <span>קוסמטיקה רפואית · כפר יונה</span>
         </p>
@@ -36,7 +36,7 @@ export function Hero() {
 
       <div className="hero__facts shell">
         <div className="hero__fact">
-          <b>20+</b>
+          <b>28+</b>
           <span>שנות ניסיון בקליניקה פרטית</span>
         </div>
         <div className="hero__fact">

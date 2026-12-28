@@ -1,7 +1,12 @@
 import { ArrowLeft } from 'lucide-react';
 import { PortalCard } from './PortalCard';
 import { PortalLink } from './PortalLink';
-import { products } from '@/data/products';
+
+const HIGHLIGHTS = [
+  { tag: 'NAILS', name: 'ציפורניים' },
+  { tag: 'PODIATRY', name: 'פדיקור וטיפוח כף הרגל' },
+  { tag: 'FACIALS', name: 'טיפולי פנים בהתאמה אישית' },
+];
 
 /**
  * The one place on the home page where the frosted portal card appears: a live
@@ -15,7 +20,7 @@ export function PortalShowcase() {
           <p className="eyebrow">מעבר מהיר</p>
           <h2 id="portalTitle">מהקליניקה לטיפולים.</h2>
           <p className="portal-showcase__note">
-            חמישה פרקים שנבחרו אחד-אחד. לחיצה על הכרטיס עוברת לטיפולים דרך מעבר זכוכית.
+            חמש קטגוריות טיפול שנבחרו אחד-אחד. לחיצה על הכרטיס עוברת לטיפולים דרך מעבר זכוכית.
           </p>
         </div>
 
@@ -25,20 +30,18 @@ export function PortalShowcase() {
           aria-label="מעבר לעולם הטיפולים"
         >
           <PortalCard label="כרטיס מעבר לטיפולים">
-            <span className="portal-card__index">05 · THE SHELF</span>
+            <span className="portal-card__index">05 · TREATMENTS</span>
             <span className="portal-card__title">הטיפולים</span>
-            <span className="portal-card__latin">Selected by Sherly</span>
+            <span className="portal-card__latin">Selected by Shirley</span>
 
             <span className="portal-card__list">
-              {products.slice(0, 3).map((product) => (
-                <span key={product.id} className="portal-card__row">
+              {HIGHLIGHTS.map((item) => (
+                <span key={item.tag} className="portal-card__row">
                   <span className="portal-card__brand" dir="ltr">
-                    {product.brand}
+                    {item.tag}
                   </span>
-                  <span className="portal-card__name">{product.name}</span>
-                  <span className="portal-card__price" dir="ltr">
-                    {product.price}
-                  </span>
+                  <span className="portal-card__name">{item.name}</span>
+                  <span className="portal-card__price">בתיאום אישי</span>
                 </span>
               ))}
             </span>

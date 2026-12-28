@@ -7,7 +7,6 @@ const NAV = [
   { href: '/', label: 'הבית' },
   { href: '/about', label: 'אודות' },
   { href: '/treatments', label: 'טיפולים' },
-  { href: '/shop', label: 'חנות' },
   { href: '/pricing', label: 'מחירון' },
   { href: '/contact', label: 'צור קשר' },
 ];
@@ -18,10 +17,10 @@ export function Footer() {
       <div className="shell">
         <div className="footer__top">
           <div className="footer__brand">
-            <Link href="/" className="brand" aria-label="שירלי ימין | Sherly Yamin — חזרה לדף הבית">
+            <Link href="/" className="brand" aria-label="שירלי ימין | Shirley Yamin — חזרה לדף הבית">
               <BrandLogo variant="full" />
             </Link>
-            <p>קליניקה פרטית לקוסמטיקה רפואית בכפר יונה. מעל 20 שנה של אבחון מדויק, פרוטוקולים מבוססי מדע וטיפול אישי שניתן כולו על ידי שירלי ימין.</p>
+            <p>קליניקה פרטית לקוסמטיקה רפואית בכפר יונה. 28+ שנות עבודה של אבחון מדויק, פרוטוקולים מבוססי מדע וטיפול אישי שניתן כולו על ידי שירלי ימין.</p>
             <div className="footer__social">
               <a href="https://www.instagram.com/shirleyyamin/" target="_blank" rel="noopener noreferrer" aria-label="אינסטגרם"><Instagram size={18} aria-hidden="true" /></a>
               <a href="https://www.facebook.com/100063582759844/" target="_blank" rel="noopener noreferrer" aria-label="פייסבוק"><Facebook size={18} aria-hidden="true" /></a>
@@ -41,7 +40,6 @@ export function Footer() {
               <h3>הקליניקה</h3>
               <div className="footer__links">
                 <Link href="/treatments">תפריט טיפולים</Link>
-                <Link href="/shop">חנות מוצרים</Link>
                 <Link href="/pricing">מחירון</Link>
                 <Link href="/booking">קביעת תור</Link>
                 <Link href="/contact">מיקום ושעות</Link>
@@ -60,11 +58,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="footer__word" aria-hidden="true">Sherly</div>
+        <div className="footer__word" aria-hidden="true">Shirley</div>
 
         <div className="footer__bottom">
-          <p>© {new Date().getFullYear()} שירלי ימין | Sherly Yamin. כל הזכויות שמורות.</p>
-          <p>המחירים באתר הם מחירי התחלה. המחיר הסופי נקבע לאחר אבחון אישי.</p>
+          <p>© {new Date().getFullYear()} שירלי ימין | Shirley Yamin. כל הזכויות שמורות.</p>
+          <p>מחיר הטיפול נקבע לאחר אבחון אישי בקליניקה.</p>
         </div>
       </div>
     </div>

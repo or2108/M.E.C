@@ -51,9 +51,9 @@ const alexBrush = Alex_Brush({
 const GlobalStage = dynamic(() => import('@/components/three/GlobalStage').then((mod) => mod.GlobalStage), {
   ssr: false,
 });
-const siteTitle = 'שירלי ימין | Sherly Yamin · קוסמטיקה רפואית בכפר יונה';
+const siteTitle = 'שירלי ימין | Shirley Yamin · קוסמטיקה רפואית בכפר יונה';
 const siteDescription =
-  'הקליניקה של שירלי ימין בכפר יונה: טיפולי פנים בהתאמה אישית, ציפורניים, איפור קבוע והסרת שיער בשעווה — באבחון מדויק וטיפול אחד-על-אחד.';
+  'הקליניקה של שירלי ימין בכפר יונה: טיפולי פנים בהתאמה אישית, ציפורניים, פדיקור וטיפוח כף הרגל, איפור קבוע והסרת שיער בשעווה — באבחון מדויק וטיפול אחד-על-אחד.';
 
 export const metadata: Metadata = {
   title: siteTitle,
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: siteTitle,
     description: siteDescription,
-    siteName: 'שירלי ימין | Sherly Yamin',
+    siteName: 'שירלי ימין | Shirley Yamin',
     locale: 'he_IL',
     type: 'website',
   },

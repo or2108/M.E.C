@@ -4,7 +4,7 @@ import { Visit } from '@/components/Visit';
 import { CTA } from '@/components/CTA';
 
 export const metadata: Metadata = {
-  title: 'צור קשר · שירלי ימין | Sherly Yamin',
+  title: 'צור קשר · שירלי ימין | Shirley Yamin',
   description: 'שדרות מנחם בגין 56, כפר יונה. שעות פעילות, טלפון, וואטסאפ ומפת הגעה לקליניקה של שירלי ימין.',
 };
 

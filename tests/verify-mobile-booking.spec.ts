@@ -62,7 +62,7 @@ test.describe('Fast-travel menu never overlaps', () => {
   test('nav rows, clinic rail and actions stay in separate bands', async ({ page }, info) => {
     await openMenu(page);
     const m = await measureMenu(page);
-    expect(m.itemCount).toBe(7);
+    expect(m.itemCount).toBe(6);
     expect(m.overlaps).toEqual([]);
     expect(m.panelScrollWidth).toBeLessThanOrEqual(m.panelClientWidth + 1);
     if (info.project.name === 'mobile') {
@@ -93,15 +93,14 @@ test.describe('Fast-travel menu never overlaps', () => {
   });
 });
 
-test.describe('Lotus brand sculpture on compact screens', () => {
+test.describe('subpage 3D stays off the hero copy on compact screens', () => {
   for (const route of ['/about', '/contact']) {
-    test(`${route} shows the 3D stage on phones`, async ({ page }, info) => {
+    test(`${route} hides the 3D stage on phones so nothing overlaps the title`, async ({ page }, info) => {
       test.skip(info.project.name !== 'mobile', 'phone-specific layout');
       await page.goto(route, { waitUntil: 'domcontentloaded' });
       await page.waitForTimeout(2600);
       const stage = page.locator('.stage--global.stage--route');
-      await expect(stage).toBeVisible();
-      expect(await stage.locator('canvas').count()).toBeGreaterThanOrEqual(1);
+      await expect(stage).toBeHidden();
       const geometry = await page.evaluate(() => {
         const hero = document.querySelector('.page-hero');
         const eyebrow = document.querySelector('.page-hero .eyebrow')?.getBoundingClientRect();
@@ -110,9 +109,9 @@ test.describe('Lotus brand sculpture on compact screens', () => {
           eyebrowTop: eyebrow?.top ?? 0,
         };
       });
-      // The hero copy starts below the lotus sculpture band.
-      expect(geometry.heroPaddingTop).toBeGreaterThanOrEqual(176);
-      expect(geometry.eyebrowTop).toBeGreaterThanOrEqual(300);
+      // No reserved sculpture band: the hero copy starts right below the header.
+      expect(geometry.heroPaddingTop).toBeLessThan(176);
+      expect(geometry.eyebrowTop).toBeLessThan(260);
     });
   }
 });

@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * BrandLogo — "Sherly Yamin · שירלי ימין"
+ * BrandLogo — "Shirley Yamin · שירלי ימין"
  *
  * Pure inline-SVG emblem + live webfont typography on a #FFFFFF surface.
  * No raster assets, no external logo URLs — infinitely scalable.
@@ -16,7 +16,7 @@
  *     lotus — wider in front, tapering to points at the sides.
  *
  * Typography:
- *  - "Sherly Yamin" → Great Vibes calligraphic script (#1C1917)
+ *  - "Shirley Yamin" → Great Vibes calligraphic script (#1C1917)
  *  - "שירלי ימין"   → Heebo medium, letter-spaced (#17A2A8)
  */
 
@@ -107,7 +107,7 @@ export function BrandLogo({ variant = 'compact', className }: BrandLogoProps) {
       <LotusMark uid={uid} />
       <span className="brandlogo__text">
         <span className="brandlogo__name" dir="ltr">
-          Sherly Yamin
+          Shirley Yamin
         </span>
         <span className="brandlogo__tagline">שירלי ימין</span>
       </span>

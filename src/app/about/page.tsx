@@ -4,8 +4,8 @@ import { ArrowLeft } from 'lucide-react';
 import { SiteFrame } from '@/components/SiteFrame';
 
 export const metadata: Metadata = {
-  title: 'אודות · שירלי ימין | Sherly Yamin',
-  description: 'שירלי ימין — קוסמטיקאית רפואית בכפר יונה. מעל 20 שנה של אבחון מדויק, פרוטוקולים אישיים וטיפול אחד-על-אחד.',
+  title: 'אודות · שירלי ימין | Shirley Yamin',
+  description: 'שירלי ימין — קוסמטיקאית רפואית בכפר יונה. 28+ שנות עבודה של אבחון מדויק, פרוטוקולים אישיים וטיפול אחד-על-אחד.',
 };
 
 export default function AboutPage() {
@@ -16,7 +16,7 @@ export default function AboutPage() {
           <p className="eyebrow">אודות</p>
           <h1 id="aboutTitle" className="page-hero__title">שירלי ימין — קוסמטיקה רפואית שמקשיבה קודם.</h1>
           <p className="page-hero__lead">
-            מעל עשרים שנה של עבודה קלינית פרטית: אבחון מדויק, פרוטוקול שנבנה סביב העור,
+            מעל 28 שנות עבודה קלינית פרטית: אבחון מדויק, פרוטוקול שנבנה סביב העור,
             וליווי שלא נעצר עם סיום הטיפול.
           </p>
           <div className="page-hero__actions">
@@ -36,9 +36,9 @@ export default function AboutPage() {
           <aside className="about-plate" aria-hidden="true">
             <div className="about-plate__top">
               <span className="about-plate__mark">✦</span>
-              <span className="about-plate__cap">Sherly Yamin</span>
+              <span className="about-plate__cap">Shirley Yamin</span>
             </div>
-            <div className="about-plate__figure">20+</div>
+            <div className="about-plate__figure">28+</div>
             <div className="about-plate__label">שנות<br />ניסיון קליני</div>
             <div className="about-plate__rule"></div>
             <ul className="about-plate__list">
@@ -48,7 +48,7 @@ export default function AboutPage() {
               <li>אחד-על-אחד</li>
             </ul>
             <div className="about-plate__foot">
-              <span dir="ltr">Sherly Yamin</span>
+              <span dir="ltr">Shirley Yamin</span>
               <span dir="ltr">Kfar Yona · IL</span>
             </div>
           </aside>
@@ -56,12 +56,12 @@ export default function AboutPage() {
           <div className="about-copy">
             <h2 id="aboutStoryTitle">העור הוא לא טרנד. הוא מצב.</h2>
             <p>
-              אני שירלי ימין, קוסמטיקאית רפואית. כבר יותר מעשרים שנה אני פוגשת עור בכל מצב —
+              אני שירלי ימין, קוסמטיקאית רפואית. כבר יותר מ־28 שנה אני פוגשת עור בכל מצב —
               אחרי אקנה, עם פיגמנטציה, עייף, רגיש, או סתם כזה שרוצה להיראות טוב יותר.
             </p>
             <p>
               מה שלא משתנה זה הדרך: אבחון לפני טיפול, החלטות לפי מה שהעור באמת צריך,
-                וליווי אישי אחד-על-אחד. התכשירים של Dr. Kadir, PHD ו-Pharm Foot הם הכלים;
+              וליווי אישי אחד-על-אחד. התכשירים המקצועיים נבחרים לכל מטופלת בנפרד;
               הידע והניסיון הם ההבדל.
             </p>
             <div className="value-grid">

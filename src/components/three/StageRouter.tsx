@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { QualityConfig } from './quality';
 import { HomeScene } from './HomeScene';
-import { LotusScene, ShopScene, TreatmentsScene } from './SubpageScenes';
+import { LotusScene, TreatmentsScene } from './SubpageScenes';
 
 export function StageRouter({
   quality,
@@ -16,23 +16,6 @@ export function StageRouter({
 
   if (pathname === '/') {
     return <HomeScene quality={quality} reducedMotion={reducedMotion} />;
-  }
-
-  if (pathname.startsWith('/shop')) {
-    return (
-      <ShopScene
-        key={pathname}
-        quality={quality}
-        reducedMotion={reducedMotion}
-        variant="jar"
-      />
-    );
-  }
-
-  // Product detail keeps its typographic specimen panel; the 360° vessel
-  // viewer arrives in Wave 2, so no stage object here yet.
-  if (pathname.startsWith('/product')) {
-    return null;
   }
 
   if (pathname.startsWith('/treatments')) {
