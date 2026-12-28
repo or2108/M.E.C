@@ -22,7 +22,7 @@ export function Manifesto({ className }: { className?: string } = {}) {
               <span className="manifesto__sign-dot" aria-hidden="true">✦</span>
               <div>
                 <div className="manifesto__sign-name">שירלי ימין</div>
-                <div className="manifesto__sign-role">קוסמטיקאית רפואית · מייסדת Shirley Cosmetic</div>
+                <div className="manifesto__sign-role">קוסמטיקאית רפואית · הקליניקה של שירלי ימין</div>
               </div>
             </div>
 
@@ -47,7 +47,7 @@ export function Manifesto({ className }: { className?: string } = {}) {
               <li>ליווי מתמשך</li>
             </ul>
             <div className="manifesto__plate-foot">
-              <span>Shirley Cosmetic</span>
+              <span>Sherly Yamin</span>
               <span>Kfar Yona · IL</span>
             </div>
           </aside>

@@ -7,8 +7,8 @@ import { Protocol } from '@/components/Protocol';
 import { CTA } from '@/components/CTA';
 
 export const metadata: Metadata = {
-  title: 'טיפולים · Shirley Cosmetic',
-  description: 'תפריט הטיפולים של Shirley Cosmetic: טיפולי פנים, פדיקור רפואי, אנטי אייג׳ינג, אקנה ופיגמנטציה, שיקום ציפורן וטיפולים ממוקדים.',
+  title: 'טיפולים · שירלי ימין | Sherly Yamin',
+  description: 'תפריט הטיפולים של שירלי ימין: ציפורניים, איפור קבוע, הסרת שיער בשעווה וטיפולי פנים בהתאמה אישית.',
 };
 
 export default function TreatmentsPage() {

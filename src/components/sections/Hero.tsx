@@ -6,7 +6,7 @@ export function Hero() {
     <section id="hero" className="hero" aria-labelledby="heroTitle" role="region">
       <div className="hero__inner shell">
         <p className="hero__eyebrow">
-          <b dir="ltr">Shirley Cosmetic</b>
+          <b dir="ltr">Sherly Yamin</b>
           <span className="hero__eyebrow-rule" aria-hidden="true"></span>
           <span>קוסמטיקה רפואית · כפר יונה</span>
         </p>

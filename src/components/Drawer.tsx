@@ -108,7 +108,7 @@ export function Drawer() {
           <Link
             href="/"
             className="fast-travel__brand"
-            aria-label="Shirley Cosmetic · חזרה לדף הבית"
+            aria-label="שירלי ימין | Sherly Yamin · חזרה לדף הבית"
             onClick={handleNavClick}
           >
             <BrandLogo variant="compact" />
@@ -219,7 +219,7 @@ export function Drawer() {
         </div>
 
         <div className="fast-travel__foot">
-          <span>Shirley Cosmetic · קוסמטיקה וטיפוח</span>
+          <span>שירלי ימין · Sherly Yamin</span>
           <span className="fast-travel__foot-rule" aria-hidden="true" />
           <span>KFAR YONA · MEDICAL ESTHETIC</span>
         </div>

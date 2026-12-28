@@ -4,7 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import { SiteFrame } from '@/components/SiteFrame';
 
 export const metadata: Metadata = {
-  title: 'אודות · שירלי ימין | Shirley Cosmetic',
+  title: 'אודות · שירלי ימין | Sherly Yamin',
   description: 'שירלי ימין — קוסמטיקאית רפואית בכפר יונה. מעל 20 שנה של אבחון מדויק, פרוטוקולים אישיים וטיפול אחד-על-אחד.',
 };
 
@@ -36,7 +36,7 @@ export default function AboutPage() {
           <aside className="about-plate" aria-hidden="true">
             <div className="about-plate__top">
               <span className="about-plate__mark">✦</span>
-              <span className="about-plate__cap">Shirley Yamin</span>
+              <span className="about-plate__cap">Sherly Yamin</span>
             </div>
             <div className="about-plate__figure">20+</div>
             <div className="about-plate__label">שנות<br />ניסיון קליני</div>
@@ -48,7 +48,7 @@ export default function AboutPage() {
               <li>אחד-על-אחד</li>
             </ul>
             <div className="about-plate__foot">
-              <span dir="ltr">Shirley Cosmetic</span>
+              <span dir="ltr">Sherly Yamin</span>
               <span dir="ltr">Kfar Yona · IL</span>
             </div>
           </aside>

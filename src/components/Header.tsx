@@ -25,7 +25,7 @@ export function Header() {
     <header className={`site-header ${isSolid ? 'is-solid' : ''}`} id="siteHeader" role="banner">
       <div className="site-header__bar">
         <div className="shell header-inner">
-          <Link href="/" className="brand" aria-label="Shirley Cosmetic · קוסמטיקה וטיפוח — חזרה לדף הבית">
+          <Link href="/" className="brand" aria-label="שירלי ימין | Sherly Yamin — חזרה לדף הבית">
             <BrandLogo variant="compact" />
           </Link>
 

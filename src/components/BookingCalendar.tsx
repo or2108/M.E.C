@@ -4,15 +4,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { CalendarDays, ChevronLeft, ChevronRight, Clock, Phone, Sparkles } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/icons';
-
-const SERVICE_NAMES: Record<string, string> = {
-  face: 'טיפול פנים קלאסי',
-  pedicure: 'פדיקור רפואי משולב',
-  antiaging: 'אנטי אייג׳ינג פרימיום',
-  acne: 'אקנה ופיגמנטציה',
-  nail: 'שיקום ציפורן חודרנית',
-  eyes: 'עיניים וצוואר ממוקד',
-};
+import { serviceNames } from '@/data/treatments';
 
 const CLINIC_PHONE = '0544410760';
 const WHATSAPP_NUMBER = '972544410760';
@@ -90,7 +82,7 @@ function buildMonthGrid(monthDate: Date): Array<Date | null> {
 
 export function BookingCalendar() {
   const searchParams = useSearchParams();
-  const serviceName = SERVICE_NAMES[searchParams.get('service') ?? ''];
+  const serviceName = serviceNames[searchParams.get('service') ?? ''];
 
   const [today, setToday] = useState<Date | null>(null);
   const [now, setNow] = useState<Date | null>(null);

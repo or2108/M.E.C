@@ -1,6 +1,6 @@
-# Shirley Cosmetic — MEC
+# שירלי ימין | Sherly Yamin — MEC
 
-Site for Shirley Cosmetic (קוסמטיקה רפואית, כפר יונה): a Next.js 14 static-export site with a scroll-driven Three.js serum bottle, GSAP ScrollTrigger choreography, and a pinned horizontal treatments gallery.
+Site for שירלי ימין | Sherly Yamin (קוסמטיקה רפואית, כפר יונה): a Next.js 14 static-export site with a scroll-driven Three.js serum bottle, GSAP ScrollTrigger choreography, and a pinned horizontal treatments gallery.
 
 ## Stack
 

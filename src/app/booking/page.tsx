@@ -9,8 +9,8 @@ import { BookingActions } from '@/components/BookingActions';
 import { BookingCalendar } from '@/components/BookingCalendar';
 
 export const metadata: Metadata = {
-  title: 'קביעת תור · Shirley Cosmetic',
-  description: 'קביעת תור לקליניקת Shirley Cosmetic: שיחת אבחון אישית, טלפון, וואטסאפ וליווי אחד-על-אחד.',
+  title: 'קביעת תור · שירלי ימין | Sherly Yamin',
+  description: 'קביעת תור לקליניקה של שירלי ימין: שיחת אבחון אישית, טלפון, וואטסאפ וליווי אחד-על-אחד.',
 };
 
 export default function BookingPage() {

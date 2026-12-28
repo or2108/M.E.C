@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * BrandLogo — "Shirley Cosmetic · קוסמטיקה וטיפוח"
+ * BrandLogo — "Sherly Yamin · שירלי ימין"
  *
  * Pure inline-SVG emblem + live webfont typography on a #FFFFFF surface.
  * No raster assets, no external logo URLs — infinitely scalable.
@@ -16,8 +16,8 @@
  *     lotus — wider in front, tapering to points at the sides.
  *
  * Typography:
- *  - "Shirley Cosmetic" → Great Vibes calligraphic script (#1C1917)
- *  - "קוסמטיקה וטיפוח"  → Heebo medium, letter-spaced (#17A2A8)
+ *  - "Sherly Yamin" → Great Vibes calligraphic script (#1C1917)
+ *  - "שירלי ימין"   → Heebo medium, letter-spaced (#17A2A8)
  */
 
 import { useId } from 'react';
@@ -107,9 +107,9 @@ export function BrandLogo({ variant = 'compact', className }: BrandLogoProps) {
       <LotusMark uid={uid} />
       <span className="brandlogo__text">
         <span className="brandlogo__name" dir="ltr">
-          Shirley Cosmetic
+          Sherly Yamin
         </span>
-        <span className="brandlogo__tagline">קוסמטיקה וטיפוח</span>
+        <span className="brandlogo__tagline">שירלי ימין</span>
       </span>
     </span>
   );

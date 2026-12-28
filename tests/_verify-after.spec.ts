@@ -66,8 +66,8 @@ test.describe('Full site verification', () => {
   test('booking pre-fills service from query param', async ({ page }) => {
     await page.goto('/booking?service=face', { waitUntil: 'load' });
     await page.waitForTimeout(600);
-    await expect(page.getByText('הטיפול שנבחר: טיפול פנים קלאסי')).toBeVisible();
+    await expect(page.getByText('הטיפול שנבחר: טיפולי פנים לחות, זוהר והזנה')).toBeVisible();
     const waHref = await page.locator('a[href*="wa.me"]').first().getAttribute('href');
-    expect(decodeURIComponent(waHref || '')).toContain('טיפול פנים קלאסי');
+    expect(decodeURIComponent(waHref || '')).toContain('טיפולי פנים לחות, זוהר והזנה');
   });
 });

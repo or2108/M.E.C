@@ -52,7 +52,7 @@ function paintLabel(canvas: HTMLCanvasElement, productName: string, volume: stri
   ctx.direction = 'ltr';
   ctx.fillStyle = COLORS.charcoal;
   ctx.font = `400 ${Math.round(S * 0.105)}px ${script}`;
-  ctx.fillText('Shirley Cosmetic', S / 2, S * 0.52);
+  ctx.fillText('Sherly Yamin', S / 2, S * 0.52);
 
   ctx.fillStyle = COLORS.teal;
   ctx.font = `500 ${Math.round(S * 0.042)}px ${body}`;
@@ -62,7 +62,7 @@ function paintLabel(canvas: HTMLCanvasElement, productName: string, volume: stri
   } catch {
     /* noop */
   }
-  ctx.fillText('קוסמטיקה וטיפוח', S / 2 - S * 0.004, S * 0.585);
+  ctx.fillText('שירלי ימין', S / 2 - S * 0.004, S * 0.585);
   try {
     (ctx as unknown as { letterSpacing: string }).letterSpacing = '0px';
   } catch {
@@ -152,7 +152,7 @@ export function useLabelTexture(
       try {
         if (document.fonts) {
           await Promise.all([
-            document.fonts.load(`400 96px ${firstFamily(readFont('--ff-script', 'cursive'))}`, 'Shirley Cosmetic'),
+            document.fonts.load(`400 96px ${firstFamily(readFont('--ff-script', 'cursive'))}`, 'Sherly Yamin'),
             document.fonts.load(`500 40px ${firstFamily(readFont('--ff-body', 'sans-serif'))}`, productName),
           ]);
           await document.fonts.ready;

@@ -51,9 +51,25 @@ const alexBrush = Alex_Brush({
 const GlobalStage = dynamic(() => import('@/components/three/GlobalStage').then((mod) => mod.GlobalStage), {
   ssr: false,
 });
+const siteTitle = 'שירלי ימין | Sherly Yamin · קוסמטיקה רפואית בכפר יונה';
+const siteDescription =
+  'הקליניקה של שירלי ימין בכפר יונה: טיפולי פנים בהתאמה אישית, ציפורניים, איפור קבוע והסרת שיער בשעווה — באבחון מדויק וטיפול אחד-על-אחד.';
+
 export const metadata: Metadata = {
-  title: 'Shirley Cosmetic · קוסמטיקה רפואית | כפר יונה',
-  description: 'קוסמטיקה רפואית בהתאמה אישית מלאה בכפר יונה — אבחון מדויק, תכשירים פרא-רפואיים וטיפול אחד-על-אחד על ידי שירלי ימין.',
+  title: siteTitle,
+  description: siteDescription,
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    siteName: 'שירלי ימין | Sherly Yamin',
+    locale: 'he_IL',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: siteTitle,
+    description: siteDescription,
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

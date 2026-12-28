@@ -7,8 +7,8 @@ import { treatments } from '@/data/treatments';
 import { products } from '@/data/products';
 
 export const metadata: Metadata = {
-  title: 'מחירון · Shirley Cosmetic',
-  description: 'מחירון הטיפולים והמוצרים הנבחרים של Shirley Cosmetic. המחירים הסופיים נקבעים לאחר אבחון אישי.',
+  title: 'מחירון · שירלי ימין | Sherly Yamin',
+  description: 'מחירון הטיפולים והמוצרים הנבחרים של שירלי ימין. מחיר הטיפול הסופי נקבע לאחר אבחון אישי.',
 };
 
 export default function PricingPage() {
@@ -19,8 +19,8 @@ export default function PricingPage() {
           <p className="eyebrow">מחירון</p>
           <h1 id="pricingTitle" className="page-hero__title">שקיפות לפני טיפול.</h1>
           <p className="page-hero__lead">
-            המחירים באתר הם מחירי התחלה. ההחלטה הסופית — כולל חומרים, ריכוזים ותדירות —
-            נקבעת אחרי אבחון אישי בקליניקה.
+            מחיר הטיפול נקבע אחרי אבחון אישי בקליניקה, בהתאם לצורך ולמסלול המתאים.
+            מחירי המוצרים באתר הם מחירי התחלה.
           </p>
           <div className="page-hero__actions">
             <Link className="btn btn--primary btn--lg" href="/booking">
@@ -38,12 +38,12 @@ export default function PricingPage() {
               <h3>טיפולים בקליניקה</h3>
               <div className="price-list">
                 {treatments.map((t) => (
-                  <div key={t.num} className="price-row">
+                  <div key={t.id} className="price-row">
                     <div>
                       <div className="price-row__name">{t.name}</div>
-                      <div className="price-row__meta">{t.tag}</div>
+                      <div className="price-row__meta">{t.category}</div>
                     </div>
-                    <div className="price-row__price">{t.price}</div>
+                    <div className="price-row__price price-row__price--text">בתיאום אישי</div>
                   </div>
                 ))}
               </div>

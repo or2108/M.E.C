@@ -32,7 +32,7 @@ export const dynamicParams = false;
 export function generateMetadata({ params }: ProductPageProps): Metadata {
   const product = getProduct(params.id);
   return {
-    title: product ? `${product.name} · Shirley Cosmetic` : 'מוצר · Shirley Cosmetic',
+    title: product ? `${product.name} · שירלי ימין | Sherly Yamin` : 'מוצר · שירלי ימין | Sherly Yamin',
     description: product ? `${product.brand} — ${product.vol}` : 'מוצרים פרא-רפואיים נבחרים מהקליניקה.',
   };
 }

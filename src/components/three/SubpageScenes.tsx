@@ -259,7 +259,7 @@ function rippleOuterShape() {
   return shape;
 }
 
-/** Faithful multi-layered 3D Shirley Cosmetic lotus + water-ripple sculpture. Scroll only. */
+/** Faithful multi-layered 3D Sherly Yamin lotus + water-ripple sculpture. Scroll only. */
 export function LotusScene({ reducedMotion }: { reducedMotion: boolean }) {
   const rig = useRef<THREE.Group>(null);
   useHeroFade();

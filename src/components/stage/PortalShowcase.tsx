@@ -27,7 +27,7 @@ export function PortalShowcase() {
           <PortalCard label="כרטיס מעבר לטיפולים">
             <span className="portal-card__index">05 · THE SHELF</span>
             <span className="portal-card__title">הטיפולים</span>
-            <span className="portal-card__latin">Selected by Shirley</span>
+            <span className="portal-card__latin">Selected by Sherly</span>
 
             <span className="portal-card__list">
               {products.slice(0, 3).map((product) => (

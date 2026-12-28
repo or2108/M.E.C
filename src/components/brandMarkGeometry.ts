@@ -1,5 +1,5 @@
 /**
- * Shirley Cosmetic — shared lotus + water-ripple geometry.
+ * Sherly Yamin — shared lotus + water-ripple geometry.
  *
  * One source of truth for both the inline-SVG <BrandLogo /> and the
  * CanvasTexture label drawn onto the 3D serum bottle, so the emblem is

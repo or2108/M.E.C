@@ -195,11 +195,11 @@ test.describe('Booking availability calendar', () => {
     await page.locator('.booking-slot:not(:disabled)').first().click();
     const href = (await page.locator('.booking-submit').getAttribute('href')) ?? '';
     const decoded = decodeURIComponent(href);
-    expect(decoded).toContain('עבור טיפול פנים קלאסי');
+    expect(decoded).toContain('עבור טיפולי פנים לחות, זוהר והזנה');
     expect(decoded).toContain('בשעה');
     // The quick action above the calendar still leads with the same service.
     const firstQuick = (await page.locator('a[href*="wa.me"]').first().getAttribute('href')) ?? '';
-    expect(decodeURIComponent(firstQuick)).toContain('טיפול פנים קלאסי');
+    expect(decodeURIComponent(firstQuick)).toContain('טיפולי פנים לחות, זוהר והזנה');
   });
 
   test('month navigation moves forward and back without leaving the allowed range', async ({ page }) => {

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
-import { treatments } from '@/data/treatments';
+import { treatmentCategories } from '@/data/treatments';
 
 export function Treatments() {
   return (
@@ -11,7 +11,7 @@ export function Treatments() {
         <div className="section-header">
           <div>
             <p className="eyebrow">תפריט הטיפולים</p>
-            <h2 id="treatTitle">שישה טיפולים.<br />אבחון אחד שמתאים.</h2>
+            <h2 id="treatTitle">ארבע קטגוריות.<br />אבחון אחד שמתאים.</h2>
           </div>
           <p className="section-header__note">
             אין "טיפול סטנדרטי". יש מה שהעור שלך צריך עכשיו — ולכן כל מסלול מתחיל
@@ -21,31 +21,38 @@ export function Treatments() {
 
         {/* Editorial ledger — rows expand on hover / focus, no boxed cards. */}
         <div className="treatment-rows">
-          {treatments.map((t) => (
-            <Link key={t.num} href={t.href} className="treatment-row">
-              <span className="treatment-row__head">
-                <span className="treatment-row__num">{t.num}</span>
-                <span className="treatment-row__names">
-                  <span className="treatment-row__name">{t.name}</span>
-                  <span className="treatment-row__tag">{t.tag}</span>
-                </span>
-                <span className="treatment-row__price">
-                  <small>התחלה מ־</small>
-                  {t.price}
-                </span>
-                <span className="treatment-row__arrow" aria-hidden="true">
-                  <ArrowLeft size={18} />
-                </span>
-              </span>
-              <span className="treatment-row__body">
-                <span className="treatment-row__desc">{t.desc}</span>
-              </span>
-            </Link>
+          {treatmentCategories.map((category) => (
+            <section
+              key={category.id}
+              className="treatment-group"
+              aria-labelledby={`treatment-category-${category.id}`}
+            >
+              <h3 id={`treatment-category-${category.id}`} className="treatment-group__title">
+                {category.title}
+              </h3>
+              {category.items.map((t) => (
+                <Link key={t.id} href={`/booking?service=${t.id}`} className="treatment-row">
+                  <span className="treatment-row__head">
+                    <span className="treatment-row__num">{t.num}</span>
+                    <span className="treatment-row__names">
+                      <span className="treatment-row__name">{t.name}</span>
+                    </span>
+                    <span className="treatment-row__price treatment-row__price--text">בתיאום אישי</span>
+                    <span className="treatment-row__arrow" aria-hidden="true">
+                      <ArrowLeft size={18} />
+                    </span>
+                  </span>
+                  <span className="treatment-row__body">
+                    <span className="treatment-row__desc">{t.desc}</span>
+                  </span>
+                </Link>
+              ))}
+            </section>
           ))}
         </div>
 
         <div className="section-footer">
-          <p>המחירים באתר הם מחירי התחלה. המחיר הסופי נקבע לאחר אבחון אישי.</p>
+          <p>מחיר הטיפול נקבע לאחר אבחון אישי בקליניקה.</p>
           <Link className="link-arrow" href="/treatments"><ArrowLeft size={16} aria-hidden="true" /><span>לכל פרטי הטיפולים</span></Link>
         </div>
       </div>

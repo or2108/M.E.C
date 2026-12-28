@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   Shirley Cosmetic · קוסמטיקה וטיפוח — design tokens
+   Sherly Yamin · שירלי ימין — design tokens
    100% pure white #FFFFFF · logo teal-aqua #17A2A8 · soft aqua #4EC3C8
    ice-aqua tint #F0F9FA · deep charcoal #1C1917 · cool slate #525860
    ========================================================================== */
@@ -1162,6 +1162,18 @@
     display: grid;
     border-block-start: 1px solid var(--hairline-strong);
   }
+  .treatment-group { display: grid; }
+  .treatment-group__title {
+    margin: 0;
+    padding-block: 22px 9px;
+    border-block-end: 1px solid var(--hairline);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--teal);
+  }
+  .treatment-group .treatment-row:last-child { border-block-end-color: var(--hairline-strong); }
   .treatment-row {
     position: relative;
     display: block;
@@ -1219,6 +1231,7 @@
     white-space: nowrap;
   }
   .treatment-row__price small { font-family: var(--font-body); font-style: normal; font-size: 0.68rem; font-weight: 400; color: var(--text-secondary); }
+  .treatment-row__price--text { font-family: var(--font-body); font-style: normal; font-size: 0.85rem; }
   .treatment-row__arrow {
     width: 42px; height: 42px;
     border-radius: 50%;
@@ -1888,6 +1901,7 @@
   .price-row__name { font-weight: 500; color: var(--text-primary); }
   .price-row__meta { margin-block-start: 3px; font-size: 0.82rem; color: var(--text-secondary); }
   .price-row__price { font-family: var(--font-latin); font-style: italic; font-size: 1.25rem; color: var(--teal); font-weight: 500; white-space: nowrap; }
+  .price-row__price--text { font-family: var(--font-body); font-style: normal; font-size: 0.88rem; }
 
   .product-detail {
     display: grid;

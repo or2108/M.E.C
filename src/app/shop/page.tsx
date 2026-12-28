@@ -7,7 +7,7 @@ import { ShopViewerSection } from '@/components/stage/ShopViewerSection';
 import { CTA } from '@/components/CTA';
 
 export const metadata: Metadata = {
-  title: 'חנות · Shirley Cosmetic',
+  title: 'חנות · שירלי ימין | Sherly Yamin',
   description: 'מוצרים פרא-רפואיים נבחרים מהקליניקה: Dr. Kadir, PHD ו-Pharm Foot — לאותו עור, גם בבית.',
 };
 

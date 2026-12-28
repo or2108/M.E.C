@@ -18,7 +18,7 @@ export function Footer() {
       <div className="shell">
         <div className="footer__top">
           <div className="footer__brand">
-            <Link href="/" className="brand" aria-label="Shirley Cosmetic · קוסמטיקה וטיפוח — חזרה לדף הבית">
+            <Link href="/" className="brand" aria-label="שירלי ימין | Sherly Yamin — חזרה לדף הבית">
               <BrandLogo variant="full" />
             </Link>
             <p>קליניקה פרטית לקוסמטיקה רפואית בכפר יונה. מעל 20 שנה של אבחון מדויק, פרוטוקולים מבוססי מדע וטיפול אישי שניתן כולו על ידי שירלי ימין.</p>
@@ -60,10 +60,10 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="footer__word" aria-hidden="true">Shirley</div>
+        <div className="footer__word" aria-hidden="true">Sherly</div>
 
         <div className="footer__bottom">
-          <p>© {new Date().getFullYear()} Shirley Cosmetic · שירלי ימין. כל הזכויות שמורות.</p>
+          <p>© {new Date().getFullYear()} שירלי ימין | Sherly Yamin. כל הזכויות שמורות.</p>
           <p>המחירים באתר הם מחירי התחלה. המחיר הסופי נקבע לאחר אבחון אישי.</p>
         </div>
       </div>

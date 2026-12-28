@@ -74,10 +74,10 @@ function BottlePoster() {
         <path d="M0 0C-16-16-27-42-22-62C-18-79-8-91 0-100C8-91 18-79 22-62C27-42 16-16 0 0Z" transform="translate(100 98) rotate(40) scale(.6)" />
       </g>
       <text x="130" y="404" textAnchor="middle" fill="#1C1917" fontFamily="Georgia, serif" fontStyle="italic" fontSize="15">
-        Shirley
+        Sherly
       </text>
       <text x="130" y="422" textAnchor="middle" fill="#17A2A8" fontSize="7" letterSpacing="2">
-        COSMETIC · 30 ML
+        YAMIN · 30 ML
       </text>
       <rect x="112" y="432" width="36" height="1" fill="#17A2A8" opacity="0.5" />
       {/* highlight */}
@@ -106,7 +106,7 @@ function JarPoster() {
       <path d="M84 214h152v96c0 18-14 32-32 32h-88c-18 0-32-14-32-32v-96Z" fill="url(#fj-serum)" opacity="0.9" />
       <rect x="88" y="236" width="144" height="84" rx="2" fill="#FFFFFF" stroke="#17A2A8" strokeOpacity="0.45" />
       <text x="160" y="274" textAnchor="middle" fill="#1C1917" fontFamily="Georgia, serif" fontStyle="italic" fontSize="17">
-        Shirley
+        Sherly
       </text>
       <text x="160" y="292" textAnchor="middle" fill="#17A2A8" fontSize="7" letterSpacing="2">
         REPAIR BALM · 50 ML

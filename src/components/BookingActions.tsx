@@ -3,20 +3,12 @@
 import { useSearchParams } from 'next/navigation';
 import { Phone } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/icons';
-
-const SERVICE_NAMES: Record<string, string> = {
-  face: 'טיפול פנים קלאסי',
-  pedicure: 'פדיקור רפואי משולב',
-  antiaging: 'אנטי אייג׳ינג פרימיום',
-  acne: 'אקנה ופיגמנטציה',
-  nail: 'שיקום ציפורן חודרנית',
-  eyes: 'עיניים וצוואר ממוקד',
-};
+import { serviceNames } from '@/data/treatments';
 
 export function BookingActions() {
   const searchParams = useSearchParams();
   const serviceKey = searchParams.get('service') ?? '';
-  const serviceName = SERVICE_NAMES[serviceKey];
+  const serviceName = serviceNames[serviceKey];
 
   const message = serviceName
     ? `היי שירלי, אשמח לקבוע תור עבור ${serviceName}.`

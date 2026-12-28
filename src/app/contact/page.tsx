@@ -4,8 +4,8 @@ import { Visit } from '@/components/Visit';
 import { CTA } from '@/components/CTA';
 
 export const metadata: Metadata = {
-  title: 'צור קשר · Shirley Cosmetic',
-  description: 'שדרות מנחם בגין 56, כפר יונה. שעות פעילות, טלפון, וואטסאפ ומפת הגעה לקליניקת Shirley Cosmetic.',
+  title: 'צור קשר · שירלי ימין | Sherly Yamin',
+  description: 'שדרות מנחם בגין 56, כפר יונה. שעות פעילות, טלפון, וואטסאפ ומפת הגעה לקליניקה של שירלי ימין.',
 };
 
 export default function ContactPage() {
