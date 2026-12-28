@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, MapPin, Phone, Clock, Instagram, Facebook, X } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { ArrowLeft, CalendarDays, MapPin, Phone, Clock, Instagram, Facebook, X } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { TikTokIcon, WhatsAppIcon } from '@/components/icons';
 import { useDrawer } from '@/components/providers/DrawerProvider';
@@ -26,6 +27,7 @@ const FOCUSABLE =
  */
 export function Drawer() {
   const { isOpen, closeDrawer } = useDrawer();
+  const pathname = usePathname();
   const drawerRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -132,27 +134,34 @@ export function Drawer() {
 
         <div className="fast-travel__body">
           <nav className="fast-travel__nav" aria-label="ניווט ראשי">
-            {NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="fast-travel__item"
-                onClick={handleNavClick}
-              >
-                <span className="fast-travel__num" aria-hidden="true">
-                  {item.num}
-                </span>
-                <span className="fast-travel__label">{item.label}</span>
-                <span className="fast-travel__en" aria-hidden="true">
-                  {item.en}
-                </span>
-                <ArrowLeft className="fast-travel__arrow" size={22} aria-hidden="true" />
-              </Link>
-            ))}
+            {NAV.map((item) => {
+              const isCurrent =
+                item.href === '/'
+                  ? pathname === '/'
+                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`fast-travel__item ${isCurrent ? 'is-current' : ''}`}
+                  aria-current={isCurrent ? 'page' : undefined}
+                  onClick={handleNavClick}
+                >
+                  <span className="fast-travel__num" aria-hidden="true">
+                    {item.num}
+                  </span>
+                  <span className="fast-travel__label">{item.label}</span>
+                  <span className="fast-travel__en" aria-hidden="true">
+                    {item.en}
+                  </span>
+                  <ArrowLeft className="fast-travel__arrow" size={22} aria-hidden="true" />
+                </Link>
+              );
+            })}
           </nav>
 
           <aside className="fast-travel__rail" aria-label="פרטי הקליניקה">
-            <div className="fast-travel__rail-block">
+            <div className="fast-travel__rail-block fast-travel__rail-block--clinic">
               <p className="fast-travel__rail-title">הקליניקה</p>
               <a
                 href="https://maps.google.com/?q=%D7%A9%D7%93%D7%A8%D7%95%D7%AA%20%D7%9E%D7%A0%D7%97%D7%9D%20%D7%91%D7%92%D7%99%D7%9F%2056%2C%20%D7%9B%D7%A4%D7%A8%20%D7%99%D7%95%D7%A0%D7%94"
@@ -176,21 +185,23 @@ export function Drawer() {
               </span>
             </div>
 
-            <div className="fast-travel__rail-block">
+            <div className="fast-travel__rail-block fast-travel__rail-block--booking">
               <p className="fast-travel__rail-title">קביעת תור</p>
-              <Link href="/booking" className="btn btn--sm fast-travel__cta" onClick={handleNavClick}>
-                לקביעת תור
-                <ArrowLeft size={16} aria-hidden="true" />
-              </Link>
-              <a
-                className="fast-travel__wa"
-                href="https://wa.me/972544410760?text=היי%20שירלי,%20הגעתי%20דרך%20האתר%20ואשמח%20לייעוץ%20אישי."
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <WhatsAppIcon size={18} />
-                שיחה בוואטסאפ
-              </a>
+              <div className="fast-travel__actions">
+                <Link href="/booking" className="btn btn--sm fast-travel__cta" onClick={handleNavClick}>
+                  <CalendarDays size={16} aria-hidden="true" />
+                  לקביעת תור
+                </Link>
+                <a
+                  className="fast-travel__wa"
+                  href="https://wa.me/972544410760?text=היי%20שירלי,%20הגעתי%20דרך%20האתר%20ואשמח%20לייעוץ%20אישי."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <WhatsAppIcon size={18} />
+                  <span>וואטסאפ</span>
+                </a>
+              </div>
             </div>
 
             <div className="fast-travel__social">

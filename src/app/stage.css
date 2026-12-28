@@ -18,11 +18,22 @@
   transition: opacity 120ms linear;
 }
 
-/* Inner pages: the vessel is a hero companion only; small screens keep the
-   copy completely clear and fall back to the editorial type layer. */
+/* Inner pages: the vessel is a hero companion only. On compact screens the
+   product scenes stay hidden, except the lotus brand sculpture on About and
+   Contact, which gets its own clear band above the hero copy. */
 @media (max-width: 1199px) {
   .stage--global.stage--route {
     display: none;
+  }
+
+  body[data-route="/about"] .stage--global.stage--route,
+  body[data-route="/contact"] .stage--global.stage--route {
+    display: block;
+  }
+
+  body[data-route="/about"] .stage-frame-main > .page-hero,
+  body[data-route="/contact"] .stage-frame-main > .page-hero {
+    padding-block-start: max(176px, calc(44svh - 56px));
   }
 }
 
@@ -734,8 +745,13 @@ body.portal-active { cursor: progress; }
 .fast-travel.is-open .fast-travel__item:nth-child(7) { transition-delay: 330ms; }
 
 .fast-travel__item:hover,
-.fast-travel__item:focus-visible {
+.fast-travel__item:focus-visible,
+.fast-travel__item.is-current {
   color: var(--teal);
+}
+
+.fast-travel__item:hover,
+.fast-travel__item:focus-visible {
   padding-inline-start: 12px;
 }
 
@@ -775,7 +791,8 @@ body.portal-active { cursor: progress; }
 }
 
 .fast-travel__item:hover .fast-travel__arrow,
-.fast-travel__item:focus-visible .fast-travel__arrow {
+.fast-travel__item:focus-visible .fast-travel__arrow,
+.fast-travel__item.is-current .fast-travel__arrow {
   opacity: 1;
   transform: translateX(0);
 }
@@ -821,6 +838,13 @@ body.portal-active { cursor: progress; }
 .fast-travel__rail-block a svg,
 .fast-travel__hours svg { color: var(--teal); flex: none; margin-block-start: 3px; }
 .fast-travel__rail-block a:hover { color: var(--teal); }
+
+.fast-travel__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
 
 .fast-travel__cta {
   align-self: flex-start;
@@ -984,19 +1008,257 @@ body.portal-active { cursor: progress; }
   .stage-hotspot__label { display: none; }
   .stage-hotspot__ring { width: 44px; height: 44px; }
 
-  .fast-travel .drawer__panel { gap: 14px; padding-block: 16px; }
+  /* Phone drawer: a fixed, non-shrinking stack so the nav and clinic rail
+     can never collapse into each other; the panel itself scrolls only when
+     a very short screen genuinely needs it. */
+  .fast-travel .drawer__panel {
+    gap: 12px;
+    padding: calc(14px + env(safe-area-inset-top)) var(--gutter) calc(14px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, #FFFFFF 0%, #FCFEFE 52%, #F4FBFC 100%);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .fast-travel__top {
+    padding-block-end: 10px;
+    gap: 12px;
+  }
+
+  .fast-travel__brand .brandlogo { gap: 10px; }
+  .fast-travel__brand .brandlogo__mark { height: 40px; }
+  .fast-travel__brand .brandlogo__name { font-size: 1.45rem; }
+  .fast-travel__brand .brandlogo__tagline { font-size: 0.6rem; letter-spacing: 0.13em; }
+
   .fast-travel__meta { display: none; }
   .fast-travel__close span { display: none; }
-  .fast-travel__close { padding: 11px; }
-  .fast-travel__item { padding-block: 9px; }
-  .fast-travel__num { font-size: 0.64rem; }
-  .fast-travel__rail { grid-template-columns: 1fr; }
-  .fast-travel__foot { font-size: 0.5rem; letter-spacing: 0.16em; }
+  .fast-travel__close { padding: 11px; border-color: var(--hairline); }
+
+  .fast-travel__body {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    min-height: auto;
+    padding-block: 0;
+  }
+
+  .fast-travel__nav {
+    flex: none;
+    border-block-start: 1px solid var(--hairline-soft);
+  }
+
+  .fast-travel__item {
+    flex: none;
+    min-height: 46px;
+    gap: 10px;
+    padding-block: 7px;
+    border-block-end-color: var(--hairline-soft);
+  }
+
+  .fast-travel.is-open .fast-travel__item:nth-child(1) { transition-delay: 50ms; }
+  .fast-travel.is-open .fast-travel__item:nth-child(2) { transition-delay: 75ms; }
+  .fast-travel.is-open .fast-travel__item:nth-child(3) { transition-delay: 100ms; }
+  .fast-travel.is-open .fast-travel__item:nth-child(4) { transition-delay: 125ms; }
+  .fast-travel.is-open .fast-travel__item:nth-child(5) { transition-delay: 150ms; }
+  .fast-travel.is-open .fast-travel__item:nth-child(6) { transition-delay: 175ms; }
+  .fast-travel.is-open .fast-travel__item:nth-child(7) { transition-delay: 200ms; }
+
+  .fast-travel__num {
+    min-width: 1.65rem;
+    font-size: 0.68rem;
+    opacity: 0.85;
+  }
+
+  .fast-travel__label {
+    font-size: clamp(1.32rem, 5.8vw, 1.55rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .fast-travel__en {
+    display: inline;
+    margin-inline-start: 2px;
+    font-size: 0.5rem;
+    letter-spacing: 0.18em;
+    opacity: 0.58;
+    transform: translateY(1px);
+  }
+
+  .fast-travel__arrow {
+    width: 18px;
+    height: 18px;
+    margin-inline-start: auto;
+    opacity: 0.55;
+    transform: none;
+  }
+
+  .fast-travel__item.is-current .fast-travel__num,
+  .fast-travel__item.is-current .fast-travel__arrow { opacity: 1; }
+
+  .fast-travel__item:hover,
+  .fast-travel__item:focus-visible { padding-inline-start: 0; }
+
+  .fast-travel__rail {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    align-self: stretch;
+    padding-block-start: 12px;
+    border-block-start: 1px solid var(--hairline);
+  }
+
+  .fast-travel__rail-block { gap: 6px; }
+
+  .fast-travel__rail-block--clinic {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: 12px;
+    row-gap: 4px;
+    padding: 11px 13px;
+    border: 1px solid var(--hairline-soft);
+    border-radius: 16px;
+    background: rgba(240, 249, 250, 0.66);
+  }
+
+  .fast-travel__rail-block--clinic .fast-travel__rail-title {
+    grid-column: 1 / -1;
+    margin: 0 0 2px;
+  }
+
+  .fast-travel__rail-block--clinic a:first-of-type {
+    grid-column: 1 / -1;
+  }
+
+  .fast-travel__rail-block--clinic a[href^="tel"] {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: start;
+  }
+
+  .fast-travel__rail-block--clinic .fast-travel__hours {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: end;
+    font-size: 0.76rem;
+    line-height: 1.5;
+  }
+
+  .fast-travel__rail-title {
+    font-size: 0.68rem;
+    margin: 0;
+  }
+
+  .fast-travel__rail-block a,
+  .fast-travel__hours {
+    gap: 7px;
+    font-size: 0.79rem;
+    line-height: 1.5;
+  }
+
+  .fast-travel__rail-block a svg,
+  .fast-travel__hours svg {
+    width: 16px;
+    height: 16px;
+    margin-block-start: 2px;
+  }
+
+  .fast-travel__rail-block--booking { gap: 8px; }
+
+  .fast-travel__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .fast-travel__cta,
+  .fast-travel__wa {
+    width: 100%;
+    min-height: 44px;
+    align-self: stretch;
+    justify-content: center;
+    gap: 7px;
+    padding-inline: 10px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .fast-travel__cta {
+    box-shadow: 0 8px 20px -8px rgba(23, 162, 168, 0.55);
+  }
+
+  .fast-travel__rail-block a.fast-travel__cta svg {
+    width: 16px;
+    height: 16px;
+    margin-block-start: 0;
+    color: #FFFFFF;
+  }
+
+  .fast-travel__rail-block a.fast-travel__wa {
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--r-full);
+    background: #FFFFFF;
+    color: var(--charcoal);
+    font-weight: 500;
+    transition: background-color 220ms, border-color 220ms, color 220ms;
+  }
+
+  .fast-travel__rail-block a.fast-travel__wa svg {
+    width: 17px;
+    height: 17px;
+    margin-block-start: 0;
+    color: #1FAD57;
+  }
+
+  .fast-travel__rail-block a.fast-travel__wa:hover {
+    background: var(--ice);
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  .fast-travel__social { gap: 8px; }
+
+  .fast-travel__social a {
+    width: 34px;
+    height: 34px;
+  }
+
+  .fast-travel__social a svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .fast-travel__foot {
+    flex: none;
+    justify-content: center;
+    gap: 0;
+    margin-block-start: auto;
+    padding-block-start: 10px;
+    font-size: 0.48rem;
+    letter-spacing: 0.14em;
+    text-align: center;
+  }
+
+  .fast-travel__foot-rule { display: none; }
 
   .portal-card { padding: 22px 20px; }
   .portal-card__row { grid-template-columns: minmax(58px, auto) minmax(0, 1fr); row-gap: 2px; }
   .portal-card__price { grid-column: 2; }
   .portal-showcase__head { margin-block-end: 18px; }
+}
+
+@media (max-width: 360px) {
+  .fast-travel__en { display: none; }
+  .fast-travel__label { font-size: 1.28rem; }
+  .fast-travel__brand .brandlogo__name { font-size: 1.3rem; }
+  .fast-travel__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fast-travel__rail-block--clinic { column-gap: 8px; padding-inline: 11px; }
+  .fast-travel__rail-block--clinic .fast-travel__hours { font-size: 0.72rem; }
 }
 
 /* --------------------------------------------------------------------------

@@ -6,6 +6,7 @@ import { SiteFrame } from '@/components/SiteFrame';
 import { CTA } from '@/components/CTA';
 import { WhatsAppIcon } from '@/components/icons';
 import { BookingActions } from '@/components/BookingActions';
+import { BookingCalendar } from '@/components/BookingCalendar';
 
 export const metadata: Metadata = {
   title: 'קביעת תור · Shirley Cosmetic',
@@ -36,6 +37,33 @@ export default function BookingPage() {
             }
           >
             <BookingActions />
+          </Suspense>
+        </div>
+      </section>
+
+      <section
+        className="section booking-calendar-section"
+        id="booking-calendar"
+        aria-labelledby="bookingCalendarTitle"
+      >
+        <div className="shell">
+          <div className="booking-calendar-head">
+            <p className="eyebrow">יומן תורים</p>
+            <h2 id="bookingCalendarTitle">
+              בוחרים יום ושעה, <em>שולחים לשירלי.</em>
+            </h2>
+            <p className="booking-calendar-head__lead">
+              בוחרים מועד נוח בלוח ומשאירים בקשה בוואטסאפ. שירלי בודקת את היומן וחוזרת
+              אליכם לאישור הפנויות — התור מאושר רק לאחר תשובתה.
+            </p>
+          </div>
+
+          <Suspense
+            fallback={
+              <div className="booking-calendar booking-calendar--loading" aria-hidden="true" />
+            }
+          >
+            <BookingCalendar />
           </Suspense>
         </div>
       </section>
